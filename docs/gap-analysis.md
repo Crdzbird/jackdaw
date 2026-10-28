@@ -82,7 +82,7 @@ P2 = later, Won't = out of scope.
 | 21 | Community PRs wait months; one maintainer authors 239 of 358 merged PRs | [#335](https://github.com/genkit-ai/genkit-dart/pull/335), [#349](https://github.com/genkit-ai/genkit-dart/pull/349), [#186](https://github.com/genkit-ai/genkit-dart/pull/186) | Contributors | Partly: our own governance; not a product feature | No | n/a |
 | 22 | MCP OAuth client not wanted by Genkit maintainers | [#186](https://github.com/genkit-ai/genkit-dart/pull/186) | Agents using remote authenticated MCP servers | Yes, via existing `dart_mcp` or `mcp_dart` | No | P2 |
 
-## 4. Competitor landscape
+## 4. Competitors
 
 Full tables with versions, pub points, likes and downloads are in
 [research/competitor-survey.md](research/competitor-survey.md).

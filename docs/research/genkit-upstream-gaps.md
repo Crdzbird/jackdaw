@@ -77,7 +77,7 @@ Caveat on signal strength: community engagement is very low. Only 5 of 104 open 
 
 1. RAG stack (retriever/indexer/reranker + local vector store) is entirely absent in Genkit Dart.
 2. First-party on-device inference (C++ core) with structured output that works on small models by default, and validation that never touches the network.
-3. First-class native Ollama/local provider with numCtx/topK and discovery, plus robust OpenAI-compat (fast failure, no blocking discovery).
+3. A native Ollama and local provider with numCtx, topK and discovery, plus an OpenAI-compatible provider that fails fast and does not block on discovery.
 4. Flutter-native client path to Gemini/OpenAI/Anthropic that is not second-class (contrast firebase_ai at 0.3.0 with ~25 open bugs).
 5. Codegen-free or lightweight schema story that interoperates with Freezed/json_serializable without pulling analyzer.
 6. Dart-native dev tooling that works on devices and web without a Node CLI and adb port forwarding.

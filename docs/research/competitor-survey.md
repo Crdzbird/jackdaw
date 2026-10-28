@@ -1,6 +1,6 @@
 # Dart/Flutter LLM and Agent Ecosystem Survey (as of 2026-10-12)
 
-Scope: competitive landscape for a new independent Dart/Flutter agent framework
+Scope: the competitors of a new independent Dart/Flutter agent framework
 with a C++ core (on-device inference, constrained decoding, exact tokenization
 and context budgeting, native vector index, security layer, Flutter web with
 pure-Dart fallbacks).
@@ -17,12 +17,12 @@ pure-Dart fallbacks).
   dumps (`gh issue list --state all`) and GitHub search sorted by reactions and
   comments. Reaction counts across these repos are very low (almost all 0 to 5),
   so comment count and recurrence were used as the signal.
-- Anything not directly verified is marked **(unverified)**.
+- Anything not directly verified is marked (unverified).
 - Two naming traps found during the survey:
   - `flutter_gemma` is now **discontinued on pub.dev, replaced by
     `flutter_edge_ai`**; the GitHub repo was renamed
     `DenisovAV/flutter_gemma` to `DenisovAV/flutter_edge_ai`.
-  - The pub.dev package named `fllama` (0.0.1, xuegao-tzx) is **not**
+  - The pub.dev package named `fllama` (0.0.1, xuegao-tzx) is not
     Telosnex fllama. Telosnex/fllama is git-only (`publish_to: 'none'`) and
     GPL-2.0 with a commercial dual license.
   - `dartantic_ai` lives at `csells/dartantic` (the `dartantic_ai` repo URL
@@ -32,17 +32,17 @@ pure-Dart fallbacks).
 
 ## Headline context
 
-- **Genkit Dart 1.0.0 shipped 2026-10-07** (publisher genkit.dev, Apache-2.0,
+- Genkit Dart 1.0.0 shipped 2026-10-07 (publisher genkit.dev, Apache-2.0,
   33,338 dl/30d) with Google AI, OpenAI, Anthropic, MCP and Shelf plugins.
   On-device is not first-party yet: genkit-dart issue
   https://github.com/genkit-ai/genkit-dart/issues/383 "On-device Genkit
   (Flutter)" is open, while third parties already ship `genkit_llamadart` and
   `genkit_flutter_edge_ai`.
-- The most aggressive on-device competitor is **llamadart** (leehack): 59
+- The most active on-device competitor is llamadart (leehack): 59
   versions since 2026-01-28, llama.cpp plus LiteRT-LM, build-hook prebuilt
   binaries, an experimental WebGPU web path, grammars, tool loops, and adapters
   for both Genkit and Dartantic. The same author maintains `mcp_dart`.
-- **flutter_edge_ai** (ex flutter_gemma) is the incumbent by adoption
+- flutter_edge_ai (ex flutter_gemma) has the most users
   (flutter_gemma: 436 likes, 65,791 dl/30d) and now has a modular engine
   architecture (LiteRT-LM, MediaPipe, ONNX, OS built-in models) plus RAG,
   speech, agent skills and Genkit integration.
@@ -68,9 +68,9 @@ pure-Dart fallbacks).
 | genkit_llamadart | 3.2.1 | 2026-10-11 | 160/160, 7, 611 | A I W L M Web | MIT | Local GGUF/LiteRT-LM chat, tools, JSON, embeddings for Genkit. |
 | genkit_flutter_edge_ai | 0.9.0 | 2026-10-12 | 150/160, 1, 636 | A I W L M Web | MIT | Replaces genkit_flutter_gemma 0.6.3 (final). |
 | agents | 2.0.0 | 2026-07-31 | 60/160, 1, 81 | none tagged | MIT | jamiewest: Dart port of Microsoft Agents framework. Low score. |
-| agents_genkit | 0.1.0 | 2026-05-24 | 140/160, 0, 33 | A I W L M | MIT | **Discontinued** on pub.dev. |
+| agents_genkit | 0.1.0 | 2026-05-24 | 140/160, 0, 33 | A I W L M | MIT | Discontinued on pub.dev. |
 | firebase_ai | 4.0.0 | 2026-08-24 | 140/160, 126, 89,664 | A I M Web | Apache-2.0 | Official Firebase AI Logic (Gemini/Imagen, incl. hybrid on-device on some targets (unverified)). No Windows/Linux. Replaces firebase_vertexai (discontinued). |
-| google_generative_ai | 0.4.7 | 2025-04-17 | 150/160, 912, 84,130 | A I W L M Web | Apache-2.0 | **Deprecated**: README titled "[Deprecated]", repo google-gemini/generative-ai-dart archived; points users to Firebase SDK. Not flagged discontinued on pub, still heavily downloaded. |
+| google_generative_ai | 0.4.7 | 2025-04-17 | 150/160, 912, 84,130 | A I W L M Web | Apache-2.0 | Deprecated: README titled "[Deprecated]", repo google-gemini/generative-ai-dart archived; points users to Firebase SDK. Not flagged discontinued on pub, still heavily downloaded. |
 | mcp_dart | 2.4.2 | 2026-09-03 | 160/160, 79, 210,245 | A I W L M Web | MIT | leehack; servers, clients, hosts. 116 stars. |
 | dart_mcp | 0.5.2 | 2026-06-29 | 150/160, 83, 513,242 | A I W L M Web | BSD-3 | Official dart-lang/ai (labs.dart.dev). |
 | flutter_ai_toolkit | 1.0.0 | 2025-12-15 | 140/160, 246, 8,060 | A I M Web | BSD-3 | Official chat UI widgets (flutter/ai). |
@@ -92,7 +92,7 @@ pure-Dart fallbacks).
 | package | version | last published | points / likes / dl30 | platforms | license | build approach | notes |
 |---|---|---|---|---|---|---|---|
 | flutter_edge_ai (ex flutter_gemma) | 2.2.1 | 2026-10-12 | 150/160, 11, 1,971 | A I W L M Web | MIT | Build hooks + federated plugin; engines as separate packages | Engines: LiteRT-LM, MediaPipe (.task), ONNX Runtime, OS built-in (Gemini Nano, Apple FM, Windows AI Foundry, Chrome Prompt API). Web via WebGPU; web .litertlm is text-only preview. Qualcomm/Intel NPU. RAG via Qdrant Edge or sqlite-vec. 638 stars, 13 open / 241 total issues. macOS needs manual Podfile post_install block and SPM disabled. |
-| flutter_gemma | 1.11.4 | 2026-10-05 | 130/160, 436, 65,791 | A I W L M Web | MIT | hooks + plugin | **Discontinued, replaced by flutter_edge_ai.** Still the most-downloaded on-device LLM package. |
+| flutter_gemma | 1.11.4 | 2026-10-05 | 130/160, 436, 65,791 | A I W L M Web | MIT | hooks + plugin | Discontinued, replaced by flutter_edge_ai. Still the most-downloaded on-device LLM package. |
 | llamadart | 0.11.1 | 2026-10-08 | 160/160, 49, 12,089 | A I W L M Web | MIT | Build hook downloads prebuilt native archives (no local C++ toolchain); Apple via SwiftPM companion | llama.cpp (Metal, Vulkan, CPU) + LiteRT-LM; web "experimental" via WebGPU bridge; grammars, structured output, tool loop, thinking budgets, embeddings, STT/TTS, image gen (stable-diffusion.cpp). 78 stars, 129 open / 425 total issues (mostly maintainer-filed tracking issues). |
 | llama_cpp_dart | 0.2.2 (pub); 0.9.0-dev.12 (GitHub) | 2026-01-02 | 130/160, 82, 3,666 | A I W L M (pub tag) | MIT | pub 0.2.2: user compiles llama.cpp. GitHub 0.9.x: CI-built xcframework + Android AAR (CPU and Hexagon NPU), hook for Android | 0.9.x narrows scope to iOS/Android (macOS dev only); web request closed (#87). 307 stars, 2 open / 83 total issues. |
 | fllama (Telosnex, git-only) | 0.0.1 in pubspec, not on pub | n/a (repo pushed 2026-10-06) | n/a; 209 stars | A I W L M Web | GPL-2.0 + commercial dual license | Build hooks + native_toolchain_cmake + git-pinned native_prebuilt | Web via bundled wllama WASM/WebGPU, needs cross-origin isolation for threads. OpenAI-compatible API, tool calling, JSON-schema constrained output, cached tokenizer for context accounting. 17 open / 24 total issues. |
@@ -105,7 +105,7 @@ pure-Dart fallbacks).
 | flutter_llama | 1.2.1 | 2026-10-11 | 130/160, 14, 438 | A I W L M | unknown | plugin | GitLab-hosted. |
 | llm_llamacpp | 0.7.0 | 2026-09-22 | 150/160, 1, 838 | A I W L M | MIT | build hooks | brynjen/dart-llm. |
 | local_ai_llama_cpp | 0.0.3 | 2026-09-04 | 140/160, 0, 120 | A I W L M | Apache-2.0 | n/a | GBNF-constrained adapter for LocalAI Kit. |
-| cactus | 1.3.0 | 2025-12-19 | 110/160, 24, 521 | A I M | unknown on pub; repo LICENSE is MIT-like text with "All Rights Reserved" header (unverified terms) | plugin | cactus-flutter repo **archived**; Flutter binding now in cactus-compute/cactus `bindings/flutter` (6,118 stars). Telemetry on by default; NPU requires "Pro key". |
+| cactus | 1.3.0 | 2025-12-19 | 110/160, 24, 521 | A I M | unknown on pub; repo LICENSE is MIT-like text with "All Rights Reserved" header (unverified terms) | plugin | cactus-flutter repo archived; Flutter binding now in cactus-compute/cactus `bindings/flutter` (6,118 stars). Telemetry on by default; NPU requires "Pro key". |
 | executorch_flutter | 0.8.0 | 2026-09-19 | 160/160, 12, 655 | A I W L M Web | MIT | hooks + plugin | Mostly vision; experimental LLM. executorch_dart is the pure-Dart FFI sibling. |
 | flutter_onnxruntime | 1.9.0 | 2026-10-06 | 150/160, 51, 26,468 | A I W L M Web | MIT | plugin (native wrappers; web via onnxruntime-web (unverified)) | Most active ORT binding. |
 | onnxruntime | 1.4.1 | 2024-03-27 | 150/160, 73, 13,668 | A I W L M | MIT | plugin | Stale but still downloaded. Forks: onnxruntime_v2 (2026-01), onnxruntime_plus (2026-07, SPM). |
@@ -239,36 +239,36 @@ security.
 
 ## What they do better than we could (at least for v1)
 
-1. **Provider breadth and churn tracking.** dartantic (10+ providers,
+1. Provider breadth and churn tracking. dartantic (10+ providers,
    server-side tools, media generation) and davidmigloz/ai_clients_dart
    (openai_dart 43,853 dl/30d, anthropic_sdk_dart 24,435, googleai_dart,
    mistralai_dart, ollama_dart, all web-capable) keep pace with provider API
    churn. Competing on cloud provider coverage is a losing race; reuse these
    clients.
-2. **Genkit Dart 1.0 is official and Google-backed**: flows, dotprompt, dev UI,
+2. Genkit Dart 1.0 is official and Google-backed: flows, dotprompt, dev UI,
    tracing, MCP, Shelf hosting, and an emerging plugin ecosystem. Being a Genkit
    plugin (model, embedder, retriever, middleware) is likely more valuable than
    being a parallel framework.
-3. **Engine breadth on-device.** flutter_edge_ai covers LiteRT-LM, MediaPipe,
+3. Engine breadth on-device. flutter_edge_ai covers LiteRT-LM, MediaPipe,
    ONNX and OS built-in models (Gemini Nano, Apple FM, Windows AI Foundry,
    Chrome Prompt API), NPU paths (Qualcomm, Intel), speech, model download
    management and LoRA. Google model formats (.litertlm, .task) and Gemma
    first-day support are its moat.
-4. **llamadart's velocity and packaging.** Hook-delivered prebuilt binaries
+4. llamadart's velocity and packaging. Hook-delivered prebuilt binaries
    (no local toolchain), WebGPU web path, llama.cpp plus LiteRT-LM, grammars,
    tool loops, STT/TTS and image generation, already wired into Genkit and
    Dartantic. Matching its llama.cpp feature surface is expensive.
-5. **nobodywho's multi-runtime reach** (Rust core reused across Flutter,
+5. nobodywho's multi-runtime reach (Rust core reused across Flutter,
    Godot, Python, Swift, Kotlin, React Native; 1,555 stars) and
    commercial-friendly EUPL licensing.
-6. **ObjectBox's mature persistent HNSW** (1,580 likes, 187k dl/30d) and the
+6. ObjectBox's mature persistent HNSW (1,580 likes, 187k dl/30d) and the
    sqlite3 package's hooks plus WASM story (2.8M dl/30d) for storage.
-7. **Official MCP and UI**: dart_mcp (dart-lang) and mcp_dart are mature;
+7. Official MCP and UI: dart_mcp (dart-lang) and mcp_dart are mature;
    flutter_ai_toolkit and genui are official Flutter labs UI layers.
 
 ## Unmet needs / gaps (with evidence)
 
-1. **Engine-level constrained decoding that is reliable and portable.**
+1. Engine-level constrained decoding that is reliable and portable.
    - No constrained decoding in the LiteRT/MediaPipe stack:
      https://github.com/DenisovAV/flutter_edge_ai/issues/195 (open),
      https://github.com/leehack/llamadart/issues/174 (open, strict structured
@@ -285,7 +285,7 @@ security.
    - Opportunity: one JSON-Schema-to-grammar compiler in the C++ core used by
      every local engine, plus a pure-Dart incremental JSON validator/repairer
      for web and cloud models.
-2. **Exact tokenization and context budgeting.**
+2. Exact tokenization and context budgeting.
    - Missing usage and confused token limits:
      https://github.com/DenisovAV/flutter_edge_ai/issues/570,
      https://github.com/DenisovAV/flutter_edge_ai/issues/571,
@@ -298,7 +298,7 @@ security.
      desktop-only, dart_sentencepiece_tokenizer lacks a web tag, no unified
      "count, truncate, pack history to budget" API across cloud and local.
      langchain_dart's early asks (#3, #26) were never generalised.
-3. **Flutter web parity.** Native-first designs break or degrade on web:
+3. Flutter web parity. Native-first designs break or degrade on web:
    https://github.com/csells/dartantic/issues/36,
    https://github.com/davidmigloz/langchain_dart/issues/207,
    https://github.com/davidmigloz/langchain_dart/issues/567,
@@ -309,7 +309,7 @@ security.
    https://github.com/Telosnex/fllama/issues/8. llamadart labels web
    experimental with best-effort tool calls; fllama web needs cross-origin
    isolation. ObjectBox and sqlite3_vec have no web build.
-4. **Native packaging pain is the number one complaint class.**
+4. Native packaging pain is the number one complaint class.
    https://github.com/netdur/llama_cpp_dart/issues/50 (prebuilt request),
    https://github.com/netdur/llama_cpp_dart/issues/104,
    https://github.com/netdur/llama_cpp_dart/issues/107 (16 KB pages),
@@ -319,11 +319,11 @@ security.
    rejection), https://github.com/DenisovAV/flutter_edge_ai/issues/316
    (checksum mismatch), https://github.com/DenisovAV/flutter_edge_ai/issues/457
    (macOS dylib bundling), https://github.com/Telosnex/fllama/issues/10.
-   **ggml symbol collisions** when an app links two ggml-based libraries
+   ggml symbol collisions when an app links two ggml-based libraries
    (llama plus whisper): https://github.com/Telosnex/fllama/issues/25,
    https://github.com/netdur/llama_cpp_dart/issues/61. A C++ core should
    namespace or statically hide ggml symbols.
-5. **Isolate, cancellation and lifecycle correctness.**
+5. Isolate, cancellation and lifecycle correctness.
    https://github.com/netdur/llama_cpp_dart/issues/88,
    https://github.com/netdur/llama_cpp_dart/issues/105,
    https://github.com/DenisovAV/flutter_edge_ai/issues/364,
@@ -331,7 +331,7 @@ security.
    https://github.com/DenisovAV/flutter_edge_ai/issues/373,
    https://github.com/DenisovAV/flutter_edge_ai/issues/379,
    https://github.com/leehack/llamadart/issues/629.
-6. **Memory accounting and leaks.**
+6. Memory accounting and leaks.
    https://github.com/DenisovAV/flutter_edge_ai/issues/402,
    https://github.com/DenisovAV/flutter_edge_ai/issues/348,
    https://github.com/DenisovAV/flutter_edge_ai/issues/517,
@@ -339,7 +339,7 @@ security.
    https://github.com/leehack/llamadart/issues/552,
    https://github.com/netdur/llama_cpp_dart/issues/79,
    https://github.com/Telosnex/fllama/issues/15 (model reloaded per request).
-7. **Local tool calling is per-model-family glue that keeps breaking.**
+7. Local tool calling is per-model-family glue that keeps breaking.
    https://github.com/DenisovAV/flutter_edge_ai/issues/228,
    https://github.com/DenisovAV/flutter_edge_ai/issues/367,
    https://github.com/DenisovAV/flutter_edge_ai/issues/551,
@@ -349,7 +349,7 @@ security.
    https://github.com/davidmigloz/langchain_dart/issues/753,
    https://github.com/csells/dartantic/issues/56. Grammar-constrained tool
    calls derived from the model's own chat template would address this.
-8. **Local vector store/RAG that is persistent, cross-platform and web-capable.**
+8. Local vector store/RAG that is persistent, cross-platform and web-capable.
    https://github.com/davidmigloz/langchain_dart/issues/516 (sqlite-vec open
    since 2024), https://github.com/DenisovAV/flutter_edge_ai/issues/131,
    https://github.com/DenisovAV/flutter_edge_ai/issues/232,
@@ -358,11 +358,11 @@ security.
    (embeddings diverge between iOS and Android). Pure-Dart HNSW packages are
    young (local_hnsw: one 2025 release; dart_vector_index: 2 versions);
    mobile_rag_engine needs a Rust toolchain; ObjectBox has no web.
-9. **Security layer.** https://github.com/csells/dartantic/issues/12 (secure
+9. Security layer. https://github.com/csells/dartantic/issues/12 (secure
    client-side API key access, open since 2025-06). No framework offers tool
    permission policies, prompt-injection screening on tool results, or secret
    redaction; standalone guardrail packages have 0 to 2 likes.
-10. **Local models inside agent frameworks remain bolt-ons.**
+10. Local models inside agent frameworks remain bolt-ons.
     https://github.com/csells/dartantic/issues/22,
     https://github.com/davidmigloz/langchain_dart/issues/931,
     https://github.com/genkit-ai/genkit-dart/issues/383. Third-party adapters

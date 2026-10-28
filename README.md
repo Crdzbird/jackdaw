@@ -10,33 +10,59 @@ cloud models, models on the device and models in the browser.
 
 - One `Agent` with typed tools, human approval, durable sessions that
   survive a killed process, sub-agents, context budgets and tracing.
-- Cloud providers: OpenAI and compatible servers, Anthropic, Gemini and
+- Cloud models from OpenAI and compatible servers, Anthropic, Gemini and
   Ollama, through small adapters over `package:http`.
-- On-device models: GGUF through a C++ core on llama.cpp, with
+- GGUF models on the device through a C++ core on llama.cpp, with
   grammar-constrained JSON and tool calls, cancellation within
-  milliseconds and prompt reuse across turns. Prebuilt libraries for
+  milliseconds and prompt reuse across turns. Prebuilt libraries cover
   Android, iOS, macOS, Linux and Windows, so no C++ toolchain is needed.
-- In the browser: the same local models through wllama, with the same
+- The same local models in the browser through wllama, with the same
   prompt format, grammars and tool calling as on the device.
-- Retrieval on the device: embeddings and an exact int8 vector index that
-  searches 100k vectors in under 3 ms on a Pixel 7 Pro.
-- Safety by default: tools from MCP servers and tool output are treated as
-  untrusted, secrets are redacted from traces, and calls that would leak a
-  secret can be blocked.
-- Generative UI on A2UI v1.0: the agent answers with forms, cards and
-  screens built from a catalog of components, held to the catalog by a
-  grammar on local models and validated again on the device; what the
-  user does goes back to the agent. `jackdaw_flutter` draws it in
-  Flutter and `jackdaw_dom` as plain HTML in a web page, or it goes to
-  genui, an a2ui_core renderer or any other UI library through a
-  `UiTarget`. Every message is checked against the catalog before it
-  reaches the screen, unless the app marks it as coming from a source it
-  fully trusts.
+- Embeddings and an exact int8 vector index on the device, which searches
+  100k vectors in under 3 ms on a Pixel 7 Pro.
+- Tools from MCP servers and tool output are treated as untrusted,
+  secrets are redacted from traces, and calls that would leak a secret
+  can be blocked.
+- The agent can answer with forms, cards and screens on A2UI v1.0, built
+  from a catalog of components. Local models are held to the catalog by
+  a grammar, every message is checked again before it reaches the
+  screen, and what the user does goes back to the agent.
+  `jackdaw_flutter` draws it in Flutter and `jackdaw_dom` as plain HTML
+  in a web page, or it goes to genui, an a2ui_core renderer or any other
+  UI library through a `UiTarget`. An app can skip the checks for
+  messages from a source it fully trusts.
 
 The design and its reasoning are in
 [docs/adr/0001-scope-and-architecture.md](docs/adr/0001-scope-and-architecture.md),
 [docs/adr/0002-generative-ui.md](docs/adr/0002-generative-ui.md) and
 [docs/gap-analysis.md](docs/gap-analysis.md).
+
+## Install
+
+Every package is on [pub.dev](https://pub.dev/packages/jackdaw) at
+1.0.0 and needs Dart 3.13 or later; `jackdaw_flutter` needs Flutter
+3.47 or later. Add the core and the providers the app uses, for example
+a cloud model in a Dart program:
+
+```bash
+dart pub add jackdaw jackdaw_openai
+```
+
+A model on the device, with the chat widgets, in a Flutter app:
+
+```bash
+flutter pub add jackdaw jackdaw_native jackdaw_flutter
+```
+
+Agent-built UI as plain HTML in a web page:
+
+```bash
+dart pub add jackdaw jackdaw_dom
+```
+
+`jackdaw_native` downloads the prebuilt library for the target when the
+app builds and checks it against a pinned hash, so nothing else needs
+installing.
 
 ## Quick start
 
@@ -116,28 +142,6 @@ final chat = ChatController(
 open the repository in VS Code to run it from `.vscode/launch.json`.
 `apps/jackdaw_web_bench` compares `jackdaw_dom` with genui_jaspr in
 headless Chrome.
-
-## Claims and evidence
-
-The gap analysis lists twelve measurable claims, and ADR 0002 adds two
-for generative UI. Their status:
-
-| Claim | Status | Evidence |
-|---|---|---|
-| C1 structured output at least 99% schema-valid | Met on the device: 200/200 for Qwen, Llama and Gemma, against 10% to 81.5% without the grammar; web run open | [c1](docs/benchmarks/c1-structured.md) |
-| C2 at least 98% well-formed tool calls, three model families | Met: 100% for Qwen, Llama and Gemma | [c2](docs/benchmarks/c2-tool-calls.md) |
-| C3 cancel within 100 ms at p95 | Met: 8.1 ms on a Pixel 7 Pro | [phase 2](docs/benchmarks/phase2-pixel-7-pro.md) |
-| C4 no memory growth over 100 load cycles | Met: +2.3% | [phase 2](docs/benchmarks/phase2-pixel-7-pro.md) |
-| C5 turn 20 first token within 1.5x of turn 2 | Met: 1.35x, about 23x faster than reprocessing | [phase 2](docs/benchmarks/phase2-pixel-7-pro.md) |
-| C6 no UI frames lost to inference | Streaming frames within budget; a frame at the moment of sending still runs over | [c6](docs/benchmarks/c6-frames-pixel-7-pro.md) |
-| C7 100k vectors: recall@10 at least 0.95, p95 under 10 ms | Met: 0.97 to 0.99, 2.7 ms | [c7](docs/benchmarks/c7-vector-index.md) |
-| C8 same contract suite on native and web | Met | [c8](docs/benchmarks/c8-web-parity.md) |
-| C9 the agent loop runs offline | Met on macOS | [c9](docs/benchmarks/c9-offline.md) |
-| C10 denied tools cannot be approved; secrets never reach traces | Met | tests in `packages/jackdaw` |
-| C11 sessions survive a killed process without repeated effects | Met | tests in `packages/jackdaw` |
-| C12 no C++ toolchain, 16 KB pages, no exported ggml symbols | Met on Android, iOS and macOS; Linux and Windows not yet checked from a fresh app | CI and [ADR](docs/adr/0001-scope-and-architecture.md) |
-| C13 at least 99% of UI answers from a local model validate against the catalog | Measuring | [ADR 0002](docs/adr/0002-generative-ui.md) |
-| C14 applying UI loses no frame on the reference device | Close: 11 slow frames in 20 rounds; genui 515 | [C14](docs/benchmarks/c14-ui-frames.md) |
 
 ## Drawing agent-built UI
 

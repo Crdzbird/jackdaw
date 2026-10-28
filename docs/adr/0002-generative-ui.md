@@ -200,7 +200,7 @@ Running the tool with Qwen2.5 1.5B, Llama 3.2 3B and Gemma 2 2B changed
 the design in five places:
 
 - A component the root does not reach is a warning, not an error: A2UI
-  just does not show it, and treating it as an error made models resend
+  does not show it, and treating it as an error made models resend
   the same screen in a loop.
 - With `adoptOrphans`, on by default, components nothing refers to join
   the root's children in the order they were sent, because small models
