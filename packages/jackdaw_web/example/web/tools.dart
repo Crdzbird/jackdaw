@@ -4,7 +4,7 @@ import 'dart:js_interop_unsafe';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_web/jackdaw_web.dart';
 
-const _wllama = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@3.8.1/esm';
+const _wllama = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm';
 
 void _show(String text) => (globalContext['document']! as JSObject)
     .getProperty<JSObject>('body'.toJS)

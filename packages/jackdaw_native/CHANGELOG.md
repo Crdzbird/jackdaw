@@ -1,3 +1,21 @@
+## 1.2.0
+
+- llama.cpp 1.2.0 when built from source, and in the next prebuilt
+  libraries.
+- JSON and tool calls come about 10 percent faster: a token the grammar
+  rejects no longer makes the core score the whole vocabulary, and the
+  output is the same.
+- `NativeEmbedder` computes several texts at once, up to three times faster
+  for short texts and a small model.
+- The user define `source` names the folder of the C++ sources, which
+  packages on pub.dev do not hold. Without them `build: source` now says
+  so; before, CMake failed.
+- Building from source over the build folder of an older version compiles
+  llama.cpp again. Its files kept the dates of the archive, so old objects
+  could be reused and the library failed to link.
+- The last token of a reply that reaches `maxTokens` is no longer computed
+  in vain.
+
 ## 1.1.0
 
 - Builds from source for the exact iOS and macOS version the app targets,

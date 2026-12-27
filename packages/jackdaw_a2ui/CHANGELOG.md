@@ -1,3 +1,7 @@
+## 1.2.0
+
+- No changes. Released together with the other packages.
+
 ## 1.1.0
 
 - Moves to a2ui_core 0.12. `uiActionFromA2ui` takes its

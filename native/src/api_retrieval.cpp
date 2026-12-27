@@ -13,6 +13,9 @@
 
 namespace {
 
+/// Texts an embedder computes at once, when they fit its token limit.
+constexpr uint32_t kSequences = 16;
+
 bool finite(const float* values, std::size_t count) {
   for (std::size_t i = 0; i < count; ++i) {
     if (!std::isfinite(values[i])) return false;
@@ -37,7 +40,8 @@ int32_t jackdaw_embedder_create(jackdaw_model* model, const jackdaw_embedder_par
     settings.n_ctx = static_cast<uint32_t>(tokens);
     settings.n_batch = static_cast<uint32_t>(tokens);
     settings.n_ubatch = static_cast<uint32_t>(tokens);
-    settings.n_seq_max = 1;
+    settings.n_seq_max = kSequences;
+    settings.kv_unified = true;
     settings.n_threads = threads;
     settings.n_threads_batch = threads;
     settings.embeddings = true;
@@ -71,11 +75,8 @@ int32_t jackdaw_embedder_embed(jackdaw_embedder* embedder, const char* const* te
       if (texts[i] == nullptr || lengths[i] < 0) {
         return jackdaw::fail(JACKDAW_ERR_INVALID_ARGUMENT, "invalid text");
       }
-      const auto status = embedder->embed(texts[i], lengths[i],
-                                          out + static_cast<std::ptrdiff_t>(i) * embedder->dimensions);
-      if (status != JACKDAW_OK) return status;
     }
-    return static_cast<int32_t>(JACKDAW_OK);
+    return embedder->embed(texts, lengths, count, out);
   });
 }
 

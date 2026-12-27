@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 
+#include "batch.hpp"
 #include "model.hpp"
 #include "sampler.hpp"
 #include "text.hpp"
@@ -27,7 +28,7 @@ enum class Step { next, stop, length, cancelled, failed };
 class Run {
  public:
   Run(jackdaw_session& session, const Job& job)
-      : s_(session), job_(job), vocab_(session.model.vocab) {}
+      : s_(session), job_(job), vocab_(session.model.vocab), batch_(session.context) {}
 
   void execute() {
     stats_ = {};
@@ -66,10 +67,7 @@ class Run {
     const auto batch = static_cast<std::size_t>(s_.batch_tokens);
     for (auto i = prefix; i < tokens.size(); i += batch) {
       const auto n = std::min(batch, tokens.size() - i);
-      auto* chunk = const_cast<llama_token*>(tokens.data() + i);
-      if (const auto step = decode(chunk, static_cast<int32_t>(n)); step != Step::next) {
-        return step;
-      }
+      if (const auto step = decode(tokens.data() + i, n); step != Step::next) return step;
       cached.insert(cached.end(), tokens.begin() + static_cast<std::ptrdiff_t>(i),
                     tokens.begin() + static_cast<std::ptrdiff_t>(i + n));
     }
@@ -84,10 +82,10 @@ class Run {
       if (stats_.generated_tokens >= limit || s_.cached.size() >= context) {
         return Step::length;
       }
-      auto token = sample(samplers, s_.context, vocab_);
+      const auto token = sample(samplers, s_.context, vocab_);
       if (llama_vocab_is_eog(vocab_, token)) return Step::stop;
       if (const auto step = emit(piece(vocab_, token)); step != Step::next) return step;
-      ++stats_.generated_tokens;
+      if (++stats_.generated_tokens >= limit) return Step::length;
       if (const auto step = decode(&token, 1); step != Step::next) return step;
       s_.cached.push_back(token);
     }
@@ -102,8 +100,15 @@ class Run {
     return Step::next;
   }
 
-  Step decode(llama_token* tokens, int32_t count) {
-    const auto status = llama_decode(s_.context, llama_batch_get_one(tokens, count));
+  /// Computes count tokens that follow the cached ones, keeping the logits
+  /// of the last.
+  Step decode(const llama_token* tokens, std::size_t count) {
+    batch_.clear();
+    const auto first = static_cast<llama_pos>(s_.cached.size());
+    for (std::size_t i = 0; i < count; ++i) {
+      batch_.add(tokens[i], first + static_cast<llama_pos>(i), 0, i + 1 == count);
+    }
+    const auto status = batch_.process(s_.context, LLAMA_PROCESS_TYPE_DECODE);
     if (status == 0) return Step::next;
     llama_memory_clear(llama_get_memory(s_.context), true);
     s_.cached.clear();
@@ -144,6 +149,7 @@ class Run {
   jackdaw_session& s_;
   const Job& job_;
   const llama_vocab* vocab_;
+  Batch batch_;
   Clock::time_point start_ = Clock::now();
   jackdaw_session_stats stats_{};
   std::string error_;

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:code_assets/code_assets.dart';
 import 'package:hooks/hooks.dart';
 import 'package:jackdaw_native/src/hook/cmake_build.dart';
+import 'package:jackdaw_native/src/hook/native_source.dart';
 import 'package:jackdaw_native/src/hook/native_target.dart';
 import 'package:jackdaw_native/src/hook/prebuilt_library.dart';
 
@@ -32,7 +33,10 @@ Future<Uri> _fromSource(
   BuildOutputBuilder output,
   NativeTarget target,
 ) async {
-  final source = input.packageRoot.resolve('../../native/');
+  final source = nativeSource(
+    input.packageRoot,
+    input.userDefines.path('source'),
+  );
   final llama = input.userDefines.path('llama_cpp_source');
   final built = await CMakeBuild(
     source: source,

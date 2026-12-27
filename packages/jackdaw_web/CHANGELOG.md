@@ -1,3 +1,10 @@
+## 1.2.0
+
+- Tested with wllama 4.1, which generates 2.4 to 2.8 times faster than 3.8
+  and loads models of any size as one file. Point `moduleUrl` and `wasmUrl`
+  at 4.1 to use it; 3.8 still works.
+- `WebEmbedder` embeds a list of texts in one call.
+
 ## 1.1.0
 
 - Tested on Dart 3.14 with current dependencies. No changes to the API.

@@ -1,3 +1,7 @@
+## 1.2.0
+
+- No changes. Released together with the other packages.
+
 ## 1.1.0
 
 - Works without warnings on Flutter 3.50, which deprecates its own Material
