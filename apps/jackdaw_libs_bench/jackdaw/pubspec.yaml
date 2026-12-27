@@ -1,0 +1,21 @@
+name: libs_bench_jackdaw
+description: Times jackdaw with the shared cases.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  jackdaw:
+    path: ../../../packages/jackdaw
+  jackdaw_openai:
+    path: ../../../packages/jackdaw_openai
+  libs_bench_kit:
+    path: ../kit
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0
+
+dependency_overrides:
+  jackdaw:
+    path: ../../../packages/jackdaw

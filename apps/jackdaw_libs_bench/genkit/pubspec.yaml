@@ -1,0 +1,17 @@
+name: libs_bench_genkit
+description: Times Genkit with the shared cases.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  genkit: ^1.0.3
+  genkit_openai: ^1.0.3
+  http: ^1.6.0
+  libs_bench_kit:
+    path: ../kit
+  schemantic: ^1.0.0
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0

@@ -1,3 +1,9 @@
+## 1.6.0
+
+- `sharedSchemaJson` also shares equal parts that were built separately. The
+  schema of a UI tool takes 41 KB where it took 300 KB. `inlineUpTo` writes
+  small schemas out in full.
+
 ## 1.5.0
 
 - An example that runs without a key: a tool that waits for a person, and a

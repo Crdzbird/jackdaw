@@ -17,6 +17,8 @@ dependencies:
     path: ../../packages/jackdaw_flutter
   jackdaw_native:
     path: ../../packages/jackdaw_native
+  jackdaw_web:
+    path: ../../packages/jackdaw_web
   json_schema_builder: ^0.1.7
 
 dev_dependencies:
@@ -39,3 +41,5 @@ hooks:
 dependency_overrides:
   jackdaw:
     path: ../../packages/jackdaw
+  jackdaw_openai:
+    path: ../../packages/jackdaw_openai

@@ -1,17 +1,11 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:jackdaw/jackdaw.dart';
+import 'package:jackdaw_bench/src/app/device/demo_device.dart';
 
 const ObjectSchema _none = ObjectSchema(properties: {});
 
-/// Tools of the demo chat: the device clock, and notes kept in a file in
-/// [folder]. Saving a note waits for the user's approval.
-List<Tool<Object?>> demoTools(String folder) {
-  final notes = File('$folder/notes.json');
-  List<Object?> read() => notes.existsSync()
-      ? jsonDecode(notes.readAsStringSync()) as List<Object?>
-      : <Object?>[];
+/// Tools of the demo chat: the clock, and notes kept by [device]. Saving a
+/// note waits for the user's approval.
+List<Tool<Object?>> demoTools(DemoDevice device) {
   return [
     Tool<Object?>(
       name: 'current_time',
@@ -40,7 +34,7 @@ List<Tool<Object?>> demoTools(String folder) {
       description: 'Every note the user saved, oldest first.',
       input: _none,
       decode: (json) => json,
-      run: (_) => {'notes': read()},
+      run: (_) => {'notes': device.notes},
       idempotent: true,
     ),
     Tool<Object?>(
@@ -52,8 +46,7 @@ List<Tool<Object?>> demoTools(String folder) {
       ),
       decode: (json) => json['text']! as String,
       run: (text) {
-        final all = [...read(), text];
-        notes.writeAsStringSync(jsonEncode(all), flush: true);
+        final all = device.notes = [...device.notes, text];
         return {'saved': text, 'count': all.length};
       },
       requiresApproval: true,

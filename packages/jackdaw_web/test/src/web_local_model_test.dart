@@ -53,6 +53,8 @@ void main() {
     expect(options['grammar'], startsWith('root ::= boolean'));
     expect(options.containsKey('response_format'), isFalse);
     expect(options['stream'], isTrue);
+    expect(options['temperature'], 0);
+    expect(options['stream_options'], {'include_usage': true});
   });
 
   test('cancelling aborts the completion', () async {

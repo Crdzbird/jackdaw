@@ -1,3 +1,12 @@
+## 1.6.0
+
+- Fixes a page that froze when a request had a UI tool: its schema was
+  written out in full and then not used.
+- Replies report how many tokens they used.
+- Without a temperature the likeliest token is picked, as on the device,
+  where the browser used to choose at random. Set
+  `GenerationOptions.temperature` for varied answers.
+
 ## 1.5.0
 
 - No changes. Released together with the other packages.

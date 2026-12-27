@@ -1,48 +1,36 @@
 import 'package:jackdaw/src/schema/schema.dart';
+import 'package:jackdaw/src/schema/schema_parts.dart';
 
-/// The JSON Schema document for [schema] with every composite schema used
-/// more than once written once under `$defs` and referred to by `$ref`.
+/// The JSON Schema document for [schema] with every part used more than
+/// once written once under `$defs` and referred to by `$ref`.
 ///
-/// Schemas built from catalogs reuse the same parts many times; written
-/// out in full they can run to megabytes, written this way they stay small.
-/// Sharing follows identity, so equal schemas built separately are still
-/// written twice.
-Map<String, Object?> sharedSchemaJson(Schema schema) {
-  final uses = Map<Schema, int>.identity();
-  void visit(Schema node) {
-    uses[node] = (uses[node] ?? 0) + 1;
-    if (uses[node] == 1) {
-      node.toJsonWith((child) {
-        visit(child);
-        return const {};
-      });
-    }
+/// Schemas built from catalogs reuse the same parts many times and nest
+/// them; written out in full they can outgrow the memory of the machine,
+/// written this way they stay small. Equal parts are shared even when they
+/// were built separately, and parts shorter than a reference stay in place.
+///
+/// A schema of at most [inlineUpTo] parts is written out in full instead,
+/// for services that do not follow references.
+Map<String, Object?> sharedSchemaJson(Schema schema, {int inlineUpTo = 0}) {
+  final parts = SchemaParts.of(schema);
+  if (parts.writtenOut <= inlineUpTo) return schema.toJson();
+  final names = <int, String>{};
+  final defs = <String, Object?>{};
+  late Map<String, Object?> Function(Schema) encode;
+  Map<String, Object?> define(int part, Schema node) {
+    final name = names[part] = 'd${names.length}';
+    defs[name] = null;
+    defs[name] = node.toJsonWith(encode);
+    return {r'$ref': '#/\$defs/$name'};
   }
 
-  visit(schema);
-  final names = Map<Schema, String>.identity();
-  for (final MapEntry(:key, :value) in uses.entries) {
-    if (value > 1 && _composite(key)) names[key] = 'd${names.length}';
-  }
-  Map<String, Object?> encode(Schema node) => switch (names[node]) {
-    final name? => {r'$ref': '#/\$defs/$name'},
-    null => node.toJsonWith(encode),
+  encode = (node) {
+    final part = parts.idOf(node);
+    if (!parts.shared(part)) return node.toJsonWith(encode);
+    return switch (names[part]) {
+      final name? => {r'$ref': '#/\$defs/$name'},
+      null => define(part, node),
+    };
   };
-  return {
-    ...schema.toJsonWith(encode),
-    if (names.isNotEmpty)
-      r'$defs': {
-        for (final MapEntry(:key, :value) in names.entries)
-          value: key.toJsonWith(encode),
-      },
-  };
+  return {...schema.toJsonWith(encode), if (defs.isNotEmpty) r'$defs': defs};
 }
-
-bool _composite(Schema schema) => switch (schema) {
-  ObjectSchema() ||
-  ArraySchema() ||
-  MapSchema() ||
-  AnyOfSchema() ||
-  UnionSchema() => true,
-  _ => false,
-};

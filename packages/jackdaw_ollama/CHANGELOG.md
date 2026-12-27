@@ -1,3 +1,11 @@
+## 1.6.0
+
+- Fixes a program that froze when a request had a UI tool or asked for a UI
+  reply: the schema was written out in full, which never ended. Parts used
+  more than once are now sent once, under `$defs`.
+- Small tool schemas are still sent in full, since Ollama does not show
+  references in them to the model.
+
 ## 1.5.0
 
 - No changes. Released together with the other packages.

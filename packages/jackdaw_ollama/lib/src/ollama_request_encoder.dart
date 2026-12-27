@@ -25,7 +25,8 @@ Map<String, Object?> encodeChatRequest(
     'messages': [for (final m in request.messages) ..._message(m)],
     if (request.tools.isNotEmpty)
       'tools': [for (final tool in request.tools) _tool(tool)],
-    if (request.responseSchema case final schema?) 'format': schema.toJson(),
+    if (request.responseSchema case final schema?)
+      'format': sharedSchemaJson(schema),
     if (options.isNotEmpty) 'options': options,
     'keep_alive': ?keepAlive,
   };
@@ -66,11 +67,15 @@ List<Map<String, Object?>> _message(Message message) => switch (message.role) {
   ],
 };
 
+/// Ollama does not show references in tool parameters to the model, so only
+/// schemas too large to write out in full have them.
+const _inline = 500;
+
 Map<String, Object?> _tool(ToolSpec tool) => {
   'type': 'function',
   'function': {
     'name': tool.name,
     'description': tool.description,
-    'parameters': tool.input.toJson(),
+    'parameters': sharedSchemaJson(tool.input, inlineUpTo: _inline),
   },
 };
