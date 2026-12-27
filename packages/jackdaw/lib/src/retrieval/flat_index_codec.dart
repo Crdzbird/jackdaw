@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:jackdaw/src/retrieval/flat_vector_index.dart';
+import 'package:jackdaw/src/retrieval/read_floats.dart';
 
 const _magic = 0x4944564a;
 const _version = 1;
@@ -45,16 +46,15 @@ Future<FlatVectorIndex> decodeFlatIndex(Uint8List data) async {
   final ids = (jsonDecode(utf8.decode(data.sublist(idsAt))) as List)
       .cast<String>();
   if (ids.length != count) throw const FormatException('id count mismatch');
+  final vectors = readFloats(data, 16, count * dimensions);
   final index = FlatVectorIndex(dimensions);
-  for (var row = 0; row < count; row++) {
-    final vector = Float32List(dimensions);
-    for (var i = 0; i < dimensions; i++) {
-      vector[i] = bytes.getFloat32(
-        16 + (row * dimensions + i) * 4,
-        Endian.little,
-      );
-    }
-    await index.add({ids[row]: vector});
-  }
+  await index.add({
+    for (final (row, id) in ids.indexed)
+      id: Float32List.sublistView(
+        vectors,
+        row * dimensions,
+        (row + 1) * dimensions,
+      ),
+  });
   return index;
 }

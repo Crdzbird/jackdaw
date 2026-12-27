@@ -1,3 +1,7 @@
+## 1.3.0
+
+- No changes. Released together with the other packages.
+
 ## 1.2.0
 
 - Tested with wllama 4.1, which generates 2.4 to 2.8 times faster than 3.8

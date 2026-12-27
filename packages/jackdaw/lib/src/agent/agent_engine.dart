@@ -7,6 +7,7 @@ import 'package:jackdaw/src/agent/tool_round.dart';
 import 'package:jackdaw/src/message/message.dart';
 import 'package:jackdaw/src/message/role.dart';
 import 'package:jackdaw/src/model/usage.dart';
+import 'package:jackdaw/src/session/append_records.dart';
 import 'package:jackdaw/src/session/session_record.dart';
 import 'package:jackdaw/src/session/session_state.dart';
 import 'package:jackdaw/src/session/session_store.dart';
@@ -44,13 +45,12 @@ final class AgentEngine {
 
   Stream<AgentEvent> _loop() async* {
     final state = SessionState(await _store.load(_sessionId));
-    Future<void> record(SessionRecord r) async {
-      await _store.append(_sessionId, r);
-      state.apply(r);
+    Future<void> record(List<SessionRecord> records) async {
+      await appendRecords(_store, _sessionId, records);
+      records.forEach(state.apply);
     }
 
-    var usage = const Usage();
-    var steps = 0;
+    var (usage, steps) = (const Usage(), 0);
     while (true) {
       final calls = state.openCalls;
       if (calls.isNotEmpty) {
@@ -66,7 +66,7 @@ final class AgentEngine {
           return;
         }
         final results = [for (final call in calls) state.results[call.id]!];
-        await record(MessageRecord(Message(role: Role.tool, parts: results)));
+        await record([MessageRecord(Message(role: Role.tool, parts: results))]);
         continue;
       }
       if (state.answered) {
@@ -84,7 +84,7 @@ final class AgentEngine {
       );
       if (turn.failed) return;
       usage += turn.usage;
-      await record(MessageRecord(turn.toMessage()));
+      await record([MessageRecord(turn.toMessage())]);
     }
   }
 

@@ -46,3 +46,7 @@ measurement shows a gain; the ones that do not are listed as dropped.
 - 1.2.0, native: done. Constrained output 10 percent faster, embeddings up
   to 3.2 times, the browser 2.4 to 2.8 times. See
   [native-1.2.md](../benchmarks/native-1.2.md).
+- 1.3.0, Dart core: done. A second call to a provider starts without the
+  handshakes, journals take half the time and indexes load in less than
+  half. Two bugs that broke a journal after a crash are fixed. See
+  [core-1.3.md](../benchmarks/core-1.3.md).

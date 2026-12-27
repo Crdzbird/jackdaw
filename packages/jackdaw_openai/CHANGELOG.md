@@ -1,3 +1,10 @@
+## 1.3.0
+
+- Requests made without a `client` share connections, so the next call to
+  the same server skips the TCP and TLS handshakes.
+- The connection survives the end of a streamed reply; before, the request
+  was cancelled at `[DONE]`.
+
 ## 1.2.0
 
 - No changes. Released together with the other packages.

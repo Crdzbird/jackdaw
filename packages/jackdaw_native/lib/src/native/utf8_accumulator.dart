@@ -11,6 +11,9 @@ final class Utf8Accumulator {
 
   /// Adds [bytes] and returns the text of every complete character so far.
   String add(List<int> bytes) {
+    if (_pending.isEmpty && bytes.every((byte) => byte < 0x80)) {
+      return String.fromCharCodes(bytes);
+    }
     _pending.addAll(bytes);
     final end = _completeLength();
     final text = utf8.decode(_pending.sublist(0, end), allowMalformed: true);

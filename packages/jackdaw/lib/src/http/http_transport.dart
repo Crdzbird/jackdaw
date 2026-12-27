@@ -3,12 +3,14 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:jackdaw/src/http/read_provider_error.dart';
+import 'package:jackdaw/src/http/shared_client.dart';
 
 /// Posts JSON to a model provider and streams the response body.
 ///
 /// Failed responses become a `ProviderException`. Cancelling the returned
-/// stream aborts the request. Pass a `client` to reuse connections, add a
-/// proxy or record traffic; otherwise a client is created per request.
+/// stream aborts the request. Requests share connections, which close after a
+/// second without a request; pass a `client` to keep them longer, add a
+/// proxy or record traffic.
 final class HttpTransport {
   /// Creates a transport for [provider].
   const factory({required String provider, http.Client? client}) =
@@ -28,7 +30,8 @@ final class HttpTransport {
     required Object? body,
   }) async* {
     final abort = Completer<void>();
-    final client = _client ?? http.Client();
+    final shared = _client == null ? SharedClient() : null;
+    final client = _client ?? shared!.acquire();
     var finished = false;
     try {
       final request =
@@ -43,7 +46,7 @@ final class HttpTransport {
       finished = true;
     } finally {
       if (!finished) abort.complete();
-      if (_client == null) client.close();
+      shared?.release();
     }
   }
 

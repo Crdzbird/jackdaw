@@ -29,6 +29,7 @@ final class ToolCallDecoder
         handleData: (event, sink) {
           if (event case TextDelta(:final text) when calling != false) {
             held.write(text);
+            if (calling ?? false) return;
             final start = '$held'.trimLeft();
             if (start.isEmpty) return;
             calling = start.startsWith('<');

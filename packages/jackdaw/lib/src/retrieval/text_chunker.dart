@@ -33,12 +33,15 @@ final class TextChunker {
   List<Document> split(Document document) {
     final chunks = <List<String>>[];
     var current = <String>[];
+    var size = -1;
     for (final segment in _segments(document.text)) {
-      if (current.isNotEmpty && _size([...current, segment]) > maxChars) {
+      if (current.isNotEmpty && size + 1 + segment.length > maxChars) {
         chunks.add(current);
-        current = [..._tail(current, maxChars - segment.length - 1)];
+        current = _tail(current, maxChars - segment.length - 1);
+        size = current.fold(-1, (sum, part) => sum + 1 + part.length);
       }
       current.add(segment);
+      size += 1 + segment.length;
     }
     if (current.isNotEmpty) chunks.add(current);
     return [
@@ -65,14 +68,13 @@ final class TextChunker {
   }
 
   List<String> _tail(List<String> parts, int room) {
-    final kept = <String>[];
-    for (final part in parts.reversed) {
-      if (_size([part, ...kept]) > math.min(overlap, room)) break;
-      kept.insert(0, part);
+    final limit = math.min(overlap, room);
+    var start = parts.length;
+    var size = -1;
+    while (start > 0 && size + 1 + parts[start - 1].length <= limit) {
+      start--;
+      size += 1 + parts[start].length;
     }
-    return kept;
+    return parts.sublist(start);
   }
-
-  int _size(List<String> parts) =>
-      parts.fold(parts.length - 1, (sum, p) => sum + p.length);
 }

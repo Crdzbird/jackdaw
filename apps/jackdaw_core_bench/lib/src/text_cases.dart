@@ -16,10 +16,6 @@ Future<void> textCases() async {
     tools: [uiTool(target).spec, echoTool.spec],
   );
   await measure('local_prompt_with_ui_tool', () async => localPrompt(request));
-  await measure('grammar_cold_ui_tool', rounds: 60, () async {
-    final fresh = UiTarget.surfaces(basicCatalog);
-    toolCallGrammar([uiTool(fresh).spec]);
-  });
   final document = Document(id: 'd', text: page);
   await measure('chunk_18k_chars', () async => TextChunker().split(document));
 }

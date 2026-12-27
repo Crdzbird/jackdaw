@@ -1,28 +1,34 @@
 import 'dart:ffi';
+import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:jackdaw_native/src/ffi/jackdaw_bindings.g.dart';
 import 'package:jackdaw_native/src/native/native_stats.dart';
 
+/// Bytes that hold nearly every token, so one call reads it.
+const _usualPiece = 64;
+
 /// Copies the piece in [slot] out of [session] and frees the slot.
 ///
 /// Returns no bytes when the slot was already released, which happens for
 /// pieces of a request that was cancelled.
-List<int> readPiece(Pointer<jackdaw_session> session, int slot) =>
+Uint8List readPiece(Pointer<jackdaw_session> session, int slot) =>
     using((arena) {
       final length = arena<Int32>();
-      jackdaw_session_read(session, slot, nullptr, 0, length);
-      if (length.value == 0) return const <int>[];
-      final buffer = arena<Uint8>(length.value);
-      final status = jackdaw_session_read(
-        session,
-        slot,
-        buffer.cast(),
-        length.value,
-        length,
-      );
-      if (status != jackdaw_status.JACKDAW_OK.value) return const <int>[];
-      return List<int>.of(buffer.asTypedList(length.value));
+      Uint8List? read(int capacity) {
+        final buffer = arena<Uint8>(capacity);
+        final status = jackdaw_session_read(
+          session,
+          slot,
+          buffer.cast(),
+          capacity,
+          length,
+        );
+        if (status != jackdaw_status.JACKDAW_OK.value) return null;
+        return Uint8List.fromList(buffer.asTypedList(length.value));
+      }
+
+      return read(_usualPiece) ?? read(length.value) ?? Uint8List(0);
     });
 
 /// Returns the message of the last failed generation on [session].
