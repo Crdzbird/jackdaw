@@ -61,9 +61,11 @@ between models: check the terms of the weights you ship.
 The build hook downloads a prebuilt `libjackdaw` from the project's GitHub
 release and checks its SHA-256 hash against the value pinned in the package,
 so apps need no C++ toolchain. Prebuilt libraries exist for Android (arm64,
-armv7, x86_64), macOS (arm64, x86_64), Linux x64 and Windows x64.
+armv7, x86_64), iOS (devices and simulators), macOS (arm64, x86_64), Linux
+x64 and Windows x64.
 
-For iOS, or to build from source on any platform, add this to the root
+To build from source instead, clone the repository, since packages on
+pub.dev do not hold the C++ sources, and add this to the root
 `pubspec.yaml` of your app or workspace (CMake 3.25+ and Ninja required):
 
 ```yaml
@@ -71,12 +73,17 @@ hooks:
   user_defines:
     jackdaw_native:
       build: source
+      source: ../jackdaw/native
 ```
+
+Inside the repository's own workspace `source` can be left out.
 
 On Android the arm64 build uses ARMv8.2 dot-product instructions
 (Cortex-A55/A75 and newer). On an older phone `LocalModel.open` throws an
 `UnsupportedError` that says so, instead of crashing. To support such phones,
 add `android_cpu: baseline` under the same `jackdaw_native` user defines;
-that build runs everywhere but processes prompts about 2.5x slower. Models are never bundled; you supply the file and
+that build runs everywhere but processes prompts about 2.5x slower.
+
+Models are never bundled; you supply the file and
 its license applies. See `THIRD_PARTY_NOTICES.md` for the code compiled into
 the library.

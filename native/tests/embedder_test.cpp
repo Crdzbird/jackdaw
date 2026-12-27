@@ -77,6 +77,17 @@ TEST_F(EmbedderTest, ProducesUnitVectorsThatReflectMeaning) {
   EXPECT_NEAR(cosine(vectors[0], vectors[3]), 1.0, 1e-4);
 }
 
+TEST_F(EmbedderTest, TextsEmbeddedTogetherMatchTheSameTextsAlone) {
+  std::vector<std::string> texts;
+  for (int i = 0; i < 40; ++i) {
+    texts.push_back("Note " + std::to_string(i) + ": " + std::string(static_cast<std::size_t>(i), 'x'));
+  }
+  const auto together = embed(texts);
+  for (std::size_t i = 0; i < texts.size(); ++i) {
+    EXPECT_GT(cosine(together[i], embed({texts[i]})[0]), 0.999) << texts[i];
+  }
+}
+
 TEST_F(EmbedderTest, CutsLongTextsAndAcceptsEmptyOnes) {
   std::string long_text;
   for (int i = 0; i < 400; ++i) long_text += "jackdaw ";

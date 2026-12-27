@@ -2,8 +2,8 @@
 
 In-browser inference for `jackdaw`. Web only.
 
-`WebLocalModel` runs a GGUF model with [wllama](https://github.com/ngxson/wllama)
-3.8, llama.cpp compiled to WebAssembly, behind the same `LanguageModel`
+`WebLocalModel` runs a GGUF model with [wllama](https://github.com/ngxson/wllama) 4,
+llama.cpp compiled to WebAssembly, behind the same `LanguageModel`
 interface as every other jackdaw model.
 
 ```dart
@@ -22,13 +22,14 @@ final answer = await generateJson(model, [Message.user('Is it day?')], schema);
 
 The wllama JavaScript module and wasm binary are not bundled and are never
 fetched implicitly: host them with your app, or pass URLs of a pinned CDN
-copy such as `https://cdn.jsdelivr.net/npm/@wllama/wllama@3.8.1/esm/index.js`.
+copy such as `https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js`.
 Multi-threading needs the page served with `Cross-Origin-Opener-Policy:
 same-origin` and `Cross-Origin-Embedder-Policy: require-corp`; without them
-wllama runs single-threaded. Model files above 2 GB must be split.
+wllama runs on one thread, about four times slower. wllama 3.8 still
+works, at less than half the speed of 4.1, and needs model files above
+2 GB split.
 
 `WebEmbedder` embeds text for retrieval with the pure Dart
 `FlatVectorIndex`; see `example/web/embed.dart`. With all-minilm its
-vectors match Ollama's for the same GGUF file (cosine 1.0). Texts are sent
-one per call, because wllama 3.8 embeds only the first text of a list.
+vectors match Ollama's for the same GGUF file (cosine 1.0).
 

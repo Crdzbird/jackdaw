@@ -37,3 +37,12 @@ measurement shows a gain; the ones that do not are listed as dropped.
 5. Upkeep: a guide to the code, a runnable example for the core package
    and simpler code where the analysis found it hard to follow.
 6. Benchmarks: against 1.0.0 and against other Dart agent libraries.
+
+## Results
+
+- 1.1.0, toolchain: done. jackdaw_flutter stays on the Material library of
+  the Flutter SDK, since `material_ui` widgets fail in apps that have not
+  moved to it.
+- 1.2.0, native: done. Constrained output 10 percent faster, embeddings up
+  to 3.2 times, the browser 2.4 to 2.8 times. See
+  [native-1.2.md](../benchmarks/native-1.2.md).

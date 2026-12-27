@@ -6,8 +6,10 @@ compiled into it.
 
 ## llama.cpp and ggml
 
-- Source: https://github.com/ggml-org/llama.cpp, tag v0.6.0
-- Archive SHA-256: 09b36dba235fcac180efff18514da7038e65d8e5b9e4aefa59238468abfdec12
+- Source: https://github.com/ggml-org/llama.cpp, tag v1.2.0
+- Archive SHA-256: 37b7738ab4410424bc0534720c39b9cfd0157f2ee99f971b2428f512c386f895
+- The prebuilt libraries of `native-v0.1.0-dev.6` hold tag v0.6.0, archive
+  SHA-256 09b36dba235fcac180efff18514da7038e65d8e5b9e4aefa59238468abfdec12
 - License: MIT
 
 ```text

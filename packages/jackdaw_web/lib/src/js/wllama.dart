@@ -1,6 +1,6 @@
 import 'dart:js_interop';
 
-/// A `Wllama` instance from the wllama 3.8 ES module.
+/// A `Wllama` instance from the wllama ES module.
 extension type Wllama._(JSObject _) implements JSObject {
   /// Downloads (or reads from cache) and loads a GGUF model.
   external JSPromise<JSAny?> loadModelFromUrl(JSString url, JSObject params);

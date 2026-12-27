@@ -39,9 +39,9 @@ endif()
 
 FetchContent_Declare(
   llama_cpp
-  URL https://github.com/ggml-org/llama.cpp/archive/refs/tags/v0.6.0.tar.gz
-  URL_HASH SHA256=09b36dba235fcac180efff18514da7038e65d8e5b9e4aefa59238468abfdec12
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+  URL https://github.com/ggml-org/llama.cpp/archive/refs/tags/v1.2.0.tar.gz
+  URL_HASH SHA256=37b7738ab4410424bc0534720c39b9cfd0157f2ee99f971b2428f512c386f895
+  DOWNLOAD_EXTRACT_TIMESTAMP FALSE
   SYSTEM)
 FetchContent_MakeAvailable(llama_cpp)
 if(MSVC)
@@ -117,7 +117,7 @@ if(JACKDAW_BUILD_TESTS)
     googletest
     URL https://github.com/google/googletest/archive/refs/tags/v1.18.0.tar.gz
     URL_HASH SHA256=6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
-    DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    DOWNLOAD_EXTRACT_TIMESTAMP FALSE)
   set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
   FetchContent_MakeAvailable(googletest)
   enable_testing()
@@ -128,6 +128,7 @@ if(JACKDAW_BUILD_TESTS)
     tests/live_objects_test.cpp
     tests/model_test.cpp
     tests/piece_ring_test.cpp
+    tests/sampler_test.cpp
     tests/vector_index_test.cpp)
   target_include_directories(jackdaw_tests PRIVATE src)
   target_link_libraries(jackdaw_tests PRIVATE jackdaw_core GTest::gtest_main)
@@ -135,10 +136,12 @@ if(JACKDAW_BUILD_TESTS)
   gtest_discover_tests(jackdaw_tests DISCOVERY_MODE PRE_TEST)
 endif()
 
-option(JACKDAW_BUILD_BENCH "Build the jackdaw_speed device benchmark" OFF)
+option(JACKDAW_BUILD_BENCH "Build the device benchmarks" OFF)
 if(JACKDAW_BUILD_BENCH)
-  add_executable(jackdaw_speed bench/jackdaw_speed.cpp)
-  target_link_libraries(jackdaw_speed PRIVATE jackdaw_core)
+  foreach(bench jackdaw_speed jackdaw_embed)
+    add_executable(${bench} bench/${bench}.cpp)
+    target_link_libraries(${bench} PRIVATE jackdaw_core)
+  endforeach()
 endif()
 option(JACKDAW_BUILD_FUZZERS "Build the fuzz targets and the grammar checker" OFF)
 if(JACKDAW_BUILD_FUZZERS)
