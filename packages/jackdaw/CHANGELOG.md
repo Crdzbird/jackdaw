@@ -1,3 +1,17 @@
+## 1.4.0
+
+- Follows the final A2UI v1.0. Messages carry the version `1.0`, and
+  components use `@checks` and `@accessibility`. Messages of the drafts,
+  as in sessions saved by earlier versions, are still read.
+- In your own catalog, name the checks of an input `@checks`. A prop named
+  `checks` keeps working.
+- TextField requires a `value`, as in the final specification.
+- Messages from other agents may nest function calls eight deep, not two.
+- `UiTarget.forward` names the catalog of every new surface, which other
+  renderers need.
+- A message that does not match the schemas is reported with the field that
+  is wrong. Some were reported as a missing `createSurface`.
+
 ## 1.3.0
 
 - Requests made without a `client` share connections: 0.2 ms for a second

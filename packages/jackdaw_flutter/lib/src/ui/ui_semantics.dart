@@ -5,7 +5,7 @@ import 'package:jackdaw_flutter/src/ui/ui_node.dart';
 /// [widget] with the accessibility attributes of [node]: hidden ones are
 /// left out of the semantics tree, and a label and live region are added.
 Widget uiSemantics(UiNode node, Widget widget) {
-  final attributes = node.component.props['accessibility'];
+  final attributes = node.component.props['@accessibility'];
   if (attributes is! Map<String, Object?>) return widget;
   final evaluator = node.controller.evaluator;
   Object? read(String key) {

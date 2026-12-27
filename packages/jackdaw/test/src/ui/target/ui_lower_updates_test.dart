@@ -5,7 +5,7 @@ void main() {
   test('updates, deletes, actions and escapes are lowered too', () {
     final lowered = uiLowerToV09([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'updateComponents': {
           'surfaceId': 's',
           'components': [
@@ -43,16 +43,16 @@ void main() {
         },
       },
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'updateDataModel': {'surfaceId': 's', 'path': '/a', 'value': null},
       },
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'deleteSurface': {'surfaceId': 's'},
       },
-      {'version': 'v1.0'},
+      {'version': '1.0'},
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'createSurface': {'surfaceId': 'c', 'catalogId': 'mine'},
       },
     ], basicCatalog);

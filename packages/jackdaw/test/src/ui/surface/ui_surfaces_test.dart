@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 import '../ui_fixtures.dart';
 
 Map<String, Object?> envelope(String kind, Map<String, Object?> body) => {
-  'version': 'v1.0',
+  'version': '1.0',
   kind: body,
 };
 
@@ -42,7 +42,7 @@ void main() {
     final twice = ui.apply(envelope('createSurface', {'surfaceId': 'x'}));
     expect(twice.single.message, 'There is already a surface x.');
     expect(twice.single.toJson(), {
-      'version': 'v1.0',
+      'version': '1.0',
       'error': {
         'code': 'VALIDATION_FAILED',
         'surfaceId': 'x',

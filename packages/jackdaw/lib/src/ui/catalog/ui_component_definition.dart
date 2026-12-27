@@ -44,10 +44,14 @@ final class UiComponentDefinition {
   Map<String, Object?> toJson() => {
     'type': 'object',
     'description': description,
+    if (props.properties.containsKey('@checks'))
+      'allOf': [
+        {r'$ref': r'common_types.json#/$defs/Checkable'},
+      ],
     'properties': {
       'component': {'const': name},
       for (final MapEntry(:key, :value) in props.properties.entries)
-        key: value.toJson(),
+        if (key != '@checks') key: value.toJson(),
     },
     'required': ['component', ...props.required],
     'allowedParents': ?allowedParents,

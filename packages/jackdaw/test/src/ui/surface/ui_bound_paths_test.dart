@@ -6,7 +6,7 @@ void main() {
     expect(
       uiBoundPaths({
         'text': {'@path': 'name'},
-        'checks': [
+        '@checks': [
           {
             '@call': 'required',
             'args': {

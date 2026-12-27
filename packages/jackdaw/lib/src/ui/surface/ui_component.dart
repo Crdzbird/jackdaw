@@ -20,7 +20,8 @@ final class UiComponent {
   /// The name of the component in the catalog.
   final String type;
 
-  /// Every other property, including `accessibility`.
+  /// Every other property, including `@accessibility` and
+  /// `@checks`.
   final Map<String, Object?> props;
 
   /// The component as A2UI sends it.

@@ -31,7 +31,7 @@ String uiGuideExample(UiFormat format) => switch (format) {
         '"dataModel": {"name": ""}}',
   UiFormat.messages =>
     'Example, a name field and a button that sends it:\n'
-        '[{"version": "v1.0", "createSurface": {"surfaceId": "greet", '
+        '[{"version": "1.0", "createSurface": {"surfaceId": "greet", '
         '"components": [ '
         '{"id": "root", "component": "Column", "children": ["name", "go"]}, '
         '{"id": "name", "component": "TextField", "label": "Name", '

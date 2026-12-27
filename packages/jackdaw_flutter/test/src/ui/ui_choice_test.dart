@@ -62,7 +62,7 @@ void main() {
       tester,
       [
         choices({
-          'checks': [
+          '@checks': [
             {
               'condition': {
                 '@call': 'required',

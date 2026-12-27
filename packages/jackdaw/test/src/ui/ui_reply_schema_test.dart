@@ -20,7 +20,7 @@ void main() {
     final body = formSurface['createSurface']! as Map<String, Object?>;
     final components = [...body['components']! as List<Object?>];
     final late = {
-      'version': 'v1.0',
+      'version': '1.0',
       'createSurface': {
         ...body,
         'components': [...components.skip(1), components.first],

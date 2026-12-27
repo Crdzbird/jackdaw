@@ -13,7 +13,7 @@ import 'package:web/web.dart' as web;
   final controller =
       UiDomController(basicCatalog, host: links, onAction: onAction)..applyAll([
         {
-          'version': 'v1.0',
+          'version': '1.0',
           'createSurface': {
             'surfaceId': 's',
             'components': components,
@@ -36,6 +36,6 @@ Map<String, Object?> c(
 
 /// The A2UI message that writes [value] at [path] of surface `s`.
 Map<String, Object?> write(String path, Object? value) => {
-  'version': 'v1.0',
+  'version': '1.0',
   'updateDataModel': {'surfaceId': 's', 'path': path, 'value': value},
 };

@@ -24,7 +24,7 @@ void main() {
           'label': 'Name',
           'placeholder': 'Your name',
           'value': {'@path': '/name'},
-          'checks': [_required],
+          '@checks': [_required],
         }),
       ],
       data: {'name': 'Ada'},

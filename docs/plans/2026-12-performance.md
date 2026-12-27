@@ -50,3 +50,7 @@ measurement shows a gain; the ones that do not are listed as dropped.
   handshakes, journals take half the time and indexes load in less than
   half. Two bugs that broke a journal after a crash are fixed. See
   [core-1.3.md](../benchmarks/core-1.3.md).
+- 1.4.0, A2UI: done. jackdaw writes the final v1.0 and still reads the
+  drafts, and a2ui_core receives v1.0. The 43 examples A2UI publishes for
+  the basic catalog all apply. The web renderer now passes on labels for
+  screen readers.

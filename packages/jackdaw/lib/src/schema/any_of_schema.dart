@@ -3,8 +3,9 @@ part of 'schema.dart';
 /// Schema for a value that matches at least one of several [options], such
 /// as a string or an object that binds to data.
 ///
-/// An invalid value is explained by the option it comes closest to, one
-/// whose type it has where there is such an option. Prefer [UnionSchema]
+/// An invalid value is explained by the option it comes closest to: an
+/// object schema whose required keys it has, then an option whose type it
+/// has, where there is one. Prefer [UnionSchema]
 /// for objects that carry a tag. Constrained decoding emits a value of
 /// exactly one option.
 final class AnyOfSchema extends Schema {
@@ -24,12 +25,18 @@ final class AnyOfSchema extends Schema {
 
   @override
   List<SchemaViolation> validate(Object? value, {String path = r'$'}) {
+    if (options.any((option) => option.accepts(value))) return const [];
+    final shaped = [
+      for (final option in options)
+        if (option case ObjectSchema(:final required)
+            when value is Map && required.every(value.containsKey))
+          option,
+    ];
     List<SchemaViolation>? closest;
     int distance(List<SchemaViolation> found) =>
         found.length + (found.any((v) => v.path == path) ? options.length : 0);
-    for (final option in options) {
+    for (final option in shaped.isEmpty ? options : shaped) {
       final violations = option.validate(value, path: path);
-      if (violations.isEmpty) return const [];
       if (closest == null || distance(violations) < distance(closest)) {
         closest = violations;
       }

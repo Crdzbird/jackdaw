@@ -28,6 +28,10 @@ void main() {
     expect(json['required'], ['component', 'label', 'value']);
     final properties = json['properties']! as Map<String, Object?>;
     expect(properties['component'], {'const': 'CheckBox'});
+    expect(properties.keys, isNot(contains('@checks')));
+    expect(json['allOf'], [
+      {r'$ref': r'common_types.json#/$defs/Checkable'},
+    ]);
     expect(properties['value'], {
       r'$ref': r'common_types.json#/$defs/DynamicBoolean',
       'description': 'Whether it is checked, usually a binding.',

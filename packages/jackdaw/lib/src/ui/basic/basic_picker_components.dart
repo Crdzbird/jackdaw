@@ -32,7 +32,7 @@ final List<UiComponentDefinition> basicPickerComponents = [
         'filterable': const Schema.boolean(
           description: 'Whether a search field filters the options.',
         ),
-        'checks': basicChecks,
+        '@checks': basicChecks,
         'weight': basicWeight,
       },
       required: ['options', 'value'],
@@ -54,7 +54,7 @@ final List<UiComponentDefinition> basicPickerComponents = [
         'steps': const Schema.integer(
           description: 'Number of steps the range snaps to, at least 1.',
         ),
-        'checks': basicChecks,
+        '@checks': basicChecks,
         'weight': basicWeight,
       },
       required: ['max', 'value'],
@@ -75,7 +75,7 @@ final List<UiComponentDefinition> basicPickerComponents = [
         ),
         'min': text('The earliest allowed ISO 8601 value.'),
         'max': text('The latest allowed ISO 8601 value.'),
-        'checks': basicChecks,
+        '@checks': basicChecks,
         'weight': basicWeight,
       },
       required: ['value'],

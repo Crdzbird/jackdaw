@@ -1,3 +1,7 @@
+## 1.4.0
+
+- No changes. Released together with the other packages.
+
 ## 1.3.0
 
 - Requests made without a `client` share connections, so the next call to

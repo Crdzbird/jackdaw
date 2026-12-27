@@ -4,8 +4,8 @@ const Schema _surfaceId = Schema.string(description: 'The surface id.');
 
 const Schema _anyValue = Schema.raw({});
 
-/// The A2UI v1.0 version every message carries.
-const String uiProtocolVersion = 'v1.0';
+/// The version every A2UI v1.0 message carries.
+const String uiProtocolVersion = '1.0';
 
 /// The schema of the A2UI v1.0 agent-to-renderer messages a model may send
 /// for surfaces of the catalog [catalogId], with [components] as the list

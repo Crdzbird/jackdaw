@@ -1,3 +1,10 @@
+## 1.4.0
+
+- `A2uiCoreTarget` sends A2UI v1.0 to a processor with v1.0 catalogs, so
+  placeholders, slider steps and video posters are no longer dropped. A
+  processor with v0.9 catalogs still receives v0.9.
+- `a2uiProtocolOf` tells which version a processor receives.
+
 ## 1.3.0
 
 - No changes. Released together with the other packages.

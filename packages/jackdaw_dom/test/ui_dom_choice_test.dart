@@ -36,7 +36,7 @@ void main() {
         _picker('many', '/many', {
           'variant': 'multipleSelection',
           'displayStyle': 'chips',
-          'checks': [
+          '@checks': [
             {
               'condition': {
                 '@call': 'required',

@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 import '../ui_fixtures.dart';
 
 Map<String, Object?> envelope(String kind, Map<String, Object?> body) => {
-  'version': 'v1.0',
+  'version': '1.0',
   kind: body,
 };
 

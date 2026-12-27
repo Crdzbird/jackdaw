@@ -54,7 +54,7 @@ void main() {
             {'label': 'Red', 'value': 'r'},
           ],
           'value': {'@path': '/chosen'},
-          'checks': [
+          '@checks': [
             {
               'condition': {
                 '@call': 'required',

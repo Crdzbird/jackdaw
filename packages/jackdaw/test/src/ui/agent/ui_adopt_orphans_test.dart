@@ -2,7 +2,7 @@ import 'package:jackdaw/jackdaw.dart';
 import 'package:test/test.dart';
 
 Map<String, Object?> create(List<Object?> components) => {
-  'version': 'v1.0',
+  'version': '1.0',
   'createSurface': {'surfaceId': 's', 'components': components},
 };
 
@@ -50,7 +50,7 @@ void main() {
       {'id': 'a', 'component': 'Divider'},
     ]);
     final update = {
-      'version': 'v1.0',
+      'version': '1.0',
       'updateComponents': {
         'surfaceId': 's',
         'components': [

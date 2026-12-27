@@ -32,15 +32,15 @@ void main() {
       }),
       c('a', 'Text', {
         'text': 'Total',
-        'accessibility': {'label': 'Order total', 'live': 'polite'},
+        '@accessibility': {'label': 'Order total', 'live': 'polite'},
       }),
       c('b', 'Text', {
         'text': 'Secret',
-        'accessibility': {'hidden': true},
+        '@accessibility': {'hidden': true},
       }),
       c('c', 'Text', {
         'text': 'Plain',
-        'accessibility': {
+        '@accessibility': {
           'label': {
             '@call': 'formatDate',
             'args': {'value': 'soon', 'format': 'y'},

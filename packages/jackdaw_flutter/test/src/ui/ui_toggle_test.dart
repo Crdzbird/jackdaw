@@ -13,7 +13,7 @@ void main() {
         c('root', 'CheckBox', {
           'label': 'Agree',
           'value': {'@path': '/ok'},
-          'checks': [
+          '@checks': [
             {
               'condition': {'@path': '/ok'},
               'message': 'You must agree.',
