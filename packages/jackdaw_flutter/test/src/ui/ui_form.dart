@@ -1,7 +1,7 @@
 /// A sign-up form: a bound email field with a check and a button that
 /// sends it.
 const Map<String, Object?> signupForm = {
-  'version': 'v1.0',
+  'version': '1.0',
   'createSurface': {
     'surfaceId': 'signup',
     'components': [
@@ -15,7 +15,7 @@ const Map<String, Object?> signupForm = {
         'component': 'TextField',
         'label': 'Email',
         'value': {'@path': '/form/email'},
-        'checks': [
+        '@checks': [
           {
             'condition': {
               '@call': 'email',
@@ -40,7 +40,7 @@ const Map<String, Object?> signupForm = {
             },
           },
         },
-        'checks': [
+        '@checks': [
           {
             'condition': {
               '@call': 'email',

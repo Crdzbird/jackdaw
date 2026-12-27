@@ -32,6 +32,24 @@ void main() {
     expect(check(text, {'@path': '/name'}), isEmpty);
   });
 
+  test('an object is explained by the option whose keys it has', () {
+    Schema kind(String name) => ObjectSchema(
+      properties: {name: const Schema.array(items: Schema.string())},
+      required: [name],
+    );
+    final kinds = Schema.anyOf([kind('a'), kind('b')]);
+    expect(
+      check(kinds, {
+        'b': [1, 2, 3],
+      }),
+      [
+        r'$.b[0] expected a string',
+        r'$.b[1] expected a string',
+        r'$.b[2] expected a string',
+      ],
+    );
+  });
+
   test('otherwise the closest option explains the problem', () {
     expect(check(text, {'@path': 1}), [r'$.@path expected a string']);
     expect(check(text, 3), [r'$ expected a string']);

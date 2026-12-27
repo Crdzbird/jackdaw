@@ -1,9 +1,11 @@
 import 'package:jackdaw/src/schema/schema.dart';
 import 'package:jackdaw/src/ui/catalog/ui_catalog.dart';
 import 'package:jackdaw/src/ui/schema/ui_catalog_guide.dart';
+import 'package:jackdaw/src/ui/schema/ui_component_list_schema.dart';
 import 'package:jackdaw/src/ui/schema/ui_component_schema.dart';
 import 'package:jackdaw/src/ui/schema/ui_format.dart';
 import 'package:jackdaw/src/ui/schema/ui_message_schema.dart';
+import 'package:jackdaw/src/ui/schema/ui_read_schema.dart';
 import 'package:jackdaw/src/ui/schema/ui_reply_schema.dart';
 import 'package:jackdaw/src/ui/schema/ui_tree_schema.dart';
 import 'package:jackdaw/src/ui/schema/ui_value_schemas.dart';
@@ -34,7 +36,7 @@ final class UiSchemas {
   /// The catalog the schemas describe.
   final UiCatalog catalog;
 
-  /// How deeply function calls may nest inside a value.
+  /// How deeply function calls may nest inside a value a model writes.
   final int callDepth;
 
   /// The most components one message may carry.
@@ -49,12 +51,12 @@ final class UiSchemas {
   /// One component on a surface, told apart by its `component` name.
   late final UnionSchema component = _union(values);
 
-  /// One agent-to-renderer message.
-  late final Schema message = uiMessageSchema(catalog.id, _components);
+  /// One message as surfaces read it, with calls deeper than [callDepth].
+  late final Schema message = uiReadSchema(this);
 
   /// A list of agent-to-renderer messages, applied in order.
   late final Schema messages = Schema.array(
-    items: message,
+    items: uiMessageSchema(catalog.id, _components),
     minItems: 1,
     maxItems: 4,
     description: 'A2UI v1.0 messages, applied in order.',
@@ -64,7 +66,11 @@ final class UiSchemas {
   /// root first. Local models read the catalog guide, not the schema.
   late final Schema reply = uiReplySchema(
     catalog,
-    created: _list(component, first: _union(values, root: true)),
+    created: uiComponentListSchema(
+      component,
+      maxComponents,
+      first: _union(values, root: true),
+    ),
     updates: uiUpdateMessages(_components),
   );
 
@@ -79,14 +85,9 @@ final class UiSchemas {
     guide: uiCatalogGuide(catalog, format: UiFormat.tree),
   );
 
-  late final Schema _components = _list(component);
-
-  Schema _list(Schema items, {Schema? first}) => Schema.array(
-    items: items,
-    prefixItems: [?first],
-    minItems: 1,
-    maxItems: maxComponents,
-    description: 'The components; one of them has the id root.',
+  late final Schema _components = uiComponentListSchema(
+    component,
+    maxComponents,
   );
 
   UnionSchema _union(UiValueSchemas from, {bool root = false}) =>

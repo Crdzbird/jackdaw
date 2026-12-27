@@ -45,7 +45,7 @@ void main() {
     expect(find.bySemanticsLabel(RegExp('^Assistant showed')), findsOneWidget);
     ui.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'deleteSurface': {'surfaceId': 'signup'},
       },
     ]);

@@ -1,10 +1,12 @@
 import 'package:jackdaw/src/ui/catalog/ui_catalog.dart';
 import 'package:jackdaw/src/ui/schema/ui_message_schema.dart';
 import 'package:jackdaw/src/ui/schema/ui_schemas.dart';
+import 'package:jackdaw/src/ui/surface/ui_final_message.dart';
 import 'package:jackdaw/src/ui/surface/ui_message_parts.dart';
 import 'package:jackdaw/src/ui/surface/ui_problem.dart';
 import 'package:jackdaw/src/ui/surface/ui_surfaces.dart';
 import 'package:jackdaw/src/ui/target/ui_lower_v09.dart';
+import 'package:jackdaw/src/ui/target/ui_name_catalog.dart';
 import 'package:jackdaw/src/ui/target/ui_protocol.dart';
 import 'package:jackdaw/src/ui/target/ui_target.dart';
 
@@ -12,7 +14,8 @@ import 'package:jackdaw/src/ui/target/ui_target.dart';
 /// and passes the ones that show to another renderer through [send], in
 /// [protocol].
 ///
-/// A surface created again is deleted first, as strict renderers require.
+/// A surface created again is deleted first, and every new surface names its
+/// catalog, as strict renderers require.
 final class UiForwardTarget implements UiTarget {
   /// Creates a target for [catalog] that hands messages to [send].
   factory(
@@ -39,7 +42,14 @@ final class UiForwardTarget implements UiTarget {
   UiSchemas get schemas => _shadow.schemas;
 
   @override
-  List<UiProblem> show(List<Object?> messages, {bool partial = false}) {
+  List<UiProblem> show(List<Object?> sent, {bool partial = false}) {
+    final messages = [
+      for (final message in sent)
+        uiNameCatalog(
+          uiFinalMessage(message, schemas.catalog),
+          schemas.catalog,
+        ),
+    ];
     final existing = _shadow.surfaces.keys.toSet();
     final problems = _shadow.show(messages, partial: partial);
     if (!partial && problems.any((p) => !p.warning)) return problems;

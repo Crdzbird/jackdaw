@@ -3,16 +3,22 @@ import 'package:jackdaw/src/ui/catalog/ui_return_type.dart';
 
 const Set<String> _newInV10 = {'placeholder', 'steps', 'posterUrl'};
 
+const Map<String, String> _shared = {
+  '@checks': 'checks',
+  '@accessibility': 'accessibility',
+};
+
 /// [component] written for A2UI v0.9: checks with a message, events
-/// without a user message, and no props new in v1.0.
+/// without a user message, `checks` and `accessibility` without the `@`,
+/// and no props new in v1.0.
 Map<String, Object?> uiLowerComponentV09(
   Map<String, Object?> component,
   UiCatalog c,
 ) => {
   for (final MapEntry(:key, :value) in component.entries)
     if (!_newInV10.contains(key))
-      key: switch (key) {
-        'checks' => [
+      _shared[key] ?? key: switch (key) {
+        '@checks' || 'checks' => [
           if (value case final List<Object?> rules)
             for (final rule in rules.whereType<Map<String, Object?>>())
               {

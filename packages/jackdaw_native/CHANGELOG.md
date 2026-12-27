@@ -1,3 +1,7 @@
+## 1.4.0
+
+- No changes. Released together with the other packages.
+
 ## 1.3.0
 
 - Each generated token is read with one native call, not two.

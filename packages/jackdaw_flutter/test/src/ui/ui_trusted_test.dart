@@ -7,7 +7,7 @@ void main() {
     final controller = UiSurfaceController(basicCatalog);
     final problems = controller.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'createSurface': {
           'surfaceId': 's',
           'components': [

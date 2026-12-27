@@ -5,7 +5,7 @@ import '../support/replies_model.dart';
 import '../ui_fixtures.dart';
 
 Map<String, Object?> broken() => {
-  'version': 'v1.0',
+  'version': '1.0',
   'createSurface': {
     'surfaceId': 'signup',
     'components': [

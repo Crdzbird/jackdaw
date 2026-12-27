@@ -19,7 +19,7 @@ Future<UiSurfaceController> showSurface(
   );
   controller.surfaces.applyAll([
     {
-      'version': 'v1.0',
+      'version': '1.0',
       'createSurface': {
         'surfaceId': 's',
         'components': components,

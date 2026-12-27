@@ -20,7 +20,7 @@ ObjectSchema uiComponentSchema(
   properties: {
     'id': root ? _rootId : _id,
     ...props.properties,
-    'accessibility': accessibility,
+    '@accessibility': accessibility,
   },
   required: ['id', ...props.required],
   description: definition.description,

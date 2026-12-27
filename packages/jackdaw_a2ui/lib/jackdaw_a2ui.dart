@@ -8,4 +8,5 @@
 library;
 
 export 'src/a2ui_core_target.dart';
+export 'src/a2ui_protocol_of.dart';
 export 'src/ui_action_from_a2ui.dart';

@@ -6,6 +6,7 @@ import 'package:jackdaw/src/ui/catalog/ui_catalog.dart';
 import 'package:jackdaw/src/ui/schema/ui_catalog_schemas.dart';
 import 'package:jackdaw/src/ui/schema/ui_schemas.dart';
 import 'package:jackdaw/src/ui/surface/ui_apply_message.dart';
+import 'package:jackdaw/src/ui/surface/ui_final_message.dart';
 import 'package:jackdaw/src/ui/surface/ui_message_parts.dart';
 import 'package:jackdaw/src/ui/surface/ui_problem.dart';
 import 'package:jackdaw/src/ui/surface/ui_surface.dart';
@@ -16,7 +17,8 @@ import 'package:jackdaw/src/ui/target/ui_target.dart';
 
 /// The surfaces built from A2UI v1.0 messages for one catalog. Each
 /// message is validated before it is applied; one that does not match the
-/// schemas changes nothing. Problems come back as A2UI `error` messages.
+/// schemas changes nothing. Messages of the v1.0 drafts are read too.
+/// Problems come back as A2UI `error` messages.
 final class UiSurfaces implements UiTarget {
   /// Creates an empty set of surfaces for [catalog].
   factory(UiCatalog catalog, {UiSchemas? schemas}) = UiSurfaces._;
@@ -59,20 +61,18 @@ final class UiSurfaces implements UiTarget {
     final saved = atomic ? uiSnapshot(_surfaces, messages) : null;
     final problems = <UiProblem>[];
     final touched = <String>{};
-    for (final message in messages) {
+    for (final sent in messages) {
+      final message = uiFinalMessage(sent, catalog);
       final violations = trusted
           ? const <SchemaViolation>[]
           : schemas.message.check(message);
-      if (uiMessageParts(message)
-          case ('createSurface', {'surfaceId': final String id})
+      final parts = uiMessageParts(message);
+      if (parts case ('createSurface', {'surfaceId': final String id})
           when replace && violations.isEmpty) {
         _surfaces.remove(id);
       }
       problems.addAll(_apply(message, violations));
-      if (uiMessageParts(message) case (
-        'createSurface' || 'updateComponents',
-        {'surfaceId': final String id},
-      )) {
+      if (parts case (_, {'surfaceId': final String id, 'components': _})) {
         touched.add(id);
       }
     }
@@ -89,7 +89,9 @@ final class UiSurfaces implements UiTarget {
   /// Applies one message and returns the problems that kept it, or part of
   /// it, from applying.
   List<UiProblem> apply(Object? message) =>
-      _apply(message, schemas.message.check(message));
+      switch (uiFinalMessage(message, catalog)) {
+        final last => _apply(last, schemas.message.check(last)),
+      };
 
   List<UiProblem> _apply(Object? message, List<SchemaViolation> violations) =>
       violations.isEmpty

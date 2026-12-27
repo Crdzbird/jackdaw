@@ -21,7 +21,7 @@ ObjectSchema uiTreeSchema(
   final levels = <int, UnionSchema>{};
   ObjectSchema variant(UiComponentDefinition c, ObjectSchema props) =>
       ObjectSchema(
-        properties: {...props.properties, 'accessibility': accessibility},
+        properties: {...props.properties, '@accessibility': accessibility},
         required: props.required,
         description: c.description,
       );

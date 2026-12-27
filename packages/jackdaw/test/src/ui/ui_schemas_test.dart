@@ -13,7 +13,7 @@ void main() {
   List<String> check(Object? value) =>
       schemas.message.validate(value).map((v) => '$v').toList();
   Map<String, Object?> text(Object? value) => {
-    'version': 'v1.0',
+    'version': '1.0',
     'updateComponents': {
       'surfaceId': 's',
       'components': [
@@ -44,7 +44,7 @@ void main() {
     );
     expect(
       check({
-        'version': 'v1.0',
+        'version': '1.0',
         'updateDataModel': {'surfaceId': 's'},
       }),
       isNotEmpty,
@@ -58,7 +58,9 @@ void main() {
     };
     expect(check(text(format('a'))), isEmpty);
     expect(check(text(format(format('a')))), isEmpty);
-    expect(check(text(format(format(format('a'))))), isNotEmpty);
+    final deep = text(format(format(format('a'))));
+    expect(check(deep), isEmpty);
+    expect(schemas.messages.validate([deep]), isNotEmpty);
     expect(
       check(
         text({
@@ -69,7 +71,10 @@ void main() {
       isNotEmpty,
     );
     expect(
-      UiSchemas(basicCatalog, callDepth: 0).message.validate(text(format('a'))),
+      UiSchemas(
+        basicCatalog,
+        callDepth: 0,
+      ).messages.validate([text(format('a'))]),
       isNotEmpty,
     );
   });

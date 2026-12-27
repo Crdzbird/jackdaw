@@ -154,6 +154,28 @@ A separate package, so the core does not depend on a 0.x labs package:
 - A release candidate can still change; jackdaw pins the spec commit it
   implements and tracks the stable release.
 
+## The final v1.0
+
+Added on 2026-12-27, for jackdaw 1.4.0. The final A2UI v1.0 differs from
+the drafts jackdaw 1.0 to 1.3 followed:
+
+- The wire version is `1.0`, not `v1.0`.
+- `checks` and `accessibility` on a component are `@checks` and
+  `@accessibility`, so a catalog can have props with the bare names.
+- `@metadata`, `@catalogId` and the `metadata` of a surface are new.
+- A TextField must have a `value`.
+
+jackdaw writes only the final form. It reads both: `uiFinalMessage` turns
+a draft message into a final one before it is checked, so sessions saved
+by older versions restore. Metadata holds only extensions, of which
+jackdaw has none, and is left out. A surface still uses one catalog, so
+a `@catalogId` that names another is rejected.
+
+Messages from other agents may nest function calls eight deep. The limit
+of two stays for what a local model writes, since it keeps the grammar
+small. All 43 examples that A2UI publishes for the basic catalog apply,
+in jackdaw and through a2ui_core.
+
 ## Claims
 
 - C13: at least 99% of UI messages from a local model validate against
@@ -233,10 +255,10 @@ and hands the ones that show to any renderer that reads A2UI v1.0, such
 as one built on a2ui_core; `UiTarget.genui` does the same lowered to
 A2UI v0.9 for genui 0.10, without jackdaw depending on genui. Any other
 library plugs in by implementing `UiTarget`. The jackdaw_a2ui package
-adds `A2uiCoreTarget` on a2ui_core's message processor; the published
-a2ui_core 0.2 reads A2UI v0.9 only (v1.0 is in its unreleased 0.3), so
-this target lowers messages too, and what a2ui_core rejects comes back
-to the model as problems.
+adds `A2uiCoreTarget` on a2ui_core's message processor. Since 1.4.0 it
+sends v1.0 to a processor with v1.0 catalogs and lowers messages only for
+one with v0.9 catalogs; what a2ui_core rejects comes back to the model as
+problems.
 
 Rendering. All 18 components have Flutter builders. Video and AudioPlayer
 are tiles that open the media through `UiHost`, because jackdaw_flutter

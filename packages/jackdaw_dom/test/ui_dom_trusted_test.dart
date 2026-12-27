@@ -10,7 +10,7 @@ void main() {
     final ui = UiDomController(basicCatalog);
     final problems = ui.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'createSurface': {
           'surfaceId': 's',
           'components': [

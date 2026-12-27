@@ -18,7 +18,7 @@ Message result(String id, String name, {bool error = false}) => Message(
 void main() {
   test('successful render calls are applied again in order', () {
     final changed = {
-      'version': 'v1.0',
+      'version': '1.0',
       'createSurface': {
         'surfaceId': 'signup',
         'components': [
@@ -53,7 +53,7 @@ void main() {
       [
         call('a', 'ui', [
           {
-            'version': 'v1.0',
+            'version': '1.0',
             'createSurface': {
               'surfaceId': 's',
               'components': [

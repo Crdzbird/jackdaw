@@ -29,7 +29,7 @@ void main() {
       now: when,
     )!;
     expect(action.toJson(), {
-      'version': 'v1.0',
+      'version': '1.0',
       'action': {
         'name': 'signup',
         'surfaceId': 'signup',
@@ -42,7 +42,7 @@ void main() {
     expect(DateTime.now().difference(now.timestamp).inSeconds, lessThan(5));
     final message = uiActionMessage(action);
     expect(message.role, Role.user);
-    expect(message.text, startsWith('UI action: {"version":"v1.0"'));
+    expect(message.text, startsWith('UI action: {"version":"1.0"'));
     expect(uiActionCaption(message), '');
     expect(uiActionCaption(Message.user('Hello')), isNull);
     expect(uiActionCaption(Message.assistant(message.text)), isNull);

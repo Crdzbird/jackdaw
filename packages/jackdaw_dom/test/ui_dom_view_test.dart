@@ -36,7 +36,7 @@ void main() {
     ]);
     shown.controller.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'updateComponents': {
           'surfaceId': 's',
           'components': [

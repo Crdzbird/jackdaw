@@ -19,6 +19,8 @@ ui.applyAll(messages);
   the same here as in Flutter.
 - Inputs write back to the data model, buttons run their actions, and a
   surface is built again only when its components change.
+- `@accessibility` labels, live regions and hidden parts become `aria-`
+  attributes for screen readers.
 - The elements carry `jd-` classes; `uiDomStyles` is a starting point to
   extend or replace.
 

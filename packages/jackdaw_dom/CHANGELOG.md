@@ -1,3 +1,9 @@
+## 1.4.0
+
+- Labels, live regions and hidden parts that an agent sets for screen
+  readers reach the page as `aria-` attributes.
+- Follows the final A2UI v1.0, see the changelog of jackdaw.
+
 ## 1.3.0
 
 - No changes. Released together with the other packages.

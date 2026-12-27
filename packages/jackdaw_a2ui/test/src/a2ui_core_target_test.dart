@@ -26,24 +26,34 @@ const Map<String, Object?> form = {
   'dataModel': {'name': 'Ana'},
 };
 
-MessageProcessor<ComponentApi> processor() =>
-    MessageProcessor(catalogs: [BasicCatalog.v0_9()]);
+MessageProcessor<ComponentApi> processor([
+  Catalog<ComponentApi, FunctionImplementation>? catalog,
+]) => MessageProcessor(catalogs: [catalog ?? BasicCatalog.v1_0()]);
 
 void main() {
-  test('a tree from the agent reaches the a2ui_core processor', () async {
-    final core = processor();
-    final target = A2uiCoreTarget(basicCatalog, core);
-    expect(target.schemas.catalog, same(basicCatalog));
-    final result = await uiTool(
-      target,
-    ).invoke(const ToolCallPart(id: 'c', name: 'render_ui', arguments: form));
-    expect(result.isError, isFalse);
-    final surface = core.model.getSurface('s')!;
-    expect(surface.componentsModel.all.map((c) => c.id), contains('root'));
-    expect(surface.dataModel.get('/name'), 'Ana');
-    expect(target.show(uiTreeMessages(form, basicCatalog)), isEmpty);
-    expect(core.model.allSurfaces, hasLength(1));
-  });
+  for (final (protocol, catalog) in [
+    (UiProtocol.v1_0, BasicCatalog.v1_0()),
+    (UiProtocol.v0_9, BasicCatalog.v0_9()),
+  ]) {
+    test(
+      'a tree from the agent reaches a ${protocol.name} processor',
+      () async {
+        final core = processor(catalog);
+        final target = A2uiCoreTarget(basicCatalog, core);
+        expect(target.protocol, protocol);
+        expect(target.schemas.catalog, same(basicCatalog));
+        final result = await uiTool(target).invoke(
+          const ToolCallPart(id: 'c', name: 'render_ui', arguments: form),
+        );
+        expect(result.isError, isFalse);
+        final surface = core.model.getSurface('s')!;
+        expect(surface.componentsModel.all.map((c) => c.id), contains('root'));
+        expect(surface.dataModel.get('/name'), 'Ana');
+        expect(target.show(uiTreeMessages(form, basicCatalog)), isEmpty);
+        expect(core.model.allSurfaces, hasLength(1));
+      },
+    );
+  }
 
   test('what a2ui_core rejects comes back as a problem', () {
     final target = A2uiCoreTarget(

@@ -1,6 +1,6 @@
 /// A form with a bound text field and a check, as one message.
 const Map<String, Object?> formSurface = {
-  'version': 'v1.0',
+  'version': '1.0',
   'createSurface': {
     'surfaceId': 'signup',
     'catalogId':
@@ -16,7 +16,7 @@ const Map<String, Object?> formSurface = {
         'component': 'TextField',
         'label': 'Email',
         'value': {'@path': '/form/email'},
-        'checks': [
+        '@checks': [
           {
             'condition': {
               '@call': 'email',
@@ -59,7 +59,7 @@ const Map<String, Object?> formSurface = {
 /// A list repeated over the data model, then a data update.
 const List<Map<String, Object?>> listMessages = [
   {
-    'version': 'v1.0',
+    'version': '1.0',
     'updateComponents': {
       'surfaceId': 'birds',
       'components': [
@@ -73,13 +73,13 @@ const List<Map<String, Object?>> listMessages = [
           'id': 'bird',
           'component': 'Image',
           'url': {'@path': 'url'},
-          'accessibility': {'label': 'A bird'},
+          '@accessibility': {'label': 'A bird'},
         },
       ],
     },
   },
   {
-    'version': 'v1.0',
+    'version': '1.0',
     'updateDataModel': {
       'surfaceId': 'birds',
       'path': '/birds',
@@ -87,7 +87,7 @@ const List<Map<String, Object?>> listMessages = [
     },
   },
   {
-    'version': 'v1.0',
+    'version': '1.0',
     'deleteSurface': {'surfaceId': 'birds'},
   },
 ];

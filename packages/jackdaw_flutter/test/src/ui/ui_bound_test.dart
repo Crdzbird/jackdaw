@@ -27,7 +27,7 @@ void main() {
           },
         )..applyAll([
           {
-            'version': 'v1.0',
+            'version': '1.0',
             'createSurface': {
               'surfaceId': 's',
               'components': [
@@ -57,7 +57,7 @@ void main() {
     expect(built, {'a': 2, 'b': 1});
     controller.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'updateDataModel': {'surfaceId': 's', 'path': '/b', 'value': 'four'},
       },
     ]);

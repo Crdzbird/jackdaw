@@ -30,7 +30,7 @@ void main() {
     );
     final problems = controller.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'createSurface': {
           'surfaceId': 's',
           'catalogId': 'test/badges',

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_dom/src/builders/basic_dom_builders.dart';
+import 'package:jackdaw_dom/src/ui_dom_accessibility.dart';
 import 'package:jackdaw_dom/src/ui_dom_controller.dart';
 import 'package:jackdaw_dom/src/ui_dom_node.dart';
 import 'package:jackdaw_dom/src/ui_dom_part.dart';
@@ -55,8 +56,7 @@ final class UiDomView {
 
   void _render() {
     _scheduled = false;
-    _unwatch();
-    host.textContent = '';
+    _clear();
     final surface = controller.surfaces.surfaces[surfaceId];
     final root = surface?.root;
     if (surface == null || root == null) return;
@@ -73,7 +73,7 @@ final class UiDomView {
   web.HTMLElement _draw(UiDomNode node) {
     final builder = builders[node.component.type];
     if (builder == null) return web.HTMLSpanElement();
-    final part = builder(node);
+    final part = uiDomDescribed(node, builder(node));
     final paths = uiBoundPaths(node.component.props, node.scope.path);
     if (paths.isNotEmpty) {
       _stopWatching.add(
@@ -83,17 +83,17 @@ final class UiDomView {
     return part.element;
   }
 
-  void _unwatch() {
+  void _clear() {
     for (final stop in _stopWatching) {
       stop();
     }
     _stopWatching.clear();
+    host.textContent = '';
   }
 
   /// Stops drawing and empties [host].
   void dispose() {
     _stopListening();
-    _unwatch();
-    host.textContent = '';
+    _clear();
   }
 }

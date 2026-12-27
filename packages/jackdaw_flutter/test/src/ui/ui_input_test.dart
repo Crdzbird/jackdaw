@@ -51,7 +51,7 @@ void main() {
       c('fixed', 'TextField', {
         'label': 'Fixed',
         'value': 'start',
-        'checks': [
+        '@checks': [
           {
             'condition': {
               '@call': 'length',

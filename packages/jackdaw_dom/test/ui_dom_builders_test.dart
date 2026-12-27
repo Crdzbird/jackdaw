@@ -22,7 +22,7 @@ void main() {
           'action': {
             'event': {'name': 'go'},
           },
-          'checks': [
+          '@checks': [
             {
               'condition': {'@path': '/ready'},
               'message': 'Not ready',

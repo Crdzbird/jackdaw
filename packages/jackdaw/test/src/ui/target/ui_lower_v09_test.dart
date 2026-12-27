@@ -10,7 +10,7 @@ void main() {
     expect(
       genui.show([
         {
-          'version': 'v1.0',
+          'version': '1.0',
           'createSurface': {
             'surfaceId': 's',
             'sendDataModel': true,
@@ -24,7 +24,7 @@ void main() {
                 },
                 'value': {'@path': '/name'},
                 'placeholder': 'Name',
-                'checks': [
+                '@checks': [
                   {
                     'condition': {
                       '@call': 'required',

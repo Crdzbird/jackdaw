@@ -32,7 +32,7 @@ void main() {
       'action': {
         'event': {'name': 'never'},
       },
-      'checks': [
+      '@checks': [
         {
           'condition': {
             '@call': 'required',

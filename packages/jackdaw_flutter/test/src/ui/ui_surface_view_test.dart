@@ -40,7 +40,7 @@ void main() {
     expect(find.byType(Material), findsWidgets);
     controller.applyAll([
       {
-        'version': 'v1.0',
+        'version': '1.0',
         'createSurface': {'surfaceId': 'empty'},
       },
     ]);
@@ -52,7 +52,7 @@ void main() {
     final controller = UiSurfaceController(basicCatalog)
       ..applyAll([
         {
-          'version': 'v1.0',
+          'version': '1.0',
           'createSurface': {
             'surfaceId': 's',
             'components': [
