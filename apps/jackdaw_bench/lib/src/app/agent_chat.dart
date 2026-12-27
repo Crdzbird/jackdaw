@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:jackdaw_bench/src/app/agent_chat_state.dart';
-import 'package:jackdaw_native/jackdaw_native.dart';
+import 'package:jackdaw_bench/src/app/device/demo_device.dart';
 
 /// A multi-turn chat with an agent over the on-device model, using the
 /// jackdaw_flutter widgets; it can also show the forms and cards the agent
-/// builds. The session is journalled to [sessions], so it survives an app
-/// restart.
+/// builds. On a phone or a desktop the session is a file, so it survives an
+/// app restart.
 class AgentChat extends StatefulWidget {
-  const new({required this.model, required this.sessions, super.key});
+  const new({required this.device, super.key});
 
-  /// The loaded on-device model.
-  final LocalModel model;
-
-  /// Folder for session journals.
-  final String sessions;
+  /// The model, and where the chat is kept.
+  final DemoDevice device;
 
   @override
   State<AgentChat> createState() => AgentChatState();

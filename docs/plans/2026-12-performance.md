@@ -58,3 +58,8 @@ measurement shows a gain; the ones that do not are listed as dropped.
   example for the core package that runs without a key, one command for
   the checks of a package, and one implementation of how renderers read a
   component where there were two.
+- 1.6.0, comparison: done. jackdaw against Genkit, Dartantic,
+  LangChain.dart, llamadart and its own 1.0.0, in
+  [libraries-1.6.md](../benchmarks/libraries-1.6.md). Running the demo in a
+  browser showed that a UI tool froze the app with every cloud provider and
+  in the browser, since 1.0.0; it is fixed.

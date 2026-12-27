@@ -13,7 +13,7 @@ Map<String, Object?> encodeChatRequest(String model, ModelRequest request) => {
   if (request.responseSchema case final schema?)
     'response_format': {
       'type': 'json_schema',
-      'json_schema': {'name': 'response', 'schema': schema.toJson()},
+      'json_schema': {'name': 'response', 'schema': sharedSchemaJson(schema)},
     },
   'stream': true,
   'stream_options': {'include_usage': true},
@@ -61,6 +61,6 @@ Map<String, Object?> _tool(ToolSpec tool) => {
   'function': {
     'name': tool.name,
     'description': tool.description,
-    'parameters': tool.input.toJson(),
+    'parameters': sharedSchemaJson(tool.input),
   },
 };

@@ -1,0 +1,14 @@
+name: libs_bench_dartantic
+description: Times Dartantic with the shared cases.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  dartantic_ai: ^3.4.2
+  libs_bench_kit:
+    path: ../kit
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0

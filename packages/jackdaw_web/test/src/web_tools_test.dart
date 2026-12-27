@@ -45,4 +45,20 @@ void main() {
     expect((messages.first as Map)['role'], 'system');
     expect((messages.first as Map)['content'], contains('<tools>'));
   });
+
+  test('a UI tool is asked for without writing its schema out', () async {
+    final model = await openFake();
+    script([
+      chunk({'content': 'Hi'}, finish: 'stop'),
+    ]);
+    final events = await model
+        .generate(
+          ModelRequest(
+            messages: [Message.user('A form')],
+            tools: [uiTool(UiSurfaces(basicCatalog)).spec],
+          ),
+        )
+        .toList();
+    expect(events.whereType<TextDelta>().single.text, 'Hi');
+  });
 }

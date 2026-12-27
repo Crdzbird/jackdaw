@@ -1,0 +1,19 @@
+name: libs_bench_llamadart
+description: Times llamadart with the shared cases.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  libs_bench_kit:
+    path: ../kit
+  llamadart: ^0.37.0
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0
+
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]

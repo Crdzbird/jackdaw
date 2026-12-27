@@ -2,7 +2,7 @@ name: jackdaw_web
 description: >-
   In-browser inference for jackdaw. Runs GGUF models with wllama (llama.cpp
   compiled to WebAssembly) through the same LanguageModel interface.
-version: 1.5.0
+version: 1.6.0
 repository: https://github.com/Crdzbird/jackdaw/tree/main/packages/jackdaw_web
 topics: [ai, llm, web, wasm]
 
@@ -15,10 +15,10 @@ platforms:
   web:
 
 dependencies:
-  jackdaw: ^1.5.0
-  jackdaw_openai: ^1.5.0
+  jackdaw: ^1.6.0
+  jackdaw_openai: ^1.6.0
 
 dev_dependencies:
-  jackdaw_test: ^1.5.0
+  jackdaw_test: ^1.6.0
   test: ^1.34.0
   very_good_analysis: ^11.1.0

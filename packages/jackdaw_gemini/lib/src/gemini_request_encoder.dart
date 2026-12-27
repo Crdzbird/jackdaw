@@ -14,8 +14,10 @@ Map<String, Object?> encodeGenerateRequest(ModelRequest request) {
   final config = {
     'temperature': ?options.temperature,
     'maxOutputTokens': ?options.maxOutputTokens,
-    if (schema != null) 'responseMimeType': 'application/json',
-    'responseJsonSchema': ?schema?.toJson(),
+    if (schema != null) ...{
+      'responseMimeType': 'application/json',
+      'responseJsonSchema': sharedSchemaJson(schema),
+    },
   };
   return {
     'contents': [
@@ -31,7 +33,7 @@ Map<String, Object?> encodeGenerateRequest(ModelRequest request) {
               {
                 'name': tool.name,
                 'description': tool.description,
-                'parametersJsonSchema': tool.input.toJson(),
+                'parametersJsonSchema': sharedSchemaJson(tool.input),
               },
           ],
         },

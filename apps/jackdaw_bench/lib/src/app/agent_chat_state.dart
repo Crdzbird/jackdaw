@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:jackdaw/io.dart';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_bench/src/app/agent_chat.dart';
 import 'package:jackdaw_bench/src/app/demo_catalog.dart';
@@ -16,7 +13,8 @@ class AgentChatState extends State<AgentChat> {
   late Future<ChatController> _chat = _open();
 
   Future<ChatController> _open() async {
-    final store = FileSessionStore(Directory(widget.sessions)..createSync());
+    final device = widget.device;
+    final store = device.sessions;
     final records = await store.load(_session);
     final ui = UiSurfaceController(
       demoCatalog,
@@ -25,20 +23,17 @@ class AgentChatState extends State<AgentChat> {
     );
     return ChatController(
       agent: Agent(
-        model: widget.model,
+        model: device.model,
         store: store,
-        tools: [...demoTools(widget.sessions), ui.tool()],
+        tools: [...demoTools(device), ui.tool()],
         instructions:
-            'You are a helpful assistant running on a phone. Answer general '
+            'You are a helpful assistant running on the device. Answer general '
             'questions yourself. Use the tools whenever the user asks about '
             'the time or about their notes, and render_ui when they ask to '
             'see or change a form, card, list or screen, including its '
             'colors.',
         options: const GenerationOptions(maxOutputTokens: 900),
-        budget: ContextBudget(
-          maxTokens: 3000,
-          counter: TokenCounter.fromText(widget.model.countTokens),
-        ),
+        budget: ContextBudget(maxTokens: 3000, counter: device.counter),
       ),
       sessionId: _session,
       ui: ui,
@@ -53,8 +48,7 @@ class AgentChatState extends State<AgentChat> {
   Future<void> _restart() async {
     final old = await _chat;
     await old.stop();
-    final journal = File('${widget.sessions}/$_session.jsonl');
-    if (journal.existsSync()) journal.deleteSync();
+    await widget.device.forget(_session);
     if (!mounted) return;
     setState(() {
       _chat = _open();

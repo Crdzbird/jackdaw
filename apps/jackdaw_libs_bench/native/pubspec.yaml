@@ -1,0 +1,26 @@
+name: libs_bench_native
+description: Times jackdaw_native with the shared cases.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  jackdaw:
+    path: ../../../packages/jackdaw
+  jackdaw_native:
+    path: ../../../packages/jackdaw_native
+  libs_bench_kit:
+    path: ../kit
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0
+
+hooks:
+  user_defines:
+    jackdaw_native:
+      build: source
+
+dependency_overrides:
+  jackdaw:
+    path: ../../../packages/jackdaw

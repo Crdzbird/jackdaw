@@ -6,20 +6,24 @@ import 'package:jackdaw_openai/wire.dart';
 
 /// Builds wllama `createChatCompletion` options for [request].
 ///
-/// The OpenAI body is reused for sampling settings, with wllama's
-/// `max_tokens` name and streaming through [onData]. Messages, tools and
+/// The OpenAI body is reused for sampling settings, usage and streaming
+/// through [onData], with wllama's `max_tokens` name. Messages, tools and
 /// the response schema are rendered and constrained exactly as for the
-/// native core: one prompt format and one grammar for every platform.
+/// native core: one prompt format and one grammar for every platform. Like
+/// there, the likeliest token is picked unless a temperature is set.
 JSObject chatOptions(
   ModelRequest request,
   JSObject abortSignal,
   void Function(Object? chunk) onData,
 ) {
-  final body = encodeChatRequest('local', request);
-  ['stream_options', 'response_format', 'tools'].forEach(body.remove);
+  final body = encodeChatRequest(
+    'local',
+    ModelRequest(messages: const [], options: request.options),
+  );
   final limit = body.remove('max_completion_tokens');
   final options =
       {
+              'temperature': 0,
               ...body,
               'messages': [
                 for (final (role, content) in localPrompt(request))

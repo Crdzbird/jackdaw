@@ -31,7 +31,7 @@ Map<String, Object?> encodeMessagesRequest(
     'temperature': ?request.options.temperature,
     if (request.responseSchema case final schema?)
       'output_config': {
-        'format': {'type': 'json_schema', 'schema': schema.toJson()},
+        'format': {'type': 'json_schema', 'schema': sharedSchemaJson(schema)},
       },
   };
 }
@@ -63,5 +63,5 @@ Map<String, Object?>? _block(Part part) => switch (part) {
 Map<String, Object?> _tool(ToolSpec tool) => {
   'name': tool.name,
   'description': tool.description,
-  'input_schema': tool.input.toJson(),
+  'input_schema': sharedSchemaJson(tool.input),
 };

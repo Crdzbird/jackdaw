@@ -142,7 +142,36 @@ final chat = ChatController(
 `apps/jackdaw_bench` is a demo app and the on-device benchmark runner;
 open the repository in VS Code to run it from `.vscode/launch.json`.
 `apps/jackdaw_web_bench` compares `jackdaw_dom` with genui_jaspr in
-headless Chrome.
+headless Chrome, and `apps/jackdaw_libs_bench` compares jackdaw with other
+Dart libraries.
+
+The demo also runs in a browser, with the model on your own machine:
+
+```bash
+cd apps/jackdaw_bench && flutter build web --no-web-resources-cdn
+```
+
+```bash
+cd apps/jackdaw_bench && dart tool/serve_web.dart model.gguf 8080
+```
+
+## Speed
+
+Time the library itself adds, against a server that answers at once
+([method and more cases](docs/benchmarks/libraries-1.6.md)):
+
+| Cloud models | jackdaw | Genkit | Dartantic | LangChain.dart |
+|---|---|---|---|---|
+| Short answer | 0.18 ms | 17.9 ms | 17.1 ms | 0.20 ms |
+| Answer of 1,000 deltas | 5.0 ms | 25.4 ms | 26.4 ms | 23.4 ms |
+| Agent run with 8 tool calls | 2.0 ms | 161.7 ms | 19.6 ms | 2.0 ms |
+
+Most of it is the TLS handshake, which Genkit also skips for short answers
+and tool calls when the app gives it an HTTP client to share.
+
+On the device, jackdaw and llamadart run the same llama.cpp and write
+tokens at the same speed. The next turn of a chat starts after 15 ms on
+the GPU in jackdaw and after 74 ms in llamadart.
 
 ## Drawing agent-built UI
 
@@ -209,6 +238,13 @@ provider calls against any release on pub.dev, in under a minute:
 
 ```bash
 cd apps/jackdaw_core_bench && ./tool/compare.sh 1.0.0
+```
+
+`apps/jackdaw_libs_bench` does the same against Genkit, Dartantic and
+LangChain.dart, and has a second script for models on the device:
+
+```bash
+cd apps/jackdaw_libs_bench && ./tool/compare.sh 1.0.0
 ```
 
 The device tests need a simulator or an emulator, and answer with a real

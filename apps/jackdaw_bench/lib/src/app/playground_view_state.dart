@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_bench/src/app/controls_row.dart';
 import 'package:jackdaw_bench/src/app/demo_schema.dart';
-import 'package:jackdaw_bench/src/app/describe_stats.dart';
 import 'package:jackdaw_bench/src/app/output_view.dart';
 import 'package:jackdaw_bench/src/app/playground_view.dart';
 
@@ -15,6 +14,7 @@ class PlaygroundViewState extends State<PlaygroundView> {
   );
   final StringBuffer _output = StringBuffer();
   StreamSubscription<ModelEvent>? _subscription;
+  final Stopwatch _watch = Stopwatch();
   bool _json = false;
   String _status = 'Model loaded. Ready.';
 
@@ -33,7 +33,10 @@ class PlaygroundViewState extends State<PlaygroundView> {
       responseSchema: _json ? demoSchema : null,
     );
     setState(() => _status = 'Generating...');
-    _subscription = widget.model
+    _watch
+      ..reset()
+      ..start();
+    _subscription = widget.device.model
         .generate(request)
         .listen(
           (event) => setState(() => _onEvent(event)),
@@ -47,7 +50,9 @@ class PlaygroundViewState extends State<PlaygroundView> {
 
   void _onEvent(ModelEvent event) {
     if (event case TextDelta(:final text)) _output.write(text);
-    if (event is FinishEvent) _status = describeStats(widget.model.stats);
+    if (event case FinishEvent(:final usage)) {
+      _status = widget.device.describe(usage, _watch.elapsed);
+    }
   }
 
   Future<void> _stop() async {
@@ -55,12 +60,11 @@ class PlaygroundViewState extends State<PlaygroundView> {
     if (subscription == null) return;
     final watch = Stopwatch()..start();
     await subscription.cancel();
-    await widget.model.idle;
+    await widget.device.idle;
     if (!mounted) return;
     setState(() {
       _subscription = null;
-      _status =
-          'Stopped; native decoding ended in ${watch.elapsedMilliseconds} ms';
+      _status = 'Stopped; the model ended in ${watch.elapsedMilliseconds} ms';
     });
   }
 

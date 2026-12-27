@@ -1,0 +1,9 @@
+name: libs_bench_kit
+description: The server and the timing that every library is measured with.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0

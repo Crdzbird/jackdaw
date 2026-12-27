@@ -15,7 +15,9 @@ const String _ready = 'Describe a form, card, list or screen.';
 /// requests and answers go with it, so a follow-up changes the screen.
 class UiStudioState extends State<UiStudio> {
   final TextEditingController _prompt = TextEditingController(
-    text: 'A sign-up form for a coffee shop with name, email and a button',
+    text:
+        'A coffee shop sign-up form: a title, a Name field, an Email field and '
+        'a Join button',
   );
   final List<Message> _history = [];
   StudioRenderer? _renderer;
