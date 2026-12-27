@@ -70,9 +70,15 @@ Each folder of `packages/jackdaw/lib/src` is one subject:
    previous one and computes only what comes after their common start.
 4. `native/src/sampler.cpp` picks each token. With a grammar it first
    checks the token it would pick, and scores the whole vocabulary only
-   when the grammar rejects it.
+   when the grammar rejects it. When `native/src/grammar.cpp` finds text
+   the grammar leaves no choice about, its tokens are added at once and
+   the model reads them together with the token before.
 5. `local/tool_call_decoder.dart` turns the text into text and tool call
    events, the same ones a provider over HTTP produces.
+
+`Agent.prepare` runs steps 1 to 3 before there is a question, so the first
+answer only has to read the question. `local/preparation.dart` stops it
+when a request comes that needs something else.
 
 In the browser wllama takes the place of the C++ core, with the same
 prompt text and the same grammar.

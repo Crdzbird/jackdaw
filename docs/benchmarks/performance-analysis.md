@@ -124,6 +124,12 @@ In the C6 run that followed, the frame at the moment of sending took
 8.8 ms against the 8.3 ms budget, and 2 of 1,075 frames during
 generation went over.
 
+### Text the grammar forces (C++, 1.7)
+
+Tokens that the grammar leaves no choice about go through the model
+together. See [speed-1.7.md](speed-1.7.md), which also lists what was tried
+and dropped then.
+
 ## Tried and dropped
 
 | Idea | Result |
@@ -145,6 +151,7 @@ which the hook pins.
 - The frame at the moment of sending is 0.5 ms over budget.
 - A vague request such as "a sign-up form for a coffee shop" can make the
   1.5B model list fields until the token limit, so the JSON never closes.
+  Since 1.7 that happens in 8 of 200 UI cases, against 32 before.
 - The first frame of a new screen; see C14.
 - A Q4_0 model would let llama.cpp use its KleidiAI kernels; that needs a
   new model download.

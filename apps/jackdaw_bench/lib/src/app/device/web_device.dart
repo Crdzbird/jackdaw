@@ -48,6 +48,9 @@ final class WebDevice implements DemoDevice {
   Future<void> keepPrompt() async {}
 
   @override
+  Future<void> recallPrompt() async {}
+
+  @override
   String describe(Usage usage, Duration elapsed) {
     final tokens = usage.outputTokens ?? 0;
     final speed = tokens * 1000 / elapsed.inMilliseconds;

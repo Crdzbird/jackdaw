@@ -29,6 +29,9 @@ abstract interface class DemoDevice {
   /// the next launch is quicker, where that is possible.
   Future<void> keepPrompt();
 
+  /// Brings back what [keepPrompt] saved, on devices that can.
+  Future<void> recallPrompt();
+
   /// One line about the answer that ended with [usage] after [elapsed].
   String describe(Usage usage, Duration elapsed);
 }

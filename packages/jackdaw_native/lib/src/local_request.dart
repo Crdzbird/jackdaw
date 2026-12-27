@@ -1,5 +1,20 @@
 import 'package:jackdaw/jackdaw.dart';
+import 'package:jackdaw_native/src/native/native_features.dart';
 import 'package:jackdaw_native/src/native/native_generate_options.dart';
+import 'package:jackdaw_native/src/native/native_model.dart';
+import 'package:jackdaw_native/src/native/native_session.dart';
+
+/// Streams the answer of [session] to [messages], the prompt of [request].
+/// The chat template is rendered on the native worker when the library
+/// can, not on the calling isolate.
+Stream<ModelEvent> startLocal(
+  NativeModel model,
+  NativeSession session,
+  List<(String, String)> messages,
+  ModelRequest request,
+) => nativeChat
+    ? session.generateChat(messages, localOptions(request))
+    : session.generate(model.applyTemplate(messages), localOptions(request));
 
 /// The native options for [request]: its sampling settings and the grammar
 /// that holds the model to it.

@@ -37,6 +37,8 @@ measurement shows a gain; the ones that do not are listed as dropped.
 5. Upkeep: a guide to the code, a runnable example for the core package
    and simpler code where the analysis found it hard to follow.
 6. Benchmarks: against 1.0.0 and against other Dart agent libraries.
+7. Speed of local answers, before the release: fewer model steps for JSON,
+   tools and UI, shorter prompts and reading ahead.
 
 ## Results
 
@@ -63,3 +65,6 @@ measurement shows a gain; the ones that do not are listed as dropped.
   [libraries-1.6.md](../benchmarks/libraries-1.6.md). Running the demo in a
   browser showed that a UI tool froze the app with every cloud provider and
   in the browser, since 1.0.0; it is fixed.
+- 1.7.0, local answers: done. A tool call takes 41 percent less time, a
+  JSON object 27 and a UI screen 20, and more UI answers are complete. See
+  [speed-1.7.md](../benchmarks/speed-1.7.md).

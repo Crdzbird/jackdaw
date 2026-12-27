@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <mutex>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "jackdaw.h"
@@ -140,6 +141,29 @@ TEST_F(ModelTest, GrammarConstrainsOutput) {
   EXPECT_TRUE(text == "yes" || text == "no") << text;
 }
 
+TEST_F(ModelTest, TextTheGrammarForcesCountsAsGenerated) {
+  jackdaw_generate_params params{};
+  params.max_tokens = 100;
+  params.grammar = "root ::= \"{\\\"answer\\\":\" (\"true\" | \"false\") \"}\"";
+  ASSERT_EQ(start(prompt("Is water wet?"), params), JACKDAW_OK);
+  const auto whole = wait();
+  EXPECT_EQ(events.kind, JACKDAW_EVENT_DONE);
+  EXPECT_EQ(events.value, JACKDAW_FINISH_STOP);
+  EXPECT_TRUE(whole == "{\"answer\":true}" || whole == "{\"answer\":false}") << whole;
+  jackdaw_session_stats stats{};
+  jackdaw_session_get_stats(session_, &stats);
+  EXPECT_GT(stats.generated_tokens, 3);
+  params.max_tokens = 2;
+  ASSERT_EQ(start(prompt("Is water wet?"), params), JACKDAW_OK);
+  const auto cut = wait();
+  EXPECT_EQ(events.kind, JACKDAW_EVENT_DONE);
+  EXPECT_EQ(events.value, JACKDAW_FINISH_LENGTH);
+  jackdaw_session_get_stats(session_, &stats);
+  EXPECT_EQ(stats.generated_tokens, 2);
+  EXPECT_FALSE(cut.empty());
+  EXPECT_TRUE(whole.starts_with(cut)) << cut;
+}
+
 TEST_F(ModelTest, ReportsBadGrammar) {
   jackdaw_generate_params params{};
   params.grammar = "root ::= (";
@@ -170,6 +194,30 @@ TEST_F(ModelTest, CancelStopsDecodingQuickly) {
       events.finished - requested);
   EXPECT_EQ(events.value, JACKDAW_FINISH_CANCELLED);
   EXPECT_LT(latency.count(), 100);
+}
+
+TEST_F(ModelTest, CancellingKeepsTheBatchesAlreadyRead) {
+  std::string words;
+  for (int i = 0; i < 80; ++i) words += "one two three four five ";
+  jackdaw_session_params small{};
+  small.context_tokens = 2048;
+  small.batch_tokens = 32;
+  jackdaw_session_free(session_);
+  ASSERT_EQ(jackdaw_session_create(model_, &small, record, &session_), JACKDAW_OK);
+  jackdaw_generate_params params{};
+  params.max_tokens = 1;
+  ASSERT_EQ(start(words, params), JACKDAW_OK);
+  std::this_thread::sleep_for(std::chrono::milliseconds(700));
+  jackdaw_session_cancel(session_, 1);
+  wait();
+  EXPECT_EQ(events.value, JACKDAW_FINISH_CANCELLED);
+  ASSERT_EQ(start(words, params, 2), JACKDAW_OK);
+  wait();
+  EXPECT_EQ(events.kind, JACKDAW_EVENT_DONE);
+  jackdaw_session_stats stats{};
+  jackdaw_session_get_stats(session_, &stats);
+  EXPECT_GE(stats.reused_tokens, 32);
+  EXPECT_LT(stats.reused_tokens, stats.prompt_tokens - 1);
 }
 
 TEST_F(ModelTest, ReusesThePromptPrefix) {

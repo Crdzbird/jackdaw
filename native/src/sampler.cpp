@@ -4,6 +4,8 @@
 #include <cmath>
 #include <vector>
 
+#include "text.hpp"
+
 namespace jackdaw {
 
 namespace {
@@ -23,13 +25,6 @@ Sampler make_chain(const jackdaw_generate_params& p) {
   return chain;
 }
 
-bool allowed(llama_sampler* grammar, llama_token token) {
-  llama_token_data single{token, 1.0F, 0.0F};
-  llama_token_data_array one{&single, 1, -1, false};
-  llama_sampler_apply(grammar, &one);
-  return std::isfinite(single.logit);
-}
-
 llama_token pick(Samplers& samplers) {
   auto& candidates = samplers.candidates;
   llama_token_data_array all{candidates.data(), candidates.size(), -1, false};
@@ -41,7 +36,7 @@ llama_token pick(Samplers& samplers) {
 void keep_allowed(Samplers& samplers) {
   auto& candidates = samplers.candidates;
   llama_token_data_array all{candidates.data(), candidates.size(), -1, false};
-  llama_sampler_apply(samplers.grammar.get(), &all);
+  samplers.grammar->apply(all);
   const auto rejected = [](const llama_token_data& c) { return !std::isfinite(c.logit); };
   candidates.erase(std::remove_if(candidates.begin(), candidates.end(), rejected),
                    candidates.end());
@@ -81,7 +76,7 @@ llama_token resample(Samplers& samplers, llama_context* context, const llama_voc
     candidates[static_cast<std::size_t>(id)] = {id, logits[id], 0.0F};
   }
   llama_token_data_array all{candidates.data(), candidates.size(), -1, false};
-  llama_sampler_apply(samplers.grammar.get(), &all);
+  samplers.grammar->apply(all);
   llama_sampler_apply(samplers.chain.get(), &all);
   return all.data[all.selected].id;
 }
@@ -97,7 +92,7 @@ std::size_t decisive(const jackdaw_generate_params& p) {
 std::optional<Samplers> make_samplers(const llama_vocab* vocab, const Job& job) {
   Samplers samplers{make_chain(job.params), nullptr, decisive(job.params), {}};
   if (job.grammar.has_value()) {
-    samplers.grammar.reset(llama_sampler_init_grammar(vocab, job.grammar->c_str(), "root"));
+    samplers.grammar = Grammar::parse(vocab, *job.grammar);
     if (!samplers.grammar) return std::nullopt;
   }
   return samplers;
@@ -106,9 +101,29 @@ std::optional<Samplers> make_samplers(const llama_vocab* vocab, const Job& job) 
 llama_token sample(Samplers& samplers, llama_context* context, const llama_vocab* vocab) {
   auto token = llama_sampler_sample(samplers.chain.get(), context, -1);
   if (!samplers.grammar) return token;
-  if (!allowed(samplers.grammar.get(), token)) token = resample(samplers, context, vocab);
-  llama_sampler_accept(samplers.grammar.get(), token);
+  if (!samplers.grammar->allows(token)) token = resample(samplers, context, vocab);
+  samplers.grammar->accept(token);
   return token;
+}
+
+std::vector<llama_token> forced(Samplers& samplers, const llama_vocab* vocab, std::size_t most) {
+  if (!samplers.grammar || most == 0) return {};
+  const auto run = samplers.grammar->forced();
+  if (run.text.empty()) return {};
+  auto tokens = tokenize_part(vocab, run.text);
+  if (!run.completes && !tokens.empty()) tokens.pop_back();
+  tokens.resize(std::min(tokens.size(), most));
+  std::size_t kept = 0;
+  std::size_t length = 0;
+  for (; kept < tokens.size(); ++kept) {
+    const auto part = piece(vocab, tokens[kept]);
+    if (part.empty() || run.text.compare(length, part.size(), part) != 0) break;
+    if (!samplers.grammar->allows(tokens[kept])) break;
+    samplers.grammar->accept(tokens[kept]);
+    length += part.size();
+  }
+  tokens.resize(kept);
+  return tokens;
 }
 
 }

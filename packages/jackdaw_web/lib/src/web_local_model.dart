@@ -8,13 +8,13 @@ import 'package:jackdaw_web/src/js/abort_controller.dart';
 import 'package:jackdaw_web/src/js/wllama.dart';
 import 'package:jackdaw_web/src/js/wllama_module.dart';
 
-/// A [LanguageModel] that runs a GGUF model in the browser with wllama.
+/// A model that runs a GGUF model in the browser with wllama.
 ///
 /// Prompts, tool calls and response schemas use the same format and GBNF
 /// grammars as the native core, so structured output and tool use behave
 /// alike on every platform.
 /// Cancelling the stream aborts generation.
-final class WebLocalModel implements LanguageModel {
+final class WebLocalModel implements PreparableModel {
   new _(this.id, this._wllama);
 
   /// Loads wllama from [moduleUrl] and [wasmUrl], then the model at
@@ -40,11 +40,29 @@ final class WebLocalModel implements LanguageModel {
   final String id;
 
   final Wllama _wllama;
+  Preparation? _preparation;
 
   @override
   Stream<ModelEvent> generate(ModelRequest request) {
-    final events = _stream(request);
+    final events = _afterPreparation(request);
     return request.tools.isEmpty ? events : events.transform(ToolCallDecoder());
+  }
+
+  @override
+  Future<void> prepare(ModelRequest request) {
+    final ahead = preparationRequest(request);
+    final reading = Preparation(localPrompt(ahead), _stream(ahead));
+    _preparation = reading;
+    return reading.finished;
+  }
+
+  Stream<ModelEvent> _afterPreparation(ModelRequest request) async* {
+    if (_preparation case final reading?) {
+      await reading.makeWay(localPrompt(request));
+      await reading.finished.catchError((_) {});
+      _preparation = null;
+    }
+    yield* _stream(request);
   }
 
   Stream<ModelEvent> _stream(ModelRequest request) async* {

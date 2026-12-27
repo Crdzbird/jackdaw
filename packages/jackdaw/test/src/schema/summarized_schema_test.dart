@@ -23,12 +23,34 @@ void main() {
         'x': {'description': 'A named thing.'},
       },
       'required': <String>[],
-      'additionalProperties': false,
     });
     final prompt = localPrompt(
       ModelRequest(messages: [Message.user('Hi')], responseSchema: short),
     );
     expect(prompt.first.$2, contains('A named thing.'));
     expect(prompt.first.$2, isNot(contains('"name"')));
+  });
+
+  test('local prompts leave out what the grammar enforces', () {
+    const open = ObjectSchema(
+      properties: {'x': Schema.string()},
+      required: ['x'],
+      additionalProperties: true,
+    );
+    const properties = {
+      'x': {'type': 'string'},
+    };
+    expect(promptSchemaJson(big), {
+      'type': 'object',
+      'properties': {
+        'name': {'type': 'string'},
+      },
+    });
+    expect(promptSchemaJson(open), {
+      'type': 'object',
+      'properties': properties,
+      'required': ['x'],
+      'additionalProperties': true,
+    });
   });
 }

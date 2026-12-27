@@ -1,3 +1,7 @@
+## 1.7.0
+
+- `WebLocalModel.prepare` reads the start of a conversation ahead of time.
+
 ## 1.6.0
 
 - Fixes a page that froze when a request had a UI tool: its schema was

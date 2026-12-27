@@ -2,7 +2,7 @@
 /// and grammar parsing, through the same C API the Dart package uses.
 ///
 /// Usage: jackdaw_speed <model.gguf> <prompt file> <max tokens>
-///        [threads] [grammar file] [runs]
+///        [threads] [grammar file] [runs] [gpu layers]
 /// The prompt file holds the text exactly as the model reads it. Each run
 /// starts with a different first character, so no prompt prefix is reused.
 
@@ -64,7 +64,7 @@ double grammar_parse_ms(const char* model_path, const std::string& grammar) {
 
 int main(int argc, char** argv) {
   if (argc < 4) {
-    std::fprintf(stderr, "usage: %s model prompt max_tokens [threads] [grammar] [runs]\n",
+    std::fprintf(stderr, "usage: %s model prompt max_tokens [threads] [grammar] [runs] [gpu]\n",
                  argv[0]);
     return 2;
   }
@@ -73,12 +73,13 @@ int main(int argc, char** argv) {
   const int32_t threads = argc > 4 ? std::stoi(argv[4]) : 4;
   const std::string grammar = argc > 5 && std::string(argv[5]) != "-" ? read_file(argv[5]) : "";
   const int runs = argc > 6 ? std::stoi(argv[6]) : 3;
+  const int gpu = argc > 7 ? std::stoi(argv[7]) : 0;
   llama_backend_init();
   if (!grammar.empty()) {
     std::printf("grammar %zu bytes, parse %.1f ms\n", grammar.size(),
                 grammar_parse_ms(argv[1], grammar));
   }
-  jackdaw_model_params model_params{0, 1};
+  jackdaw_model_params model_params{gpu, 1};
   jackdaw_model* model = nullptr;
   if (jackdaw_model_load(argv[1], &model_params, &model) != 0) {
     std::fprintf(stderr, "load failed: %s\n", jackdaw_last_error());
@@ -105,12 +106,13 @@ int main(int argc, char** argv) {
     jackdaw_session_stats stats{};
     jackdaw_session_get_stats(active, &stats);
     const double decode_ms = stats.generate_ms - stats.prompt_ms;
-    std::printf("%s prompt %d tok %.1f ms (%.1f tok/s) first %.1f ms, gen %d tok %.1f tok/s\n",
+    std::printf("%s prompt %d tok %.1f ms (%.1f tok/s) first %.1f ms, gen %d tok %.1f tok/s, total %.1f ms\n",
                 run == 0 ? "warm-up" : "run", stats.prompt_tokens, stats.prompt_ms,
                 stats.prompt_tokens * 1000.0 / stats.prompt_ms, stats.first_token_ms,
                 stats.generated_tokens,
                 stats.generated_tokens > 1 ? (stats.generated_tokens - 1) * 1000.0 /
-                    (decode_ms - (stats.first_token_ms - stats.prompt_ms)) : 0.0);
+                    (decode_ms - (stats.first_token_ms - stats.prompt_ms)) : 0.0,
+                stats.generate_ms);
   }
   std::printf("output %s\n", output.c_str());
   jackdaw_session_free(active);
