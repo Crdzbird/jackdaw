@@ -5,9 +5,9 @@ import 'package:jackdaw/jackdaw.dart';
 /// [processor], so any renderer built on a2ui_core draws it.
 ///
 /// Messages are checked with jackdaw's rules first and then lowered to
-/// A2UI v0.9, which a2ui_core 0.2 reads. What a2ui_core then rejects comes
-/// back as problems too; a batch it rejects part way may stay applied up
-/// to that point, since the processor is not atomic.
+/// A2UI v0.9, so the processor needs a v0.9 catalog. What a2ui_core then
+/// rejects comes back as problems too; a batch it rejects part way may stay
+/// applied up to that point, since the processor is not atomic.
 final class A2uiCoreTarget implements UiTarget {
   /// Creates a target that draws the UI built for [catalog] with
   /// [processor]. When the processor knows the catalog by another id than

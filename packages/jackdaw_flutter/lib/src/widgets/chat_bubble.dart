@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 import 'package:jackdaw_flutter/src/widgets/bubble_frame.dart';
 import 'package:jackdaw_flutter/src/widgets/paragraphs.dart';
 

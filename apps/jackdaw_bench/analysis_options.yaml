@@ -1,4 +1,7 @@
 analyzer:
+  errors:
+    deprecated_member_use: ignore
+    migrate_design_widgets: ignore
   exclude:
     - build/**
     - android/**

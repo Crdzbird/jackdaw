@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_flutter/src/controller/chat_controller.dart';
 import 'package:jackdaw_flutter/src/controller/chat_listenables.dart';
 import 'package:jackdaw_flutter/src/controller/chat_status.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 import 'package:jackdaw_flutter/src/ui/ui_surface_view.dart';
 import 'package:jackdaw_flutter/src/widgets/bubble_frame.dart';
 import 'package:jackdaw_flutter/src/widgets/chat_bubble.dart';

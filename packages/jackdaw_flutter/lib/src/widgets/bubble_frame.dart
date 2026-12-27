@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 
 /// The shape of a chat bubble, aligned and coloured by who wrote it, with
 /// [label] for screen readers.

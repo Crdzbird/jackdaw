@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_flutter/src/controller/chat_controller.dart';
 import 'package:jackdaw_flutter/src/controller/chat_listenables.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 import 'package:jackdaw_flutter/src/widgets/approval_card.dart';
 
 /// Every tool call of a chat that waits for the user's decision.

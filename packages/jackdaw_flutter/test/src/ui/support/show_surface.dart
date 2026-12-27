@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_flutter/jackdaw_flutter.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 
 /// Shows a surface `s` made of [components], with [data] as its data
 /// model, and returns its controller.

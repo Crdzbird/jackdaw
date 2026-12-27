@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_svg_icon_painter.dart';
 
 import 'support/show_surface.dart';

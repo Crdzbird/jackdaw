@@ -40,7 +40,7 @@ final class NativeTarget {
     if (os == OS.macOS) {
       return [
         '-DCMAKE_OSX_ARCHITECTURES=$_appleArch',
-        '-DCMAKE_OSX_DEPLOYMENT_TARGET=${config.macOS.targetVersion}',
+        _deployment(config.macOS.deploymentVersion),
       ];
     }
     if (os == OS.iOS) {
@@ -48,12 +48,15 @@ final class NativeTarget {
         '-DCMAKE_SYSTEM_NAME=iOS',
         '-DCMAKE_OSX_ARCHITECTURES=$_appleArch',
         '-DCMAKE_OSX_SYSROOT=${config.iOS.targetSdk.type}',
-        '-DCMAKE_OSX_DEPLOYMENT_TARGET=${config.iOS.targetVersion}',
+        _deployment(config.iOS.deploymentVersion),
         if (config.iOS.targetSdk == IOSSdk.iPhoneSimulator) '-DGGML_METAL=OFF',
       ];
     }
     return const [];
   }
+
+  static String _deployment(AppleVersion version) =>
+      '-DCMAKE_OSX_DEPLOYMENT_TARGET=${version.major}.${version.minor}';
 
   String get _appleArch =>
       config.targetArchitecture == Architecture.x64 ? 'x86_64' : 'arm64';

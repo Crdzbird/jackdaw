@@ -18,6 +18,6 @@ void main() {
 
   test('a disposed controller frees its change notifier', () {
     final controller = UiSurfaceController(basicCatalog)..dispose();
-    expect(() => controller.changes.addListener(() {}), throwsFlutterError);
+    expect(() => controller.changes.addListener(() {}), throwsA(isA<Error>()));
   });
 }

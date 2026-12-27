@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_icon_names.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_leaf.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_svg_icon_painter.dart';

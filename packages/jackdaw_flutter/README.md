@@ -22,6 +22,20 @@ ChatView(controller: chat);
   the repository.
 - Stopping cancels the model and any running tool.
 
+## Apps on material_ui
+
+The widgets are built on the Material library in the Flutter SDK, so they
+work as they are in an app that imports `package:flutter/material.dart`.
+In an app that has moved to `material_ui`, wrap them in its bridge once,
+in the `builder` of `MaterialApp`, so they find the theme:
+
+```dart
+MaterialApp(
+  builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+  home: const HomeScreen(),
+);
+```
+
 ## Testing widgets that drive an agent
 
 Cancelling an agent run finishes partly on the real event loop, which

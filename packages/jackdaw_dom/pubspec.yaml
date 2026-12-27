@@ -3,7 +3,7 @@ description: >-
   Draws jackdaw's A2UI surfaces as plain HTML elements, with no framework:
   each component is built once, and a data write updates only the elements
   that read what it wrote.
-version: 1.0.0
+version: 1.1.0
 repository: https://github.com/Crdzbird/jackdaw/tree/main/packages/jackdaw_dom
 topics: [a2ui, genui, web, html]
 
@@ -16,9 +16,9 @@ platforms:
   web:
 
 dependencies:
-  jackdaw: ^1.0.0
+  jackdaw: ^1.1.0
   web: ^1.1.1
 
 dev_dependencies:
-  test: ^1.33.0
-  very_good_analysis: ^11.0.0
+  test: ^1.34.0
+  very_good_analysis: ^11.1.0

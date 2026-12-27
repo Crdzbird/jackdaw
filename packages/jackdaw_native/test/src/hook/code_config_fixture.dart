@@ -21,10 +21,12 @@ CodeConfig codeConfig(OS os, Architecture arch, {CCompilerConfig? compiler}) {
         iOS: os == OS.iOS
             ? IOSCodeConfig(
                 targetSdk: IOSSdk.iPhoneSimulator,
-                targetVersion: 17,
+                deploymentVersion: AppleVersion(17),
               )
             : null,
-        macOS: os == OS.macOS ? MacOSCodeConfig(targetVersion: 13) : null,
+        macOS: os == OS.macOS
+            ? MacOSCodeConfig(deploymentVersion: AppleVersion(13))
+            : null,
       ),
     );
   return builder.build().config.code;

@@ -1,3 +1,7 @@
+## 1.1.0
+
+- Tested on Dart 3.14 with current dependencies. No changes to the API.
+
 ## 1.0.0
 
 - McpClient over Streamable HTTP and stdio, a dart_mcp backed session, and
