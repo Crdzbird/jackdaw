@@ -1,3 +1,11 @@
+## 1.5.0
+
+- An example that runs without a key: a tool that waits for a person, and a
+  session that continues in a new agent.
+- `UiPlaced`, a mixin for renderers of agent-built UI. It reads a
+  component's props, expands templates and stops at cycles, so a renderer
+  you write behaves like jackdaw's own.
+
 ## 1.4.0
 
 - Follows the final A2UI v1.0. Messages carry the version `1.0`, and

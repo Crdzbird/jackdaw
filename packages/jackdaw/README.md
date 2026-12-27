@@ -30,5 +30,13 @@ Future<void> ask(LanguageModel model) async {
 }
 ```
 
+[example/main.dart](example/main.dart) runs without a key: a tool that
+waits for a person, and a session that continues in a new agent after the
+app was closed.
+
+```bash
+dart run example/main.dart
+```
+
 Models come from provider packages such as `jackdaw_openai`. For tests
 without network access use `jackdaw_test`.

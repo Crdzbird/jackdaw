@@ -1,6 +1,5 @@
 import 'package:jackdaw_flutter/src/material/material.dart';
 import 'package:jackdaw_flutter/src/ui/ui_node.dart';
-import 'package:jackdaw_flutter/src/ui/ui_node_values.dart';
 
 MainAxisAlignment _justify(Object? value) => switch (value) {
   'center' => MainAxisAlignment.center,

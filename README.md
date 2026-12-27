@@ -35,13 +35,15 @@ cloud models, models on the device and models in the browser.
 The design and its reasoning are in
 [docs/adr/0001-scope-and-architecture.md](docs/adr/0001-scope-and-architecture.md),
 [docs/adr/0002-generative-ui.md](docs/adr/0002-generative-ui.md) and
-[docs/gap-analysis.md](docs/gap-analysis.md).
+[docs/gap-analysis.md](docs/gap-analysis.md). To work on the code, start
+with [docs/architecture.md](docs/architecture.md).
 
 ## Install
 
 Every package is on [pub.dev](https://pub.dev/packages/jackdaw) and
-needs Dart 3.13 or later; `jackdaw_flutter` needs Flutter 3.47 or later. Add the core and the providers the app uses, for example
-a cloud model in a Dart program:
+needs Dart 3.13 or later; `jackdaw_flutter` needs Flutter 3.47 or later.
+Add the core and the providers the app uses, for example a cloud model in
+a Dart program:
 
 ```bash
 dart pub add jackdaw jackdaw_openai
@@ -181,14 +183,14 @@ own with `flutter pub get`.
 dart pub get
 ```
 
-House rules and the per-package checks that CI runs:
+House rules, and what CI runs for the packages named:
 
 ```bash
 ./tool/check_house_rules.sh
 ```
 
 ```bash
-cd packages/jackdaw && dart test --coverage-path=coverage/lcov.info --coverage-package='^jackdaw$' && ../../tool/check_coverage.sh coverage/lcov.info
+./tool/check_package.sh jackdaw jackdaw_openai
 ```
 
 ```bash

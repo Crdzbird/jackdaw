@@ -4,7 +4,7 @@ import 'package:web/web.dart' as web;
 
 /// One component being drawn: its props read in its scope, its children,
 /// and the ways it writes data and triggers actions.
-final class UiDomNode {
+final class UiDomNode with UiPlaced {
   /// Creates the node of [component] on [surface] in [scope], whose
   /// children are drawn by [draw].
   const factory({
@@ -28,49 +28,43 @@ final class UiDomNode {
   /// The controller the surface belongs to.
   final UiDomController controller;
 
-  /// The surface being drawn.
+  @override
   final UiSurface surface;
 
-  /// The component this node draws.
+  @override
   final UiComponent component;
 
-  /// Where its bindings are read: the root, or a list item of a template.
+  @override
   final UiScope scope;
 
   /// Draws a node of this surface.
   final web.HTMLElement Function(UiDomNode node) draw;
 
-  /// The ids of the components above this one, root first.
+  @override
   final List<String> ancestors;
+
+  @override
+  UiEvaluator get evaluator => controller.evaluator;
 
   /// The nodes of the children listed in [prop], expanding a template
   /// over its list.
-  List<UiDomNode> nodes(String prop) => switch (component.props[prop]) {
-    final List<Object?> ids => [
-      for (final id in ids) ?node(id is String ? id : null),
-    ],
-    {'componentId': final String id, 'path': final String path} => [
-      if (scope.read(path) case final List<Object?> items)
-        for (var i = 0; i < items.length; i++)
-          ?node(id, scope: scope.item(path, i)),
-    ],
-    _ => const [],
-  };
+  List<UiDomNode> nodes(String prop) => [
+    for (final (child, scope) in childrenOf(prop)) _below(child, scope),
+  ];
 
   /// The node of the child [id], or `null` when there is none or it would
   /// contain itself.
-  UiDomNode? node(String? id, {UiScope? scope}) {
-    final child = surface.components[id];
-    if (child == null || ancestors.contains(id) || ancestors.length > 32) {
-      return null;
-    }
-    return UiDomNode(
-      controller: controller,
-      surface: surface,
-      component: child,
-      scope: scope ?? this.scope,
-      draw: draw,
-      ancestors: [...ancestors, component.id],
-    );
-  }
+  UiDomNode? node(String? id, {UiScope? scope}) => switch (childOf(id)) {
+    final child? => _below(child, scope ?? this.scope),
+    null => null,
+  };
+
+  UiDomNode _below(UiComponent child, UiScope scope) => UiDomNode(
+    controller: controller,
+    surface: surface,
+    component: child,
+    scope: scope,
+    draw: draw,
+    ancestors: [...ancestors, component.id],
+  );
 }

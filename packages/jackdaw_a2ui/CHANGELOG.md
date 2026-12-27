@@ -1,3 +1,7 @@
+## 1.5.0
+
+- No changes. Released together with the other packages.
+
 ## 1.4.0
 
 - `A2uiCoreTarget` sends A2UI v1.0 to a processor with v1.0 catalogs, so

@@ -1,3 +1,8 @@
+## 1.5.0
+
+- `UiDomNode` mixes in `UiPlaced` from jackdaw, which now has the code it
+  shared with jackdaw_flutter. Builders work as before.
+
 ## 1.4.0
 
 - Labels, live regions and hidden parts that an agent sets for screen
