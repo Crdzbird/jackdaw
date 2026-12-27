@@ -1,3 +1,7 @@
+## 1.7.1
+
+- A guide to the examples.
+
 ## 1.7.0
 
 - `WebLocalModel.prepare` reads the start of a conversation ahead of time.

@@ -1,3 +1,7 @@
+## 1.7.1
+
+- An example that chats with a model on this computer.
+
 ## 1.7.0
 
 - Text that a schema or a tool leaves no choice about, such as the keys of
