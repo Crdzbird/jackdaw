@@ -1,5 +1,8 @@
 ## 1.7.1
 
+- A row draws a child without a weight at a readable size when the others
+  have large weights. A button next to fields of weight 100 was squeezed
+  to a line.
 - A shorter description.
 
 ## 1.7.0

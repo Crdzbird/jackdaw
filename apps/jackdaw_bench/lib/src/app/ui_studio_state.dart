@@ -39,26 +39,37 @@ class UiStudioState extends State<UiStudio> {
     final renderer = _official
         ? GenuiRenderer(_snack)
         : JackdawRenderer(_snack);
-    final request = studioRequest(_history, _prompt.text);
     setState(() {
       _busy = true;
-      _status = 'Generating...';
+      _status = 'Generating... The first screen takes longest.';
     });
+    try {
+      final status = await _generate(renderer);
+      if (!mounted) return renderer.dispose();
+      _show(renderer, status);
+    } on Object catch (error) {
+      renderer.dispose();
+      final reason = '$error'.split('\n').first;
+      if (mounted) _show(_renderer, 'The model stopped: $reason');
+    }
+  }
+
+  Future<String> _generate(StudioRenderer renderer) async {
+    final request = studioRequest(_history, _prompt.text);
     final watch = Stopwatch()..start();
     Object? reply;
     final problems = await renderer.generate(widget.model, [
       ..._history,
       request,
     ], (answer) => reply = answer);
-    if (!mounted) return renderer.dispose();
     _history.addAll([request, Message.assistant(jsonEncode(reply))]);
     if (problems.every((p) => p.warning)) await widget.onBuilt?.call();
-    _show(renderer, switch (problems.where((p) => !p.warning).toList()) {
+    return switch (problems.where((p) => !p.warning).toList()) {
       [] =>
         'Built in ${watch.elapsed.inSeconds} s. Ask for a change, or '
             'start a new screen.',
       [final first, ...] => 'The model left a problem: ${first.message}',
-    });
+    };
   }
 
   void _reset([bool? official]) {
@@ -74,6 +85,7 @@ class UiStudioState extends State<UiStudio> {
       _renderer = renderer;
       _status = status;
     });
+    if (identical(old, renderer)) return;
     WidgetsBinding.instance.addPostFrameCallback((_) => old?.dispose());
   }
 

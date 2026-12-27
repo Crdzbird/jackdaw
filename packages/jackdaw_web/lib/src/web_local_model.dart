@@ -4,6 +4,7 @@ import 'dart:js_interop';
 import 'package:jackdaw/jackdaw.dart';
 import 'package:jackdaw_openai/wire.dart';
 import 'package:jackdaw_web/src/chat_options.dart';
+import 'package:jackdaw_web/src/chat_params.dart';
 import 'package:jackdaw_web/src/js/abort_controller.dart';
 import 'package:jackdaw_web/src/js/wllama.dart';
 import 'package:jackdaw_web/src/js/wllama_module.dart';
@@ -28,9 +29,8 @@ final class WebLocalModel implements PreparableModel {
     required String wasmUrl,
     int contextTokens = 4096,
   }) async {
-    final module = await WllamaModule.load(moduleUrl);
-    final wllama = module.create(wasmUrl);
-    final params = {'n_ctx': contextTokens}.jsify()! as JSObject;
+    final wllama = (await WllamaModule.load(moduleUrl)).create(wasmUrl);
+    final params = chatParams(contextTokens: contextTokens, webKit: inWebKit);
     await wllama.loadModelFromUrl(modelUrl.toJS, params).toDart;
     final name = Uri.parse(modelUrl).pathSegments.last;
     return WebLocalModel._('web/$name', wllama);

@@ -29,6 +29,10 @@ wllama runs on one thread, about four times slower. wllama 3.8 still
 works, at less than half the speed of 4.1, and needs model files above
 2 GB split.
 
+Safari works but is slower than Chrome: wllama uses a compatibility build
+there, and a long first prompt, such as that of an agent that builds UI,
+takes about half a minute on a recent Mac. Call `Agent.prepare` early.
+
 `WebEmbedder` embeds text for retrieval with the pure Dart
 `FlatVectorIndex`; see `example/web/embed.dart`. With all-minilm its
 vectors match Ollama's for the same GGUF file (cosine 1.0).

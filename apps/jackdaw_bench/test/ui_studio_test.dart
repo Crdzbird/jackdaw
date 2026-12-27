@@ -56,4 +56,25 @@ void main() {
     expect(find.text('Join the club'), findsOneWidget);
     expect(find.text('Sign up'), findsOneWidget);
   });
+
+  testWidgets('a model that stops is reported and can be asked again', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: UiStudio(model: _model())),
+      ),
+    );
+    await tester.tap(find.text('Build'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Build'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('The model stopped'), findsOneWidget);
+    expect(find.text('Join the club'), findsOneWidget);
+    final button = find.ancestor(
+      of: find.text('Build'),
+      matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+    );
+    expect(tester.widget<ButtonStyleButton>(button).enabled, isTrue);
+  });
 }

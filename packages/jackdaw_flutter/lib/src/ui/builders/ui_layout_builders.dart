@@ -19,29 +19,42 @@ CrossAxisAlignment _align(Object? value, {required bool stretchable}) =>
       _ => CrossAxisAlignment.start,
     };
 
+int _flex(num weight) => weight.round().clamp(1, 1000);
+
+num _lightest(Iterable<num> weights) =>
+    weights.isEmpty ? 1 : weights.reduce((a, b) => a < b ? a : b);
+
 /// A Row component: children side by side, each taking its weight of the
 /// width, or as little as it needs. Weights and stretching apply only
 /// where the row's size is bounded, so it never asks for infinite space.
-Widget uiRowWidget(UiNode node) => LayoutBuilder(
-  builder: (context, constraints) => Row(
-    mainAxisAlignment: _justify(node.component.props['justify']),
-    crossAxisAlignment: _align(
-      node.component.props['align'] ?? 'center',
-      stretchable: constraints.hasBoundedHeight,
+/// A child without a weight may take as much as the lightest one with.
+Widget uiRowWidget(UiNode node) {
+  final lightest = _lightest([
+    for (final child in node.nodes('children')) ?child.number('weight'),
+  ]);
+  return LayoutBuilder(
+    builder: (context, constraints) => Row(
+      mainAxisAlignment: _justify(node.component.props['justify']),
+      crossAxisAlignment: _align(
+        node.component.props['align'] ?? 'center',
+        stretchable: constraints.hasBoundedHeight,
+      ),
+      children: [
+        for (final child in node.nodes('children'))
+          if (constraints.hasBoundedWidth)
+            Flexible(
+              flex: _flex(child.number('weight') ?? lightest),
+              fit: child.number('weight') == null
+                  ? FlexFit.loose
+                  : FlexFit.tight,
+              child: child.build(),
+            ),
+        if (!constraints.hasBoundedWidth)
+          for (final child in node.nodes('children')) child.build(),
+      ],
     ),
-    children: [
-      for (final child in node.nodes('children'))
-        if (constraints.hasBoundedWidth)
-          Flexible(
-            flex: (child.number('weight') ?? 1).round().clamp(1, 1000),
-            fit: child.number('weight') == null ? FlexFit.loose : FlexFit.tight,
-            child: child.build(),
-          ),
-      if (!constraints.hasBoundedWidth)
-        for (final child in node.nodes('children')) child.build(),
-    ],
-  ),
-);
+  );
+}
 
 /// A Column component: children one above the other, stretched across
 /// unless told otherwise or the width is unbounded.
