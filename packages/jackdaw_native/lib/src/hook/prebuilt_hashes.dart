@@ -1,5 +1,5 @@
 /// Release tag that prebuilt libraries are downloaded from.
-const String prebuiltRelease = 'native-v0.1.0-dev.6';
+const String prebuiltRelease = 'native-v1.7.0';
 
 /// SHA-256 of every prebuilt library, keyed by target.
 ///
@@ -7,25 +7,25 @@ const String prebuiltRelease = 'native-v0.1.0-dev.6';
 /// request. A target missing here has no prebuilt library.
 const Map<String, String> prebuiltHashes = {
   'android-arm':
-      'f4d861772be9dc700040deb6e7d91be0bf2ca3eaccb3eb5606984b2dccc40cc5',
+      'fa1255aa561b3fb237afd13a896c2aaf1107c41400b24f26ef44dcbfc0d725f6',
   'android-arm64':
-      '88310ac5298cfe6fe0f1e8f20171157458ce39dc8a173e0a9510990f99f075b7',
+      '8dc9aef826a139f5ec85231e688b1e365427b36345bb552f489aeb0c0adcda20',
   'android-arm64-baseline':
-      '75adb70780895a8632d7482069f32f5a685e58ea57dfaf828255077f2493bae8',
+      'f2f0f16c93d387ba66a6dbbd3671e058b098b0b321128a2725ca75281c16a495',
   'android-x64':
-      '7d6ebcc86070af6a99bc76836ae9f14a94726f5116519166e58d46c777cf14be',
+      'e746d7a9c9386302d9429342c286bc0f7c48ac1e0f3a71c486b62529e52d4e83',
   'ios-iphoneos-arm64':
-      'd4293d54ac12b99741f85b84898706e8c24d23c0823b2258a9d2889c5ad3151a',
+      '95ab1fad7b135f9a319ae01344f59ed585fe7f705513c1fd4d5b5ae313d4dd02',
   'ios-iphonesimulator-arm64':
-      '594cb457b2cde2e62dd65d6cc63b220b32de9ccde22e5baa95fce47dc6329843',
+      'e72f19cac61d43ed4db678682003a78b1dbe3c4220f008221f31b66068eadda7',
   'ios-iphonesimulator-x64':
-      '98dc811229feca06e45005e510002f664dbd5b3f3f65aacf087ff3cdbb6decbe',
+      'e07cd233ce3215e0fcdbc2f032320c094f76af0c4bea417807dc354720d37934',
   'linux-x64':
-      '67e3dff1964d2373347c22f016a18a0c285675d3bbdad97129f3ebc70b5354c1',
+      '2af5f1bba01b0822e50dad90a82896e5a02f0173db25198a3f9fb65d6a13c95e',
   'macos-arm64':
-      'b38eb302478c5aaa0d584cb80df9208fefca691bc53d212fa398fa97b352ff88',
+      '5d326a4b6d00f4c6b0cceb7ac70d315061b1d6209b443672b813090a9933ba7a',
   'macos-x64':
-      '64e50377b9752e3e95a076a624750082a963a1b1c6180539e3f417af15199f91',
+      'a552a797ac28495890283c3251aee5903051007a43977794009a85f1497e6bb1',
   'windows-x64':
-      'caf635cb99f3b3fc6df5a178e87235fc433ef00509417161bba47fcd38a1f049',
+      'f34e7248b4ed77e3ae1078207b6a67cd5874fea8de9acadb3f3a380271046fcd',
 };
