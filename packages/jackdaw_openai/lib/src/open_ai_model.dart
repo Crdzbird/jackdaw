@@ -14,7 +14,8 @@ final class OpenAiModel implements LanguageModel {
   /// Creates a model that calls [model].
   ///
   /// [apiKey] may be omitted for local servers that need none. Pass a
-  /// [client] to reuse connections, add a proxy or record traffic in tests.
+  /// [client] to keep connections open longer, add a proxy or record traffic
+  /// in tests.
   const factory({
     required String model,
     Secret? apiKey,
@@ -59,9 +60,8 @@ final class OpenAiModel implements LanguageModel {
       },
       body: encodeChatRequest(model, request),
     );
-    return body
-        .transform(const SseDecoder())
-        .takeWhile((event) => event.data != '[DONE]')
+    final events = body.transform(const SseDecoder());
+    return endBefore(events, (event) => event.data == '[DONE]')
         .expand((event) => decoder.accept(jsonDecode(event.data)))
         .transform(appendOnDone(decoder.finish));
   }

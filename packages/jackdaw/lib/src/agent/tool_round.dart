@@ -18,7 +18,7 @@ final class ToolRound {
     required SessionState state,
     required ToolBox tools,
     required ToolPolicy policy,
-    required Future<void> Function(SessionRecord record) record,
+    required Future<void> Function(List<SessionRecord> records) record,
   }) = ToolRound._;
 
   new _({
@@ -31,7 +31,7 @@ final class ToolRound {
   final SessionState _state;
   final ToolBox _tools;
   final ToolPolicy _policy;
-  final Future<void> Function(SessionRecord record) _record;
+  final Future<void> Function(List<SessionRecord> records) _record;
 
   /// Whether some call still waits for a person.
   bool waiting = false;
@@ -51,18 +51,18 @@ final class ToolRound {
           yield await _fail(call, reason);
         case ToolNeedsApproval(:final reason):
           waiting = true;
-          await _record(ApprovalRequestedRecord(call.id, reason));
+          await _record([ApprovalRequestedRecord(call.id, reason)]);
           yield AgentApprovalRequested(call, reason);
       }
     }
-    for (final (call, _) in allowed) {
-      await _record(ToolStartedRecord(call.id));
-    }
+    await _record([
+      for (final (call, _) in allowed) ToolStartedRecord(call.id),
+    ]);
     final results = await Future.wait([
       for (final (call, tool) in allowed) _tools.invoke(tool, call),
     ]);
+    await _record([for (final result in results) ToolResultRecord(result)]);
     for (final result in results) {
-      await _record(ToolResultRecord(result));
       yield AgentToolResult(result);
     }
   }
@@ -91,7 +91,7 @@ final class ToolRound {
       output: {'error': reason},
       isError: true,
     );
-    await _record(ToolResultRecord(result));
+    await _record([ToolResultRecord(result)]);
     return AgentToolResult(result);
   }
 }

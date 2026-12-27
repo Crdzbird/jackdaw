@@ -45,16 +45,28 @@ Future<FlatVectorIndex> decodeFlatIndex(Uint8List data) async {
   final ids = (jsonDecode(utf8.decode(data.sublist(idsAt))) as List)
       .cast<String>();
   if (ids.length != count) throw const FormatException('id count mismatch');
+  final vectors = _vectors(data, count * dimensions);
   final index = FlatVectorIndex(dimensions);
-  for (var row = 0; row < count; row++) {
-    final vector = Float32List(dimensions);
-    for (var i = 0; i < dimensions; i++) {
-      vector[i] = bytes.getFloat32(
-        16 + (row * dimensions + i) * 4,
-        Endian.little,
-      );
-    }
-    await index.add({ids[row]: vector});
-  }
+  await index.add({
+    for (final (row, id) in ids.indexed)
+      id: Float32List.sublistView(
+        vectors,
+        row * dimensions,
+        (row + 1) * dimensions,
+      ),
+  });
   return index;
+}
+
+Float32List _vectors(Uint8List data, int length) {
+  final vectors = Float32List(length);
+  if (Endian.host == Endian.little) {
+    vectors.buffer.asUint8List().setRange(0, length * 4, data, 16);
+    return vectors;
+  }
+  final bytes = ByteData.sublistView(data, 16);
+  for (var i = 0; i < length; i++) {
+    vectors[i] = bytes.getFloat32(i * 4, Endian.little);
+  }
+  return vectors;
 }

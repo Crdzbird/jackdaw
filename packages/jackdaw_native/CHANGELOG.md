@@ -1,3 +1,7 @@
+## 1.3.0
+
+- Each generated token is read with one native call, not two.
+
 ## 1.2.0
 
 - llama.cpp 1.2.0 when built from source, and in the next prebuilt

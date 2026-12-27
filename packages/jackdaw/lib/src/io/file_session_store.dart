@@ -1,17 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:jackdaw/src/io/journal_file.dart';
+import 'package:jackdaw/src/session/batch_session_store.dart';
 import 'package:jackdaw/src/session/record_codec.dart';
 import 'package:jackdaw/src/session/session_record.dart';
-import 'package:jackdaw/src/session/session_store.dart';
 
-/// A [SessionStore] that keeps each journal in a JSON Lines file.
+/// A `SessionStore` that keeps each journal in a JSON Lines file.
 ///
 /// Every append is flushed before it completes. A torn last line, left by a
-/// process killed mid-write, is ignored; damage on earlier lines is reported.
+/// process killed mid-write, is ignored and removed by the next append;
+/// damage on earlier lines is reported.
 /// Keep [directory] inside the app's private storage: journals contain the
 /// full conversation and tool results.
-final class FileSessionStore implements SessionStore {
+final class FileSessionStore implements BatchSessionStore {
   /// Creates a store writing into [directory].
   factory(Directory directory) = FileSessionStore._;
 
@@ -26,7 +28,8 @@ final class FileSessionStore implements SessionStore {
   Future<List<SessionRecord>> load(String sessionId) async {
     final file = _file(sessionId);
     if (!file.existsSync()) return const [];
-    final lines = (await file.readAsLines()).where((l) => l.isNotEmpty);
+    final (whole, rest) = await readJournal(file);
+    final lines = [...whole, rest].where((line) => line.isNotEmpty);
     final records = <SessionRecord>[];
     for (final (index, line) in lines.indexed) {
       final record = _decode(line);
@@ -39,15 +42,22 @@ final class FileSessionStore implements SessionStore {
   }
 
   @override
-  Future<void> append(String sessionId, SessionRecord record) async {
+  Future<void> append(String sessionId, SessionRecord record) =>
+      appendAll(sessionId, [record]);
+
+  @override
+  Future<void> appendAll(String sessionId, List<SessionRecord> records) async {
     final file = _file(sessionId);
-    await directory.create(recursive: true);
-    final sink = await file.open(mode: FileMode.append);
+    final lines = [
+      for (final record in records) '${jsonEncode(recordToJson(record))}\n',
+    ];
+    final journal = await openJournal(file);
     try {
-      await sink.writeString('${jsonEncode(recordToJson(record))}\n');
-      await sink.flush();
+      endLastLine(journal, isWhole: (line) => _decode(line) != null);
+      await journal.writeString(lines.join());
+      await journal.flush();
     } finally {
-      await sink.close();
+      await journal.close();
     }
   }
 

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:jackdaw/src/retrieval/dot_product.dart';
 import 'package:jackdaw/src/retrieval/normalized.dart';
 import 'package:jackdaw/src/retrieval/top_k.dart';
 import 'package:jackdaw/src/retrieval/vector_index.dart';
@@ -38,8 +39,9 @@ final class FlatVectorIndex implements VectorIndex {
   Future<void> add(Map<String, Float32List> vectors) async {
     for (final MapEntry(key: id, value: vector) in vectors.entries) {
       _check(vector);
-      final row = _rows[id] ?? _append(id);
-      _data.setAll(row * dimensions, normalized(vector));
+      final start = (_rows[id] ?? _append(id)) * dimensions;
+      _data.setRange(start, start + dimensions, vector);
+      normalizeAt(_data, start, dimensions);
     }
   }
 
@@ -63,12 +65,7 @@ final class FlatVectorIndex implements VectorIndex {
     final q = normalized(query);
     final top = TopK(k);
     for (var row = 0; row < _ids.length; row++) {
-      var dot = 0.0;
-      final base = row * dimensions;
-      for (var i = 0; i < dimensions; i++) {
-        dot += _data[base + i] * q[i];
-      }
-      top.offer(_ids[row], dot);
+      top.offer(_ids[row], dotProduct(q, _data, row * dimensions));
     }
     return top.matches;
   }

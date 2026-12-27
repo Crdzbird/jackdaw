@@ -1,3 +1,22 @@
+## 1.3.0
+
+- Requests made without a `client` share connections: 0.2 ms for a second
+  short call to a local TLS server, where 1.0.0 took 17 ms. Against a
+  distant server it saves the round trips of the handshakes. Connections
+  close after a second without a request, so a command line program may
+  end up to a second later; pass a `client` and close it to avoid that.
+- `FileSessionStore` writes the records of a tool round together, which
+  halves the time spent on the journal. Your own store can do so too by
+  implementing the new `BatchSessionStore`.
+- Fixed: after a crash in the middle of a write, the next record was put on
+  the torn line and the session could not be loaded later. A write torn
+  inside a character also kept the session from loading.
+- `JsonlTracer` no longer waits for the disk after every span. Spans still
+  survive a crash of the program, though not a power cut.
+- `decodeFlatIndex` takes less than half the time, and `FlatVectorIndex`
+  searches about 20 percent faster.
+- `endBefore`, for decoders whose protocol marks its last event.
+
 ## 1.2.0
 
 - No changes. Released together with the other packages.

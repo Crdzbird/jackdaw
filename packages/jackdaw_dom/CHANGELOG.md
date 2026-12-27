@@ -1,3 +1,7 @@
+## 1.3.0
+
+- No changes. Released together with the other packages.
+
 ## 1.2.0
 
 - No changes. Released together with the other packages.

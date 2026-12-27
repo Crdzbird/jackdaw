@@ -1,4 +1,5 @@
 import 'package:jackdaw/src/agent/approval_decision.dart';
+import 'package:jackdaw/src/session/append_records.dart';
 import 'package:jackdaw/src/session/session_record.dart';
 import 'package:jackdaw/src/session/session_state.dart';
 import 'package:jackdaw/src/session/session_store.dart';
@@ -19,10 +20,8 @@ Future<void> recordDecisions(
       throw ArgumentError.value(id, 'decisions', 'no pending approval');
     }
   }
-  for (final MapEntry(:key, :value) in decisions.entries) {
-    await store.append(
-      sessionId,
+  await appendRecords(store, sessionId, [
+    for (final MapEntry(:key, :value) in decisions.entries)
       ApprovalDecidedRecord(key, granted: value.granted, note: value.note),
-    );
-  }
+  ]);
 }
