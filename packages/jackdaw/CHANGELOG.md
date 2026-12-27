@@ -1,3 +1,12 @@
+## 1.7.0
+
+- `Agent.prepare` has a model that runs on the device read the
+  instructions, the tools and a saved session before the user writes, so
+  the first answer starts sooner. Models implement `PreparableModel` to
+  take part.
+- Local prompts describe a schema with fewer tokens: what the grammar
+  enforces anyway is left out.
+
 ## 1.6.0
 
 - `sharedSchemaJson` also shares equal parts that were built separately. The

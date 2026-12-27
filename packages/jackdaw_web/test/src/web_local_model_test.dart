@@ -66,4 +66,32 @@ void main() {
     expect((first as TextDelta).text, '0');
     expect(state('aborted'), isTrue);
   });
+
+  test('preparing asks for one token, and the next answer waits', () async {
+    script([
+      chunk({'content': 'x'}, finish: 'stop'),
+    ]);
+    final rules = Message.system('Be brief.');
+    final ready = model.prepare(ModelRequest(messages: [rules]));
+    await Future<void>.delayed(Duration.zero);
+    expect((state('options')! as Map)['max_tokens'], 1);
+    await model
+        .generate(ModelRequest(messages: [rules, Message.user('hi')]))
+        .drain<void>();
+    await ready;
+    expect(state('aborted'), isFalse);
+    expect((state('options')! as Map)['messages'], hasLength(2));
+  });
+
+  test('any other request stops the preparation', () async {
+    script([
+      for (var i = 0; i < 50; i++) chunk({'content': '$i'}),
+    ]);
+    final rules = Message.system('Be brief.');
+    final ready = model.prepare(ModelRequest(messages: [rules]));
+    final other = ModelRequest(messages: [Message.user('hi')]);
+    await model.generate(other).first;
+    await ready;
+    expect(state('aborted'), isTrue);
+  });
 }

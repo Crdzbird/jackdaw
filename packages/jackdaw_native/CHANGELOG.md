@@ -1,3 +1,13 @@
+## 1.7.0
+
+- Text that a schema or a tool leaves no choice about, such as the keys of
+  a JSON object, goes through the model in one step instead of one token at
+  a time. Tool calls, JSON and UI arrive sooner, and more of the long
+  answers are complete.
+- `LocalModel.prepare` reads the start of a conversation ahead of time.
+- A cancelled prompt keeps the parts it has read, so asking again only
+  reads the rest.
+
 ## 1.6.0
 
 - No changes. Released together with the other packages.

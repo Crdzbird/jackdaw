@@ -21,20 +21,22 @@ class AgentChatState extends State<AgentChat> {
       host: UiHost(allowUrl: (url) => url.scheme == 'https'),
       builders: demoUiBuilders,
     );
+    final agent = Agent(
+      model: device.model,
+      store: store,
+      tools: [...demoTools(device), ui.tool()],
+      instructions:
+          'You are a helpful assistant running on the device. Answer general '
+          'questions yourself. Use the tools whenever the user asks about '
+          'the time or about their notes, and render_ui when they ask to '
+          'see or change a form, card, list or screen, including its '
+          'colors.',
+      options: const GenerationOptions(maxOutputTokens: 900),
+      budget: ContextBudget(maxTokens: 3000, counter: device.counter),
+    );
+    agent.prepare(sessionId: _session).ignore();
     return ChatController(
-      agent: Agent(
-        model: device.model,
-        store: store,
-        tools: [...demoTools(device), ui.tool()],
-        instructions:
-            'You are a helpful assistant running on the device. Answer general '
-            'questions yourself. Use the tools whenever the user asks about '
-            'the time or about their notes, and render_ui when they ask to '
-            'see or change a form, card, list or screen, including its '
-            'colors.',
-        options: const GenerationOptions(maxOutputTokens: 900),
-        budget: ContextBudget(maxTokens: 3000, counter: device.counter),
-      ),
+      agent: agent,
       sessionId: _session,
       ui: ui,
       history: [

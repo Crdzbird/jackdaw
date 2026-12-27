@@ -1,3 +1,7 @@
+## 1.7.0
+
+- No changes. Released together with the other packages.
+
 ## 1.6.0
 
 - Fixes a program that froze when a request had a UI tool or asked for a UI

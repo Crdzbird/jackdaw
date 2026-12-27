@@ -15,9 +15,7 @@ Future<DemoDevice> openDevice(
 ) async {
   final folder = modelPath.isEmpty ? dataFolder : File(modelPath).parent.path;
   final sessions = Directory('$folder/sessions')..createSync(recursive: true);
-  final model = await _open(onStatus);
-  await model.loadState(uiStateFile(sessions.path));
-  return NativeDevice(model, sessions);
+  return NativeDevice(await _open(onStatus), sessions);
 }
 
 Future<LocalModel> _open(void Function(String, double?) onStatus) async {
@@ -81,6 +79,9 @@ final class NativeDevice implements DemoDevice {
     final file = uiStateFile(folder.path);
     if (!file.existsSync()) await model.saveState(file);
   }
+
+  @override
+  Future<void> recallPrompt() => model.loadState(uiStateFile(folder.path));
 
   @override
   String describe(Usage usage, Duration elapsed) => describeStats(model.stats);

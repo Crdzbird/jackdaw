@@ -95,7 +95,11 @@ The same agent on the device. The first run downloads and checks Qwen2.5
 ```dart
 final model = await LocalModel.download(appSupportFolder);
 final agent = Agent(model: model, tools: [weather]);
+await agent.prepare();
 ```
+
+`prepare` is optional. It has the model read the instructions and the tools
+while the user is still writing, so the first answer starts sooner.
 
 In a Flutter app, with a session journal, tool approval and streaming:
 
@@ -170,8 +174,11 @@ Most of it is the TLS handshake, which Genkit also skips for short answers
 and tool calls when the app gives it an HTTP client to share.
 
 On the device, jackdaw and llamadart run the same llama.cpp and write
-tokens at the same speed. The next turn of a chat starts after 15 ms on
-the GPU in jackdaw and after 74 ms in llamadart.
+free text at the same speed. The next turn of a chat starts after 15 ms on
+the GPU in jackdaw and after 74 ms in llamadart. For JSON, tools and UI,
+jackdaw skips the model where the schema leaves no choice, so a tool call
+takes 180 ms where version 1.6 took 308
+([method](docs/benchmarks/speed-1.7.md)).
 
 ## Drawing agent-built UI
 

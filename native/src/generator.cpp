@@ -35,7 +35,7 @@ class Run {
     const auto rendered = job_.chat.empty() ? std::optional<std::string>(job_.prompt)
                                             : render_chat(s_.model, job_.chat, true);
     if (!rendered) return fail(JACKDAW_ERR_NOT_FOUND, "chat template is not supported");
-    const auto tokens = tokenize(vocab_, *rendered);
+    auto tokens = tokenize(vocab_, *rendered);
     if (tokens.empty()) return fail(JACKDAW_ERR_INVALID_ARGUMENT, "prompt is empty");
     if (tokens.size() >= llama_n_ctx(s_.context)) {
       return fail(JACKDAW_ERR_CONTEXT_FULL, "prompt does not fit the context");
@@ -43,8 +43,11 @@ class Run {
     auto samplers = make_samplers(vocab_, job_);
     if (!samplers) return fail(JACKDAW_ERR_GRAMMAR, "grammar does not parse");
     stats_.prompt_tokens = static_cast<int32_t>(tokens.size());
+    const auto lead = forced(*samplers, vocab_, room(tokens.size()));
+    tokens.insert(tokens.end(), lead.begin(), lead.end());
     if (const auto step = ingest(tokens); step != Step::next) return end(step);
     stats_.prompt_ms = elapsed_ms(start_);
+    if (const auto step = emit_all(lead); step != Step::next) return end(step);
     end(generate_tokens(*samplers));
   }
 
@@ -74,21 +77,44 @@ class Run {
     return Step::next;
   }
 
-  Step generate_tokens(Samplers& samplers) {
-    const auto limit = job_.params.max_tokens > 0 ? job_.params.max_tokens : INT32_MAX;
+  /// How many more tokens may follow count tokens in the context.
+  std::size_t room(std::size_t count) const {
     const auto context = llama_n_ctx(s_.context);
+    const auto left = static_cast<std::size_t>(limit() - stats_.generated_tokens);
+    return count + 1 >= context ? 0 : std::min(left, context - count - 1);
+  }
+
+  int32_t limit() const {
+    return job_.params.max_tokens > 0 ? job_.params.max_tokens : INT32_MAX;
+  }
+
+  /// Samples a token and adds the ones that have to follow it, so the model
+  /// reads all of them at once.
+  Step generate_tokens(Samplers& samplers) {
+    const auto batch = static_cast<std::size_t>(s_.batch_tokens);
     for (;;) {
+      if (samplers.grammar && samplers.grammar->finished()) return Step::stop;
       if (s_.cancelled.load()) return Step::cancelled;
-      if (stats_.generated_tokens >= limit || s_.cached.size() >= context) {
-        return Step::length;
-      }
-      const auto token = sample(samplers, s_.context, vocab_);
-      if (llama_vocab_is_eog(vocab_, token)) return Step::stop;
-      if (const auto step = emit(piece(vocab_, token)); step != Step::next) return step;
-      if (++stats_.generated_tokens >= limit) return Step::length;
-      if (const auto step = decode(&token, 1); step != Step::next) return step;
-      s_.cached.push_back(token);
+      if (room(s_.cached.size() - 1) == 0) return Step::length;
+      std::vector<llama_token> next{sample(samplers, s_.context, vocab_)};
+      if (llama_vocab_is_eog(vocab_, next.front())) return Step::stop;
+      if (const auto step = emit_all(next); step != Step::next) return step;
+      const auto rest = forced(samplers, vocab_, std::min(room(s_.cached.size()), batch - 1));
+      if (const auto step = emit_all(rest); step != Step::next) return step;
+      if (samplers.grammar && samplers.grammar->finished()) return Step::stop;
+      if (stats_.generated_tokens >= limit()) return Step::length;
+      next.insert(next.end(), rest.begin(), rest.end());
+      if (const auto step = decode(next.data(), next.size()); step != Step::next) return step;
+      s_.cached.insert(s_.cached.end(), next.begin(), next.end());
     }
+  }
+
+  Step emit_all(const std::vector<llama_token>& tokens) {
+    for (const auto token : tokens) {
+      if (const auto step = emit(piece(vocab_, token)); step != Step::next) return step;
+      ++stats_.generated_tokens;
+    }
+    return Step::next;
   }
 
   Step emit(const std::string& text) {
@@ -110,7 +136,11 @@ class Run {
     }
     const auto status = batch_.process(s_.context, LLAMA_PROCESS_TYPE_DECODE);
     if (status == 0) return Step::next;
-    llama_memory_clear(llama_get_memory(s_.context), true);
+    auto* memory = llama_get_memory(s_.context);
+    if ((status == 2 || s_.cancelled.load()) && llama_memory_seq_rm(memory, 0, first, -1)) {
+      return Step::cancelled;
+    }
+    llama_memory_clear(memory, true);
     s_.cached.clear();
     if (status == 2 || s_.cancelled.load()) return Step::cancelled;
     error_ = "decode failed with status " + std::to_string(status);

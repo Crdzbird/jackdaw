@@ -12,12 +12,7 @@ std::string special_piece(const llama_vocab* vocab, llama_token token) {
   return n > 0 ? std::string(buffer, static_cast<std::size_t>(n)) : std::string();
 }
 
-}
-
-std::vector<llama_token> tokenize(const llama_vocab* vocab, std::string_view text) {
-  const auto bos = llama_vocab_bos(vocab);
-  const auto bos_text = bos == LLAMA_TOKEN_NULL ? std::string() : special_piece(vocab, bos);
-  const bool add_bos = bos_text.empty() || !text.starts_with(bos_text);
+std::vector<llama_token> tokenize(const llama_vocab* vocab, std::string_view text, bool add_bos) {
   const auto length = static_cast<int32_t>(text.size());
   const auto needed = -llama_tokenize(vocab, text.data(), length, nullptr, 0, add_bos, true);
   if (needed <= 0) return {};
@@ -25,6 +20,18 @@ std::vector<llama_token> tokenize(const llama_vocab* vocab, std::string_view tex
   const auto n = llama_tokenize(vocab, text.data(), length, tokens.data(), needed, add_bos, true);
   if (n != needed) throw std::runtime_error("tokenization failed");
   return tokens;
+}
+
+}
+
+std::vector<llama_token> tokenize(const llama_vocab* vocab, std::string_view text) {
+  const auto bos = llama_vocab_bos(vocab);
+  const auto bos_text = bos == LLAMA_TOKEN_NULL ? std::string() : special_piece(vocab, bos);
+  return tokenize(vocab, text, bos_text.empty() || !text.starts_with(bos_text));
+}
+
+std::vector<llama_token> tokenize_part(const llama_vocab* vocab, std::string_view text) {
+  return tokenize(vocab, text, false);
 }
 
 std::string piece(const llama_vocab* vocab, llama_token token) {
