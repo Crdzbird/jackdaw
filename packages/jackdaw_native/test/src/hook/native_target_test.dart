@@ -58,7 +58,7 @@ void main() {
     expect(mac.fileName, 'libjackdaw.dylib');
     expect(mac.cmakeArguments, [
       '-DCMAKE_OSX_ARCHITECTURES=x86_64',
-      '-DCMAKE_OSX_DEPLOYMENT_TARGET=13',
+      '-DCMAKE_OSX_DEPLOYMENT_TARGET=13.0',
     ]);
     final ios = NativeTarget(codeConfig(OS.iOS, Architecture.arm64));
     expect(ios.key, 'ios-iphonesimulator-arm64');

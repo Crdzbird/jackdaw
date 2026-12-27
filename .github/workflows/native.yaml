@@ -68,7 +68,7 @@ jobs:
           -DJACKDAW_BUILD_FUZZERS=ON -DJACKDAW_SANITIZE=address,undefined
       - run: cmake --build build -j --target jackdaw_grammar_fuzz jackdaw_index_load_fuzz jackdaw_grammar_check
       - run: ./build/fuzz/jackdaw_grammar_check native/fuzz/corpus/grammar
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - run: dart pub get
       - name: Every grammar compiled from 500 random schemas parses in llama.cpp
         run: |
@@ -222,7 +222,7 @@ jobs:
         working-directory: packages/jackdaw_native
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - run: sudo apt-get install -y ninja-build
         if: runner.os == 'Linux'
       - run: dart pub get

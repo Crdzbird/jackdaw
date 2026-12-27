@@ -1,3 +1,8 @@
+## 1.1.0
+
+- Builds from source for the exact iOS and macOS version the app targets,
+  minor version included, with code_assets 2.2.
+
 ## 1.0.0
 
 First stable release.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 
 /// The Material icon for each icon name of the A2UI basic catalog.
 const Map<String, IconData> uiIconNames = {

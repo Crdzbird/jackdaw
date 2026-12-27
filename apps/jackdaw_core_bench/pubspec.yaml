@@ -1,0 +1,20 @@
+name: jackdaw_core_bench
+description: Measures the pure Dart hot paths of jackdaw against a release.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  http: ^1.6.0
+  jackdaw:
+    path: ../../packages/jackdaw
+  jackdaw_openai:
+    path: ../../packages/jackdaw_openai
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0
+
+dependency_overrides:
+  jackdaw:
+    path: ../../packages/jackdaw

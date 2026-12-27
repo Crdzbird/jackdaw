@@ -1,3 +1,8 @@
+## 1.1.0
+
+- Works without warnings on Flutter 3.50, which deprecates its own Material
+  library. The README shows how an app on `material_ui` uses the widgets.
+
 ## 1.0.0
 
 First stable release.

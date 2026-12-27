@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 
 /// The options [shown] as [chips], checkboxes, or radio buttons when the
 /// choice is [exclusive], with [chosen] selected; [choose] hears each

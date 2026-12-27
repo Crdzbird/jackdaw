@@ -12,18 +12,17 @@ any renderer built on a2ui_core draws it.
 
 ```dart
 final processor = MessageProcessor(
-  catalogs: [myCatalog],
-  protocolVersion: A2uiProtocolVersion.v0_9,
+  catalogs: [BasicCatalog.v0_9()],
   onAction: (action) => chat.sendMessage(
     uiActionMessage(uiActionFromA2ui(action)),
   ),
 );
-final target = A2uiCoreTarget(basicCatalog, processor, catalogId: myCatalog.id);
+final target = A2uiCoreTarget(basicCatalog, processor);
 final agent = Agent(model: model, tools: [uiTool(target)], store: store);
 ```
 
 Messages are checked with jackdaw's rules before they reach the
 processor, and what a2ui_core rejects comes back to the model as
-problems. a2ui_core 0.2 reads A2UI v0.9, so messages are lowered first:
-props new in v1.0, such as placeholders, slider steps and video posters,
-are dropped.
+problems. Messages are lowered to A2UI v0.9 first, so the processor needs
+a v0.9 catalog, and props new in v1.0, such as placeholders, slider steps
+and video posters, are dropped.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 
 /// [child] 200 wide in a Material app with [theme], read in [direction].
 Widget ruleFrame(

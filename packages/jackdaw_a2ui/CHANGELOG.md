@@ -1,3 +1,12 @@
+## 1.1.0
+
+- Moves to a2ui_core 0.12. `uiActionFromA2ui` takes its
+  `A2uiRendererAction`, the new name of `A2uiClientAction`, and keeps the
+  action's `userMessage`.
+- `A2uiCoreTarget` needs a processor with a v0.9 catalog, for example
+  `BasicCatalog.v0_9()`. The processor no longer takes a
+  `protocolVersion`.
+
 ## 1.0.0
 
 - A2uiCoreTarget sends the UI a jackdaw agent builds to an a2ui_core

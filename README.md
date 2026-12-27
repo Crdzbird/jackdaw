@@ -39,9 +39,8 @@ The design and its reasoning are in
 
 ## Install
 
-Every package is on [pub.dev](https://pub.dev/packages/jackdaw) at
-1.0.0 and needs Dart 3.13 or later; `jackdaw_flutter` needs Flutter
-3.47 or later. Add the core and the providers the app uses, for example
+Every package is on [pub.dev](https://pub.dev/packages/jackdaw) and
+needs Dart 3.13 or later; `jackdaw_flutter` needs Flutter 3.47 or later. Add the core and the providers the app uses, for example
 a cloud model in a Dart program:
 
 ```bash
@@ -201,6 +200,20 @@ Chrome; `js` or `wasm`, and the number of runs of ten rounds:
 
 ```bash
 cd apps/jackdaw_web_bench && dart pub get && python3 tool/run_bench.py wasm 2
+```
+
+`apps/jackdaw_core_bench` times the agent loop, sessions, search and
+provider calls against any release on pub.dev, in under a minute:
+
+```bash
+cd apps/jackdaw_core_bench && ./tool/compare.sh 1.0.0
+```
+
+The device tests need a simulator or an emulator, and answer with a real
+model when `JACKDAW_MODEL` names a GGUF file the app can read:
+
+```bash
+cd apps/jackdaw_bench && flutter test integration_test/smoke_test.dart -d <device>
 ```
 
 Tests that need a model read its path from `JACKDAW_TEST_MODEL`, for

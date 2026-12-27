@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:jackdaw/jackdaw.dart';
+import 'package:jackdaw_flutter/src/material/material.dart';
 
 /// Asks the user to approve or reject one tool call, showing the exact
 /// arguments that will run.
