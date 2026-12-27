@@ -317,7 +317,7 @@ Measured on the reference device; details in
 
 | Exit criterion | Status |
 |---|---|
-| 1. Hook fetches a verified CI-built library; fresh app needs no toolchain | Hook, SHA-256 check and tag-gated release workflow are done and tested against a local server. No release is published yet, so apps still use `build: source` |
+| 1. Hook fetches a verified CI-built library; fresh app needs no toolchain | Hook, SHA-256 check and tag-gated release workflow are done and tested against a local server. At the time no release was published; the prebuilt libraries came with 1.0.0 and are now the default |
 | 2. Stream tokens; cancel p95 under 100 ms (C3) | Met: p95 8.1 ms |
 | 3. 50-schema slice at least 99% valid | Met: 50/50 with the grammar, 42/50 without |
 | 4. RSS stable over 100 load and dispose cycles (C4) | Met: +2.3% |

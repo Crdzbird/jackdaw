@@ -11,72 +11,71 @@ import 'package:jackdaw/src/ui/surface/ui_surface.dart';
 /// the catalog does not allow, and, as warnings, components the root never
 /// reaches.
 List<UiProblem> uiTreeProblems(UiSurface surface, {int maxDepth = 32}) {
-  final problems = <UiProblem>[];
-  void report(UiProblemCode code, String path, String message) =>
-      problems.add(UiProblem(code, message, surfaceId: surface.id, path: path));
-  final components = surface.components;
+  final walk = _TreeWalk(surface, maxDepth);
   final root = surface.root;
-  if (root == null) {
-    if (components.isNotEmpty) {
-      report(
+  if (root != null) return (walk..visit(root, 'Surface')).finish();
+  if (surface.components.isEmpty) return const [];
+  return (walk..report(
         UiProblemCode.validationFailed,
         '/components',
         'No component has the id root.',
-      );
-    }
-    return problems;
-  }
-  final reached = <String>{};
-  final stack = <String>[];
+      ))
+      .problems;
+}
+
+/// One pass over a tree, from the root down.
+final class _TreeWalk {
+  new(this.surface, this.maxDepth);
+
+  final UiSurface surface;
+  final int maxDepth;
+  final List<UiProblem> problems = [];
+  final Set<String> _reached = {};
+  final List<String> _above = [];
+
+  void report(UiProblemCode code, String path, String message) =>
+      problems.add(UiProblem(code, message, surfaceId: surface.id, path: path));
+
   void visit(UiComponent node, String parent) {
-    String at() => jsonPointer(['components', node.id]);
-    if (stack.contains(node.id)) {
-      report(
-        UiProblemCode.integrityError,
-        at(),
-        'The component ${node.id} contains itself.',
-      );
-      return;
+    String at() => _pointer(node.id);
+    if (_above.contains(node.id)) {
+      final message = 'The component ${node.id} contains itself.';
+      return report(UiProblemCode.integrityError, at(), message);
     }
     final definition = surface.catalog.component(node.type);
     uiPlacementProblems(surface, node, definition, parent, at, report);
-    if (!reached.add(node.id)) return;
-    if (stack.length >= maxDepth) {
-      report(
-        UiProblemCode.validationFailed,
-        at(),
-        'Components are nested more than $maxDepth deep.',
-      );
-      return;
+    if (!_reached.add(node.id)) return;
+    if (_above.length >= maxDepth) {
+      final message = 'Components are nested more than $maxDepth deep.';
+      return report(UiProblemCode.validationFailed, at(), message);
     }
     if (definition == null) return;
-    stack.add(node.id);
+    _above.add(node.id);
     for (final (path, id) in uiChildRefs(definition.props, node.props)) {
-      final child = components[id];
-      if (child == null) {
-        report(
-          UiProblemCode.validationFailed,
-          '${at()}$path',
-          'There is no component with the id $id.',
-        );
-        continue;
+      switch (surface.components[id]) {
+        case final child?:
+          visit(child, node.type);
+        case null:
+          final message = 'There is no component with the id $id.';
+          report(UiProblemCode.validationFailed, '${at()}$path', message);
       }
-      visit(child, node.type);
     }
-    stack.removeLast();
+    _above.removeLast();
   }
 
-  visit(root, 'Surface');
-  for (final id in components.keys.where((id) => !reached.contains(id))) {
-    problems.add(
-      UiProblem(
-        UiProblemCode.validationFailed,
-        'The component $id is not reachable from root, so it is not shown.',
-        surfaceId: surface.id,
-        path: jsonPointer(['components', id]),
-        warning: true,
-      ),
-    );
-  }
-  return problems;
+  /// Every problem found, with a warning for each component not visited.
+  List<UiProblem> finish() => [
+    ...problems,
+    for (final id in surface.components.keys)
+      if (!_reached.contains(id))
+        UiProblem(
+          UiProblemCode.validationFailed,
+          'The component $id is not reachable from root, so it is not shown.',
+          surfaceId: surface.id,
+          path: _pointer(id),
+          warning: true,
+        ),
+  ];
+
+  static String _pointer(String id) => jsonPointer(['components', id]);
 }

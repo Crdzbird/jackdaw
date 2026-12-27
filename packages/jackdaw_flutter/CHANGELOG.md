@@ -1,3 +1,8 @@
+## 1.5.0
+
+- `UiNode` mixes in `UiPlaced` from jackdaw, which now has the code it
+  shared with jackdaw_dom. Builders work as before.
+
 ## 1.4.0
 
 - Follows the final A2UI v1.0, see the changelog of jackdaw.

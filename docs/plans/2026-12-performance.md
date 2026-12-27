@@ -54,3 +54,7 @@ measurement shows a gain; the ones that do not are listed as dropped.
   drafts, and a2ui_core receives v1.0. The 43 examples A2UI publishes for
   the basic catalog all apply. The web renderer now passes on labels for
   screen readers.
+- 1.5.0, upkeep: done. [A guide to the code](../architecture.md), an
+  example for the core package that runs without a key, one command for
+  the checks of a package, and one implementation of how renderers read a
+  component where there were two.

@@ -6,7 +6,7 @@ import 'package:jackdaw_flutter/src/ui/ui_widget_builder.dart';
 
 /// One component being drawn: its props evaluated in its scope, its
 /// children, and the ways it writes data and triggers actions.
-final class UiNode {
+final class UiNode with UiPlaced {
   /// Creates the node of [component] on [surface] in [scope].
   const factory({
     required UiSurfaceController controller,
@@ -29,54 +29,48 @@ final class UiNode {
   /// The controller the surface belongs to.
   final UiSurfaceController controller;
 
-  /// The surface being drawn.
+  @override
   final UiSurface surface;
 
-  /// The component this node draws.
+  @override
   final UiComponent component;
 
-  /// Where its bindings are read: the root, or a list item of a template.
+  @override
   final UiScope scope;
 
   /// The builders of the components, by name.
   final Map<String, UiWidgetBuilder> builders;
 
-  /// The ids of the components above this one, root first.
+  @override
   final List<String> ancestors;
+
+  @override
+  UiEvaluator get evaluator => controller.evaluator;
 
   /// Runs this component's action, after a press.
   void trigger() => controller.trigger(surface.id, component, scope);
 
   /// The node of the child [id], in [scope] or this node's scope, or
   /// `null` when there is none or it would contain itself.
-  UiNode? node(String? id, {UiScope? scope}) {
-    final child = surface.components[id];
-    if (child == null || ancestors.contains(id) || ancestors.length > 32) {
-      return null;
-    }
-    return UiNode(
-      controller: controller,
-      surface: surface,
-      component: child,
-      scope: scope ?? this.scope,
-      builders: builders,
-      ancestors: [...ancestors, component.id],
-    );
-  }
+  UiNode? node(String? id, {UiScope? scope}) => switch (childOf(id)) {
+    final child? => _below(child, scope ?? this.scope),
+    null => null,
+  };
 
   /// The nodes of the children listed in [prop], expanding a template
   /// over its list.
-  List<UiNode> nodes(String prop) => switch (component.props[prop]) {
-    final List<Object?> ids => [
-      for (final id in ids) ?node(id is String ? id : null),
-    ],
-    {'componentId': final String id, 'path': final String path} => [
-      if (scope.read(path) case final List<Object?> items)
-        for (var i = 0; i < items.length; i++)
-          ?node(id, scope: scope.item(path, i)),
-    ],
-    _ => const [],
-  };
+  List<UiNode> nodes(String prop) => [
+    for (final (child, scope) in childrenOf(prop)) _below(child, scope),
+  ];
+
+  UiNode _below(UiComponent child, UiScope scope) => UiNode(
+    controller: controller,
+    surface: surface,
+    component: child,
+    scope: scope,
+    builders: builders,
+    ancestors: [...ancestors, component.id],
+  );
 
   /// The widget of the child named by [prop].
   Widget child(String prop) =>

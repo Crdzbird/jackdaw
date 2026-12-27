@@ -10,73 +10,47 @@ import 'package:web/web.dart' as web;
 
 int _pickers = 0;
 
+typedef _Option = ({
+  web.HTMLLabelElement row,
+  web.HTMLInputElement input,
+  web.Text text,
+  Object? label,
+});
+
 /// A ChoicePicker component bound to a list of chosen values: radio
 /// buttons for one choice or checkboxes for several, shown as chips when
 /// asked, with a filter field when the component is filterable.
 UiDomPart uiDomChoicePicker(UiDomNode node) {
   final props = node.component.props;
   final exclusive = props['variant'] != 'multipleSelection';
-  final group = 'jd-choice-${_pickers++}';
   final legend = web.HTMLLegendElement();
+  final chips = props['displayStyle'] == 'chips' ? ' jd-chips' : '';
   final box = web.HTMLFieldSetElement()
-    ..className = props['displayStyle'] == 'chips'
-        ? 'jd-choices jd-chips'
-        : 'jd-choices'
+    ..className = 'jd-choices$chips'
     ..append(legend);
   final filter = web.HTMLInputElement()
     ..type = 'search'
     ..placeholder = 'Filter';
-  if (uiTruth(props['filterable'])) box.append(filter);
-  final options = [
-    if (props['options'] case final List<Object?> list)
-      for (final option in list.whereType<Map<String, Object?>>())
-        if (option['value'] case final String value)
-          (value: value, label: option['label']),
-  ];
-  final rows = <(web.HTMLLabelElement, web.HTMLInputElement, web.Text)>[];
-  Set<String> chosen() => switch (node.value('value')) {
-    final List<Object?> values => {for (final v in values) uiText(v)},
-    final String value => {value},
-    _ => const {},
-  };
+  if (props['filterable'] == true) box.append(filter);
+  final options = _options(node, exclusive: exclusive);
   for (final option in options) {
-    final input = web.HTMLInputElement()
-      ..type = exclusive ? 'radio' : 'checkbox'
-      ..name = group
-      ..value = option.value;
-    final text = web.Text();
-    final row = web.HTMLLabelElement()
-      ..className = 'jd-choice'
-      ..append(input)
-      ..append(text);
-    uiDomOn(input, 'change', () {
-      final on = input.checked;
-      final now = chosen();
-      node.write('value', switch ((exclusive, on)) {
-        (true, true) => [option.value],
-        (true, false) => <String>[],
-        (false, true) => [...now, option.value],
-        (false, false) => [...now.where((v) => v != option.value)],
-      });
-    });
-    rows.add((row, input, text));
-    box.append(row);
+    box.append(option.row);
   }
   void show() {
     final wanted = filter.value.toLowerCase();
-    for (final (row, _, text) in rows) {
-      row.hidden = (!text.data.toLowerCase().contains(wanted)).toJS;
+    for (final option in options) {
+      final found = option.text.data.toLowerCase().contains(wanted);
+      option.row.hidden = (!found).toJS;
     }
   }
 
   uiDomOn(filter, 'input', show);
   void update() {
     legend.textContent = node.text('label');
-    final now = chosen();
-    for (var i = 0; i < options.length; i++) {
-      final (_, input, text) = rows[i];
-      input.checked = now.contains(options[i].value);
-      text.data = uiText(node.read(options[i].label));
+    final now = _chosen(node);
+    for (final option in options) {
+      option.input.checked = now.contains(option.input.value);
+      option.text.data = uiText(node.read(option.label));
     }
     final messages = node.checkMessages;
     uiDomLazyText(
@@ -90,3 +64,37 @@ UiDomPart uiDomChoicePicker(UiDomNode node) {
   update();
   return (element: box, update: update);
 }
+
+/// A row for each option of the picker [node], which writes the chosen
+/// values when it is pressed.
+List<_Option> _options(UiDomNode node, {required bool exclusive}) {
+  final group = 'jd-choice-${_pickers++}';
+  _Option option(String value, Object? label) {
+    final input = web.HTMLInputElement()
+      ..type = exclusive ? 'radio' : 'checkbox'
+      ..name = group
+      ..value = value;
+    uiDomOn(input, 'change', () {
+      final others = _chosen(node).where((v) => v != value && !exclusive);
+      node.write('value', [...others, if (input.checked) value]);
+    });
+    final text = web.Text();
+    final row = web.HTMLLabelElement()
+      ..className = 'jd-choice'
+      ..append(input)
+      ..append(text);
+    return (row: row, input: input, text: text, label: label);
+  }
+
+  return [
+    if (node.component.props['options'] case final List<Object?> list)
+      for (final item in list.whereType<Map<String, Object?>>())
+        if (item['value'] case final String value) option(value, item['label']),
+  ];
+}
+
+Set<String> _chosen(UiDomNode node) => switch (node.value('value')) {
+  final List<Object?> values => {for (final v in values) uiText(v)},
+  final String value => {value},
+  _ => const {},
+};

@@ -27,6 +27,7 @@ export 'src/ui/eval/ui_format_string.dart';
 export 'src/ui/eval/ui_function_body.dart';
 export 'src/ui/eval/ui_host.dart';
 export 'src/ui/eval/ui_number_text.dart';
+export 'src/ui/eval/ui_placed.dart';
 export 'src/ui/eval/ui_scope.dart';
 export 'src/ui/eval/ui_truth.dart';
 export 'src/ui/schema/ui_catalog_guide.dart';

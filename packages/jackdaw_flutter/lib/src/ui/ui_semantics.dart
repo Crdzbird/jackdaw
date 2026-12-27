@@ -7,17 +7,9 @@ import 'package:jackdaw_flutter/src/ui/ui_node.dart';
 Widget uiSemantics(UiNode node, Widget widget) {
   final attributes = node.component.props['@accessibility'];
   if (attributes is! Map<String, Object?>) return widget;
-  final evaluator = node.controller.evaluator;
-  Object? read(String key) {
-    try {
-      return evaluator.evaluate(attributes[key], node.scope);
-    } on UiEvalException {
-      return null;
-    }
-  }
-
-  if (uiTruth(read('hidden'))) return ExcludeSemantics(child: widget);
-  final label = read('label');
+  final hidden = uiTruth(node.read(attributes['hidden']));
+  if (hidden) return ExcludeSemantics(child: widget);
+  final label = node.read(attributes['label']);
   return Semantics(
     label: label == null ? null : uiText(label),
     liveRegion:
