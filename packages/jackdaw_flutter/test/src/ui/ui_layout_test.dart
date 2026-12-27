@@ -50,6 +50,19 @@ void main() {
     }
   });
 
+  testWidgets('a child without a weight is not squeezed by heavy ones', (
+    tester,
+  ) async {
+    await showSurface(tester, [
+      c('root', 'Row', {
+        'children': ['a', 'b'],
+      }),
+      c('a', 'Text', {'text': 'Name', 'weight': 100}),
+      c('b', 'Text', {'text': 'Join'}),
+    ]);
+    expect(tester.getSize(find.text('Join')).width, greaterThan(20));
+  });
+
   testWidgets('templates repeat over the data model', (tester) async {
     await showSurface(
       tester,

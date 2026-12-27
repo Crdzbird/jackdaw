@@ -1,3 +1,11 @@
+## 1.7.1
+
+- Long prompts, such as those of an agent that builds UI, work in Safari.
+  There the GPU did not finish a step in time and wllama stopped, after
+  half a minute without an answer. Safari now reads prompts in smaller
+  steps.
+- A guide to the examples.
+
 ## 1.7.0
 
 - `WebLocalModel.prepare` reads the start of a conversation ahead of time.

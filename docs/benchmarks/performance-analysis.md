@@ -143,8 +143,8 @@ and dropped then.
 | Speculative decoding by prompt lookup | 12% of drafted tokens kept on UI answers; generation fell from 46 to 26 tokens/s on the Mac, because every drafted position computes logits over the 151,936 token vocabulary |
 | Compile the first grammar on another isolate | Not done: `Isolate.run` copies the schema graph on the calling isolate, which would eat much of the 10 ms; compiling while the model loads avoids both |
 
-The native changes ship in the native-v0.1.0-dev.6 prebuilt libraries,
-which the hook pins.
+The native changes are in the prebuilt libraries since
+native-v0.1.0-dev.6.
 
 ## Open
 

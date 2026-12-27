@@ -1,3 +1,7 @@
+## 1.7.1
+
+- An example that runs without a model, and a shorter description.
+
 ## 1.7.0
 
 - No changes. Released together with the other packages.

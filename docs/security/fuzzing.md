@@ -116,8 +116,8 @@ like the parser, stops at the first NUL byte. The input is in
 the fuzzer replays through the guard, unlike the corpus that
 `jackdaw_grammar_check` parses directly, and minimal
 cases are in `native/tests/grammar_guard_test.cpp`; replaying it with
-10,000 mutations gives no report. The fix ships in the dev.6 prebuilt
-libraries.
+10,000 mutations gives no report. The fix is in the prebuilt libraries
+since native-v0.1.0-dev.6.
 
 ## Results
 

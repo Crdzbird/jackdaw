@@ -1,9 +1,8 @@
 name: jackdaw_a2ui
 description: >-
-  A2UI renderers for jackdaw agents. Sends the UI a jackdaw agent builds to
-  an a2ui_core message processor, so any renderer built on a2ui_core can
-  draw it, and turns its actions back into messages for the agent.
-version: 1.7.0
+  A2UI renderers for jackdaw agents: sends the UI an agent builds to an
+  a2ui_core message processor and turns its actions back into messages.
+version: 1.7.1
 repository: https://github.com/Crdzbird/jackdaw/tree/main/packages/jackdaw_a2ui
 topics: [ai, llm, a2ui, generative-ui]
 
@@ -14,7 +13,7 @@ resolution: workspace
 
 dependencies:
   a2ui_core: ^0.12.0
-  jackdaw: ^1.7.0
+  jackdaw: ^1.7.1
 
 dev_dependencies:
   test: ^1.34.0
