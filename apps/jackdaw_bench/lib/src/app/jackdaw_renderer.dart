@@ -23,11 +23,8 @@ final class JackdawRenderer implements StudioRenderer {
   final UiSurfaceController _ui;
 
   @override
-  Future<List<UiProblem>> generate(
-    LanguageModel model,
-    List<Message> messages,
-    void Function(Object? reply) onReply,
-  ) => _ui.generate(model, messages, onReply: onReply);
+  Future<List<UiProblem>> generate(LanguageModel model, Message request) =>
+      _ui.generate(model, [request]);
 
   @override
   Widget view() => UiStudioScreen(ui: _ui);

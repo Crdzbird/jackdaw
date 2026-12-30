@@ -11,6 +11,7 @@ const String _session = 'demo';
 /// [ChatController] that can also show UI the agent builds.
 class AgentChatState extends State<AgentChat> {
   late Future<ChatController> _chat = _open();
+  bool _restarting = false;
 
   Future<ChatController> _open() async {
     final device = widget.device;
@@ -48,6 +49,8 @@ class AgentChatState extends State<AgentChat> {
   }
 
   Future<void> _restart() async {
+    if (_restarting) return;
+    _restarting = true;
     final old = await _chat;
     await old.stop();
     await widget.device.forget(_session);
@@ -57,6 +60,7 @@ class AgentChatState extends State<AgentChat> {
     });
     await WidgetsBinding.instance.endOfFrame;
     await old.dispose();
+    _restarting = false;
   }
 
   @override

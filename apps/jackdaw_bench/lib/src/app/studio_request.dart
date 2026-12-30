@@ -1,12 +1,15 @@
 import 'package:jackdaw/jackdaw.dart';
 
-/// The user's [text] as the next request of the UI tab. After a first
-/// screen it asks for that screen again with the change, which small
-/// models otherwise tend to answer with the old screen.
-Message studioRequest(List<Message> history, String text) =>
-    Message.user(switch (history) {
-      [] => text,
-      _ =>
-        'Change that screen: $text. Send the whole screen again with '
-            'the change.',
-    });
+/// What the prompt of the UI tab says at first.
+const String firstStudioPrompt =
+    'A coffee shop sign-up form: a title, a Name field, an Email field and a '
+    'Join button';
+
+/// Everything the user asked of a screen as one request: the first
+/// description, then each change.
+///
+/// Small models that see their earlier answer tend to send it again without
+/// the change, so it is not part of the request.
+Message studioRequest(List<String> asked) => Message.user(
+  asked.map((text) => text.trim().replaceFirst(RegExp(r'\.$'), '')).join('. '),
+);

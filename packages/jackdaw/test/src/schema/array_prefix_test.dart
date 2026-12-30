@@ -38,25 +38,22 @@ void main() {
   test('prefix items come first in the grammar', () {
     expect(
       gbnfRepeat('"["', 'x', '"]"', min: 1, prefix: ['p']),
-      '"[" ws p (ws "," ws x)* ws "]"',
+      '"[" p (", " x)* "]"',
     );
     expect(
       gbnfRepeat('"["', 'x', '"]"', min: 2, max: 2, prefix: ['p', 'q']),
-      '"[" ws p ws "," ws q ws "]"',
+      '"[" p ", " q "]"',
     );
     expect(
       gbnfRepeat('"["', 'x', '"]"', min: 1, max: 3, prefix: ['p']),
-      '"[" ws p (ws "," ws x){0,2} ws "]"',
+      '"[" p (", " x){0,2} "]"',
     );
-    expect(gbnfRepeat('"["', 'x', '"]"', max: 1), '"[" ws (x)? ws "]"');
+    expect(gbnfRepeat('"["', 'x', '"]"', max: 1), '"[" (x)? "]"');
     expect(
       gbnfRepeat('"["', 'x', '"]"', min: 500, max: 1999),
-      '"[" ws x (ws "," ws x){64,} ws "]"',
+      '"[" x (", " x){64,} "]"',
     );
-    expect(
-      gbnfRepeat('"["', 'x', '"]"', max: 1999),
-      '"[" ws (x (ws "," ws x)*)? ws "]"',
-    );
+    expect(gbnfRepeat('"["', 'x', '"]"', max: 1999), '"[" (x (", " x)*)? "]"');
     expect(() => gbnfRepeat('[', 'x', ']', prefix: ['p']), throwsArgumentError);
   });
 }

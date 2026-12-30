@@ -5,6 +5,7 @@ import 'package:jackdaw_flutter/src/ui/builders/ui_layout_builders.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_media_builders.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_player_builders.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_range_builders.dart';
+import 'package:jackdaw_flutter/src/ui/builders/ui_row_builder.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_text_builders.dart';
 import 'package:jackdaw_flutter/src/ui/builders/ui_text_field.dart';
 import 'package:jackdaw_flutter/src/ui/ui_widget_builder.dart';

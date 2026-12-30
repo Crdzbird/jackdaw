@@ -17,9 +17,8 @@ part 'union_schema.dart';
 typedef SchemaEncoder = Map<String, Object?> Function(Schema schema);
 
 /// A JSON Schema subset that describes tool inputs and structured output.
-///
-/// Schemas are built in code, need no code generation, serialize with
-/// [toJson] for providers, and check values offline with [validate].
+/// Built in code, it serializes with [toJson] for providers and checks
+/// values offline with [validate].
 sealed class Schema {
   const new _({this.description});
 
@@ -57,8 +56,7 @@ sealed class Schema {
   /// Describes a JSON object with any keys whose values match [values].
   const factory map({required Schema values, String? description}) = MapSchema;
 
-  /// Describes JSON objects of several [variants], told apart by the
-  /// value of their [discriminator] property.
+  /// Describes objects of several [variants], told apart by [discriminator].
   const factory union({
     required String discriminator,
     required Map<String, ObjectSchema> variants,
@@ -70,8 +68,11 @@ sealed class Schema {
       AnyOfSchema;
 
   /// Holds values to [schema] while local prompts show [summary] instead.
-  const factory summarized(Schema schema, {required String summary}) =
-      SummarizedSchema;
+  const factory summarized(
+    Schema schema, {
+    required String summary,
+    Schema? local,
+  }) = SummarizedSchema;
 
   /// Passes the JSON Schema document [json] through unchanged.
   const factory raw(Map<String, Object?> json) = RawSchema;
@@ -82,8 +83,7 @@ sealed class Schema {
   /// The JSON Schema document for this schema.
   Map<String, Object?> toJson() => toJsonWith((schema) => schema.toJson());
 
-  /// The JSON Schema document for this schema, with each nested schema
-  /// written by [child], for example as a reference to a shared definition.
+  /// The JSON Schema document, with each nested schema written by [child].
   Map<String, Object?> toJsonWith(SchemaEncoder child);
 
   /// Returns every violation of this schema by [value], or none when valid.

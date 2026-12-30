@@ -1,3 +1,21 @@
+## 1.8.0
+
+- Local models write JSON with a space after each colon and comma, the way
+  they learned it. Without the spaces, which 1.6 and 1.7 left out, a list
+  of texts could go on as `":",":",` until the token limit, and screens came
+  out with about half of what was asked for. `jsonText` writes a value that
+  way.
+- Screens are more complete: the model lists the parts first, then builds
+  them. See `docs/benchmarks/complete-ui-1.8.md`.
+- A surface accepts up to 500 components in a message, where it refused
+  more than 40.
+- An input that the model gave a plain value, such as `"value": 5` on a
+  slider, is bound to the data model, so the user can change it.
+- `UiTarget.genui` sends rows that genui can lay out. Inputs in a row made
+  it fail before, and rows too full for a phone are stacked.
+- `Schema.summarized` takes a `local` schema that holds local models to less
+  than the full one.
+
 ## 1.7.1
 
 - No changes. Released together with the other packages.

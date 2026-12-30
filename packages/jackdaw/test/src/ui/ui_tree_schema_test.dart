@@ -37,10 +37,38 @@ void main() {
 
   test('the tree grammar compiles', () {
     final grammar = GbnfCompiler().compile(UiSchemas(basicCatalog).tree);
-    expect(grammar, contains(r'"\"template\""'));
+    expect(grammar, contains(r'"\"component\": '));
+    for (final misread in ['template', 'weight', 'steps', '@accessibility']) {
+      expect(grammar, isNot(contains('"$misread')));
+    }
     final corpus = Platform.environment['JACKDAW_GRAMMAR_CORPUS'];
     if (corpus != null) {
       File('$corpus/ui_tree.gbnf').writeAsStringSync(grammar);
     }
+  });
+
+  test('a tree may plan its parts, and a cloud model may use templates', () {
+    expect(
+      schemas.tree.validate({
+        ...signupTree,
+        'parts': ['title', 'form'],
+      }),
+      isEmpty,
+    );
+    final local = (schemas.tree.properties['root']! as SummarizedSchema).local;
+    expect(local, isNotNull);
+  });
+
+  test('a tree with far more than forty components is accepted', () {
+    final messages = uiTreeMessages({
+      'surfaceId': 's',
+      'root': {
+        'component': 'Column',
+        'children': [
+          for (var i = 0; i < 100; i++) {'component': 'Text', 'text': '$i'},
+        ],
+      },
+    }, basicCatalog);
+    expect(UiSurfaces(basicCatalog).applyAll(messages), isEmpty);
   });
 }

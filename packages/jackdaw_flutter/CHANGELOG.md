@@ -1,3 +1,12 @@
+## 1.8.0
+
+- A row without weights moves buttons and inputs that do not fit to the
+  next line, where they were squeezed or cut off.
+- A date picker opens when today or its value is outside `min` and `max`.
+  It failed before.
+- A slider shows its value next to its label, and moves in whole numbers
+  between whole bounds.
+
 ## 1.7.1
 
 - A row draws a child without a weight at a readable size when the others

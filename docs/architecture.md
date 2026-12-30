@@ -86,8 +86,8 @@ prompt text and the same grammar.
 ## One screen built by an agent
 
 1. `uiTool` gives the model a tool whose schema comes from the catalog.
-   The model writes the screen as a tree, and `uiTreeMessages` turns it
-   into A2UI messages.
+   The model lists the parts of the screen, then writes it as a tree, and
+   `uiTreeMessages` turns it into A2UI messages.
 2. `UiSurfaces.applyAll` reads drafts of A2UI v1.0 as the final version,
    checks each message against the schemas, applies it and then checks the
    tree of components. A problem goes back to the model.

@@ -4,18 +4,18 @@ import 'package:test/test.dart';
 
 void main() {
   test('required members are fixed and optional ones may be skipped', () {
-    expect(gbnfObjectBody([]), '"{" ws "}"');
+    expect(gbnfObjectBody([]), '"{" "}"');
     expect(
       gbnfObjectBody([('a', true), ('b', false), ('c', true)]),
-      '"{" ws a (ws "," ws b)? (ws "," ws c) ws "}"',
+      '"{" a (", " b)? (", " c) "}"',
     );
     expect(
       gbnfObjectBody([('a', false), ('b', true)]),
-      '"{" ws (a (ws "," ws b) | b) ws "}"',
+      '"{" (a (", " b) | b) "}"',
     );
     expect(
       gbnfObjectBody([('a', false), ('b', false)]),
-      '"{" ws ((a (ws "," ws b)? | b))? ws "}"',
+      '"{" ((a (", " b)? | b))? "}"',
     );
   });
 
@@ -30,9 +30,9 @@ void main() {
         required: ['from', 'to'],
       ),
     );
-    expect(r'"\"name\""'.allMatches(grammar), hasLength(1));
-    expect(grammar, contains(r'"\"from\"" ws ":" ws rule0'));
-    expect(grammar, contains(r'"\"to\"" ws ":" ws rule0'));
+    expect(r'"\"name\": "'.allMatches(grammar), hasLength(1));
+    expect(grammar, contains(r'"\"from\": " rule0'));
+    expect(grammar, contains(r'"\"to\": " rule0'));
   });
 
   test('anyOf compiles to one alternative per option', () {

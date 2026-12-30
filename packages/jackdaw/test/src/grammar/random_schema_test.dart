@@ -11,7 +11,7 @@ import 'random_schemas.dart';
 
 final RegExp _defined = RegExp('^([a-z0-9]+) ::=', multiLine: true);
 final RegExp _referenced = RegExp(
-  r'\b(rule[0-9]+|ws|string|integer|number|'
+  r'\b(rule[0-9]+|string|integer|number|'
   r'boolean|value|jobject|jarray|char)\b',
 );
 

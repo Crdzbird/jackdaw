@@ -41,7 +41,8 @@ int _id(Object? schema) => schema == null ? -1 : _ids[schema] ??= _next++;
 String _compile(List<ToolSpec> tools, Schema? answer, int maxCalls) {
   final compiler = GbnfCompiler();
   String callOf(ToolSpec tool) {
-    final head = '$toolCallOpen{"name":${jsonEncode(tool.name)},"arguments":';
+    final head =
+        '$toolCallOpen{"name": ${jsonEncode(tool.name)}, "arguments": ';
     const tail = '}$toolCallClose';
     return '${GbnfCompiler.text(head)} ${compiler.rule(tool.input)} '
         '${GbnfCompiler.text(tail)}';

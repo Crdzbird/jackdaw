@@ -1,3 +1,9 @@
+## 1.8.0
+
+- JSON, tool calls and UI from the model are more reliable, see the
+  changelog of jackdaw. The prebuilt libraries stay those of
+  `native-v1.7.0`.
+
 ## 1.7.1
 
 - An example that chats with a model on this computer.

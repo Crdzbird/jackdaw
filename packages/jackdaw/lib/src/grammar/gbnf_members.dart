@@ -1,16 +1,17 @@
+import 'package:jackdaw/src/grammar/gbnf_primitives.dart';
+
 /// The GBNF body of a JSON object whose members are given in order as
 /// `(member, required)` pairs, where each member is the expression for one
 /// `"key": value` pair.
 ///
 /// Required members are always emitted and optional ones may be left out,
 /// so the grammar accepts exactly the member lists the schema allows in
-/// declaration order. Members are separated by commas with bounded
-/// whitespace.
+/// declaration order. Members are separated by [gbnfComma].
 String gbnfObjectBody(List<(String, bool)> members) {
-  if (members.isEmpty) return '"{" ws "}"';
+  if (members.isEmpty) return '"{" "}"';
   final first = _first(members, 0);
   final optional = members.every((member) => !member.$2);
-  return '"{" ws ${optional ? '($first)?' : first} ws "}"';
+  return '"{" ${optional ? '($first)?' : first} "}"';
 }
 
 String _first(List<(String, bool)> members, int index) {
@@ -18,7 +19,7 @@ String _first(List<(String, bool)> members, int index) {
   final head = [
     member,
     for (final (next, mandatory) in members.skip(index + 1))
-      '(ws "," ws $next)${mandatory ? '' : '?'}',
+      '($gbnfComma $next)${mandatory ? '' : '?'}',
   ].join(' ');
   if (required || index == members.length - 1) return head;
   return '($head | ${_first(members, index + 1)})';
@@ -49,20 +50,20 @@ String gbnfRepeat(
   if (min < prefix.length) {
     throw ArgumentError.value(min, 'min', 'must cover the prefix items');
   }
-  final more = '(ws "," ws $item)';
+  final more = '($gbnfComma $item)';
   if (prefix.isEmpty) {
     final items = [
       item,
       _times(more, min < 1 ? 0 : min - 1, _less(max, 1)),
     ].where((part) => part.isNotEmpty).join(' ');
-    return '$open ws ${min == 0 ? '($items)?' : items} ws $close';
+    return '$open ${min == 0 ? '($items)?' : items} $close';
   }
   final rest = _times(more, min - prefix.length, _less(max, prefix.length));
   final items = [
-    prefix.join(' ws "," ws '),
+    prefix.join(' $gbnfComma '),
     rest,
   ].where((part) => part.isNotEmpty).join(' ');
-  return '$open ws $items ws $close';
+  return '$open $items $close';
 }
 
 int? _less(int? max, int count) => max == null ? null : max - count;

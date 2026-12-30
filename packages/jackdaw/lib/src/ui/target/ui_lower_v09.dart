@@ -1,5 +1,6 @@
 import 'package:jackdaw/src/ui/catalog/ui_catalog.dart';
 import 'package:jackdaw/src/ui/surface/ui_message_parts.dart';
+import 'package:jackdaw/src/ui/target/ui_fit_rows.dart';
 import 'package:jackdaw/src/ui/target/ui_lower_parts.dart';
 
 const String _basicV10 =
@@ -14,7 +15,8 @@ const String _basicV09 =
 /// that names its catalog, an `updateComponents` and an `updateDataModel`.
 /// `@path` and `@call` lose their prefix, calls state what they return,
 /// checks get a message, a `null` value deletes by leaving the value out,
-/// and props new in v1.0 are dropped.
+/// and props new in v1.0 are dropped. Rows change to what genui can lay
+/// out.
 List<Map<String, Object?>> uiLowerToV09(
   List<Map<String, Object?>> messages,
   UiCatalog catalog,
@@ -30,7 +32,9 @@ List<Map<String, Object?>> _lower(Map<String, Object?> message, UiCatalog c) {
   final id = body['surfaceId'];
   final components = [
     if (body['components'] case final List<Object?> list)
-      for (final component in list.whereType<Map<String, Object?>>())
+      for (final component in uiFitRows([
+        ...list.whereType<Map<String, Object?>>(),
+      ]))
         uiLowerComponentV09(component, c),
   ];
   return switch (kind) {

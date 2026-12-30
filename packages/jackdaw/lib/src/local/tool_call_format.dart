@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import 'package:jackdaw/src/local/prompt_schema_json.dart';
 import 'package:jackdaw/src/message/part.dart';
+import 'package:jackdaw/src/schema/json_text.dart';
 import 'package:jackdaw/src/tool/tool_spec.dart';
 
 /// Opens a tool call in the output of a local model.
@@ -12,14 +11,14 @@ const String toolCallClose = '\n</tool_call>';
 
 /// [call] written the way a local model is asked to write it.
 String toolCallBlock(ToolCallPart call) {
-  final json = jsonEncode({'name': call.name, 'arguments': call.arguments});
+  final json = jsonText({'name': call.name, 'arguments': call.arguments});
   return '$toolCallOpen$json$toolCallClose';
 }
 
 /// [result] written the way a local model reads it back.
 String toolResponseBlock(ToolResultPart result) =>
     '<tool_response>\n'
-    '${jsonEncode({'name': result.name, 'content': result.output})}'
+    '${jsonText({'name': result.name, 'content': result.output})}'
     '\n</tool_response>';
 
 /// The system prompt section that offers [tools] to a local model.
@@ -29,7 +28,7 @@ String toolResponseBlock(ToolResultPart result) =>
 String toolInstructions(List<ToolSpec> tools) {
   final signatures = [
     for (final tool in tools)
-      jsonEncode({
+      jsonText({
         'type': 'function',
         'function': {
           'name': tool.name,

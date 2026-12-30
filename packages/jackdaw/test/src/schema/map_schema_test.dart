@@ -28,8 +28,8 @@ void main() {
     expect(
       grammar,
       contains(
-        'rule0 ::= "{" ws (string ws ":" ws integer '
-        '(ws "," ws string ws ":" ws integer)*)? ws "}"',
+        'rule0 ::= "{" (string ": " integer '
+        '(", " string ": " integer)*)? "}"',
       ),
     );
     expect(grammar, contains('string ::= '));
