@@ -56,7 +56,8 @@ class UiStudioState extends State<UiStudio> {
   }
 
   Future<String> _generate(StudioRenderer renderer) async {
-    final asked = [..._asked, _prompt.text];
+    final text = _prompt.text;
+    final asked = _asked.lastOrNull == text ? _asked : [..._asked, text];
     final watch = Stopwatch()..start();
     final problems = await renderer.generate(
       widget.model,
@@ -67,8 +68,12 @@ class UiStudioState extends State<UiStudio> {
     return describeBuild(problems, watch.elapsed);
   }
 
-  void _reset([bool? official]) {
-    _official = official ?? _official;
+  void _switch(bool official) {
+    _official = official;
+    _show(null, _asked.isEmpty ? _ready : 'Press Build to draw it here.');
+  }
+
+  void _reset() {
     _asked = [];
     _show(null, _ready);
   }
@@ -95,7 +100,7 @@ class UiStudioState extends State<UiStudio> {
           status: _status,
           busy: _busy,
           official: _official,
-          onOfficial: _reset,
+          onOfficial: _switch,
           onBuild: _build,
           onReset: _reset,
         ),

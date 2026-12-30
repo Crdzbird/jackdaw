@@ -6,7 +6,7 @@ import 'package:jackdaw/src/ui/schema/ui_value_schemas.dart';
 const Schema _parts = Schema.array(
   items: Schema.string(),
   minItems: 1,
-  maxItems: 12,
+  maxItems: 10,
   description: 'Every part the user asks for, in order, before the root.',
 );
 

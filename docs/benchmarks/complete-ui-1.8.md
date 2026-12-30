@@ -16,17 +16,33 @@ the finished screen, by component or by text:
 
 | Model | 1.7.1 | 1.8.0 |
 |---|---|---|
-| Qwen2.5 1.5B | 46 (23%) | 128 (64%) |
-| Llama 3.2 3B | 106 (53%) | 161 (81%) |
-| Gemma 2 2B | 133 (67%) | 140 (70%) |
+| Qwen2.5 1.5B | 46 (23%) | 159 (80%) |
+| Llama 3.2 3B | 106 (53%) | 158 (79%) |
+| Gemma 2 2B | 133 (67%) | 156 (78%) |
 
-The wording of the guide was chosen on half of the requests. On the other
-half the models found 81%, 77% and 74%. Answers from which no screen could be
-made went from 6 to 1 with Llama and from 1 to 2 with Gemma, and there were
-none with Qwen in 1.8.0.
+The guide was tuned on these requests, so they flatter it. Twelve more, with
+89 things between them, were written afterwards:
 
-A model of 1.5 billion parameters still leaves things out, above all when a
-request names many. A larger or a cloud model leaves out less.
+| Model | 1.7.1 | 1.8.0 |
+|---|---|---|
+| Qwen2.5 1.5B | 21 (24%) | 65 (73%) |
+| Llama 3.2 3B | 63 (71%) | 74 (83%) |
+| Gemma 2 2B | 65 (73%) | 76 (85%) |
+
+20 short requests, such as "a login screen with email, password and a Log in
+button", count as right only with every part and the right number of fields
+and buttons. The three models got 26 of 60 right with 1.7.1 and 46 with
+1.8.0.
+
+A change asked for afterwards, sent together with the first request, was
+made in 11 of 14 cases by Qwen and in 8 by Gemma. In a second set of 14 it
+was made in 9 and 7, and 28 and 24 of the 30 parts that were to stay did.
+
+Small models still leave things out, above all when a request names many.
+Now and then an answer does not end before the token limit: 1 of 47 with
+Qwen, 2 of 47 with Llama and none with Gemma in one run. A request that
+describes no screen, such as "make it blue" with nothing before it, can get
+the example from the guide back.
 
 ## What changed
 
@@ -36,19 +52,22 @@ request names many. A larger or a cloud model leaves out less.
   could repeat until the token limit. In 96 requests for JSON that happened
   3 times without the spaces. It did not happen in 96 where one space was
   allowed, nor in 24 with the final grammar.
-- A model lists the parts of the screen first, then writes the screen.
+- A model lists up to ten parts of the screen first, then writes the screen.
+- The guide has two examples, a screen with cards and then a small form.
+  With one alone, models copied its shape whatever was asked for.
 - The grammar for local models leaves out props they misuse, such as
   `weight`, which they take for a font weight.
 
 ## What it costs
 
-Median of three answers from Qwen2.5 1.5B, with the tokens written:
+Median of three answers from Qwen2.5 1.5B, with the tokens written. The
+versions took turns on a machine that was also doing other work:
 
 | Answer | 1.7.1 | 1.8.0 |
 |---|---|---|
-| A tool call | 145 ms, 21 tokens | 157 ms, 27 tokens |
-| A small JSON object | 254 ms, 28 tokens | 303 ms, 37 tokens |
-| A sign-up form as UI | 1959 ms, 134 tokens | 2363 ms, 238 tokens |
+| A tool call | 137 ms, 21 tokens | 229 ms, 27 tokens |
+| A small JSON object | 222 ms, 28 tokens | 280 ms, 37 tokens |
+| A sign-up form as UI | 1500 ms, 134 tokens | 2018 ms, 176 tokens |
 
 The prompts are not those of [speed-1.7.md](speed-1.7.md), so only the
 columns of this table compare.
@@ -60,9 +79,9 @@ columns of this table compare.
 | Qwen, valid JSON (C1) | 200 / 200 | 200 / 200 |
 | Qwen, right tool and arguments (C2) | 23 / 24 | 23 / 24 |
 | Gemma, right tool and arguments (C2) | 14 / 24 | 14 / 24 |
-| Qwen, UI shown without errors | 192 / 200 | 40 / 40 |
+| Qwen, UI shown without errors | 192 / 200 | 39 / 40 |
 | Gemma, UI shown without errors | 37 / 40 | 40 / 40 |
 
-The 69 finished screens from the three models were also drawn 390 and 1200
+The 106 finished screens of the first two tables were also drawn 390 and 1200
 pixels wide in jackdaw_flutter and 390 wide in genui, and every control in
 them pressed, without a layout error.

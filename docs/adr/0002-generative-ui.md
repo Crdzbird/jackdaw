@@ -209,8 +209,8 @@ Schemas. Besides `UnionSchema`, the schema library gained `AnyOfSchema`,
 and C2 bench schemas mark every property required, so their grammars
 did not change), a schema used in several places compiles to one rule,
 and `sharedSchemaJson` writes repeated parts once under `$defs`: the UI
-schema is 38 KB that way instead of 9.8 MB. Local prompts show a 4 KB
-catalog guide with one worked example instead of the schema.
+schema is 38 KB that way instead of 9.8 MB. Local prompts show a 5 KB
+catalog guide with two worked examples instead of the schema.
 
 What a model may send is stricter than what the protocol accepts. The
 reply schema lets only the first message create a surface, makes that

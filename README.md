@@ -178,9 +178,9 @@ free text at the same speed. The next turn of a chat starts after 15 ms on
 the GPU in jackdaw and after 74 ms in llamadart. For JSON, tools and UI,
 jackdaw skips the model where the schema leaves no choice, so a tool call
 takes 180 ms where version 1.6 took 308
-([method](docs/benchmarks/speed-1.7.md)). Version 1.8 gives a little of
-that back for more complete answers: screens from Llama 3.2 3B have 81% of
-what was asked for instead of 53%
+([method](docs/benchmarks/speed-1.7.md)). Version 1.8 gives some of that
+back for more complete answers: on requests it was not tuned for, screens
+from Qwen2.5 1.5B have 73% of what was asked for instead of 24%
 ([method](docs/benchmarks/complete-ui-1.8.md)).
 
 ## Drawing agent-built UI

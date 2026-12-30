@@ -12,7 +12,7 @@
 - An input that the model gave a plain value, such as `"value": 5` on a
   slider, is bound to the data model, so the user can change it.
 - `UiTarget.genui` sends rows that genui can lay out. Inputs in a row made
-  it fail before.
+  it fail before, and rows too full for a phone are stacked.
 - `Schema.summarized` takes a `local` schema that holds local models to less
   than the full one.
 

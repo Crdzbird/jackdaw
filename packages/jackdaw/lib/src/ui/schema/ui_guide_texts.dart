@@ -23,28 +23,41 @@ const String uiMessagesIntro =
     'literal, {"@path": "/a/b"} to read the data model, or {"@call": '
     '"name", "args": {...}} to call a function.';
 
-/// A small screen in the basic catalog in [format], shown to the model as
-/// an example.
+const String _shop =
+    '{"surfaceId": "plants", "parts": ["title", '
+    '"Fern card with icon and price", "Cactus card with icon and price", '
+    '"Order button"], "root": {"component": "Column", "children": '
+    '[{"component": "Text", "text": "Plant shop"}, {"component": "Row", '
+    '"children": [{"component": "Card", "child": {"component": "Column", '
+    '"children": [{"component": "Icon", "name": "favorite"}, '
+    '{"component": "Text", "text": "Fern"}, {"component": "Text", '
+    r'"text": "$12"}]}}, {"component": "Card", "child": {"component": '
+    '"Column", "children": [{"component": "Icon", "name": "star"}, '
+    '{"component": "Text", "text": "Cactus"}, {"component": "Text", '
+    r'"text": "$8"}]}}]}, {"component": "Button", "child": {"component": '
+    '"Text", "text": "Order"}, "action": {"event": {"name": "order", '
+    '"context": {}}}}]}}';
+
+const String _greeting =
+    '{"surfaceId": "greet", "parts": ["Name field", "Say hi button"], '
+    '"root": {"component": "Column", "children": [{"component": '
+    '"TextField", "label": "Name", "value": {"@path": "/name"}}, '
+    '{"component": "Button", "child": {"component": "Text", "text": '
+    '"Say hi"}, "action": {"event": {"name": "greet", "context": '
+    '{"name": {"@path": "/name"}}}}}]}}';
+
+/// Small screens in the basic catalog in [format], shown to the model as
+/// examples.
+///
+/// In a tree the screen with cards comes first and the plain form last:
+/// small models copy the shape of the last one most, and a form fits more
+/// requests.
 String uiGuideExample(UiFormat format) => switch (format) {
   UiFormat.tree =>
-    'Example, a plant shop with two offers, a name field and a button:\n'
-        '{"surfaceId": "plants", "parts": ["title", '
-        '"row of two cards with icon, name and price", "Name field", '
-        '"Order button"], "root": {"component": "Column", '
-        '"children": [{"component": "Text", "text": "Plant shop"}, '
-        '{"component": "Row", "children": [{"component": "Card", '
-        '"child": {"component": "Column", "children": [{"component": '
-        '"Icon", "name": "favorite"}, '
-        '{"component": "Text", "text": "Fern"}, '
-        r'{"component": "Text", "text": "$12"}]}}, {"component": "Card", '
-        '"child": {"component": "Column", "children": [{"component": '
-        '"Icon", "name": "star"}, '
-        '{"component": "Text", "text": "Cactus"}, '
-        r'{"component": "Text", "text": "$8"}]}}]}, '
-        '{"component": "TextField", "label": "Name", '
-        '"value": {"@path": "/name"}}, {"component": "Button", "child": '
-        '{"component": "Text", "text": "Order"}, "action": {"event": '
-        '{"name": "order", "context": {"name": {"@path": "/name"}}}}}]}}\n'
+    'Example, a plant shop with a title, two cards and a button:\n'
+        '$_shop\n'
+        'Example, a name field and a button that sends it:\n'
+        '$_greeting\n'
         'Build the whole screen the user asks for, with every part, not '
         'only the first ones.',
   UiFormat.messages =>
