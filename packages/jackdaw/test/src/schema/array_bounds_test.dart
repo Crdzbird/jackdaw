@@ -44,19 +44,10 @@ void main() {
   });
 
   test('bounds become grammar repetitions', () {
-    expect(gbnfRepeat('"["', 'x', '"]"'), '"[" ws (x (ws "," ws x)*)? ws "]"');
-    expect(
-      gbnfRepeat('"["', 'x', '"]"', min: 1),
-      '"[" ws x (ws "," ws x)* ws "]"',
-    );
-    expect(
-      gbnfRepeat('"["', 'x', '"]"', min: 3),
-      '"[" ws x (ws "," ws x){2,} ws "]"',
-    );
-    expect(
-      gbnfRepeat('"["', 'x', '"]"', max: 4),
-      '"[" ws (x (ws "," ws x){0,3})? ws "]"',
-    );
+    expect(gbnfRepeat('"["', 'x', '"]"'), '"[" (x (", " x)*)? "]"');
+    expect(gbnfRepeat('"["', 'x', '"]"', min: 1), '"[" x (", " x)* "]"');
+    expect(gbnfRepeat('"["', 'x', '"]"', min: 3), '"[" x (", " x){2,} "]"');
+    expect(gbnfRepeat('"["', 'x', '"]"', max: 4), '"[" (x (", " x){0,3})? "]"');
     expect(GbnfCompiler().compile(tags), contains('{0,1}'));
     expect(
       () => gbnfRepeat('[', 'x', ']', min: 2, max: 1),

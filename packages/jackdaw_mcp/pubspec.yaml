@@ -2,7 +2,7 @@ name: jackdaw_mcp
 description: >-
   MCP client for jackdaw: turns the tools of Model Context Protocol servers
   into jackdaw tools, over Streamable HTTP, stdio or dart_mcp.
-version: 1.7.1
+version: 1.8.0
 repository: https://github.com/Crdzbird/jackdaw/tree/main/packages/jackdaw_mcp
 topics: [ai, llm, mcp, agents]
 
@@ -14,7 +14,7 @@ resolution: workspace
 dependencies:
   dart_mcp: ^0.5.2
   http: ^1.6.0
-  jackdaw: ^1.7.1
+  jackdaw: ^1.8.0
   stream_channel: ^2.1.4
 
 dev_dependencies:

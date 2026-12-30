@@ -38,11 +38,8 @@ final class GenuiRenderer implements StudioRenderer {
   late final UiTarget _target;
 
   @override
-  Future<List<UiProblem>> generate(
-    LanguageModel model,
-    List<Message> messages,
-    void Function(Object? reply) onReply,
-  ) => generateUi(model, messages, _target, onReply: onReply);
+  Future<List<UiProblem>> generate(LanguageModel model, Message request) =>
+      generateUi(model, [request], _target);
 
   @override
   Widget view() => switch (_controller.activeSurfaceIds.lastOrNull) {

@@ -2,12 +2,12 @@ import 'dart:convert';
 
 /// GBNF rules for the JSON primitives, keyed by rule name.
 ///
-/// JSON is compact: no whitespace between tokens. A pretty-printed answer
-/// takes about twice the tokens, so compact JSON is generated about twice
-/// as fast and seldom runs out of tokens before it closes. Digit runs and
-/// exponents are bounded so a model cannot loop inside one token class.
+/// JSON is on one line with a space after each colon and comma, the way
+/// models have mostly seen it. Without those spaces small models lose
+/// their way: they end lists early or repeat `":"` until they run out of
+/// tokens. Digit runs and exponents are bounded so a model cannot loop
+/// inside one token class.
 const Map<String, String> gbnfPrimitives = {
-  'ws': 'ws ::= ""',
   'string':
       r'string ::= "\"" char* "\""'
       '\n'
@@ -20,10 +20,16 @@ const Map<String, String> gbnfPrimitives = {
   'value':
       'value ::= jobject | jarray | string | number | "true" | "false" | '
       '"null"\n'
-      'jobject ::= "{" ws (string ws ":" ws value '
-      '(ws "," ws string ws ":" ws value)*)? ws "}"\n'
-      'jarray ::= "[" ws (value (ws "," ws value)*)? ws "]"',
+      'jobject ::= "{" (string $gbnfColon value '
+      '($gbnfComma string $gbnfColon value)*)? "}"\n'
+      'jarray ::= "[" (value ($gbnfComma value)*)? "]"',
 };
+
+/// What is between a key and its value.
+const String gbnfColon = '": "';
+
+/// What is between two members or elements.
+const String gbnfComma = '", "';
 
 /// [text] as a GBNF string literal that matches it exactly.
 String gbnfText(String text) {

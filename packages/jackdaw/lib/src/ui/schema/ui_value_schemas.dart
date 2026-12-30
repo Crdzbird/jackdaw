@@ -12,13 +12,17 @@ import 'package:jackdaw/src/ui/schema/ui_common_schemas.dart';
 /// same schema at the same depth always resolves to the same instance, so
 /// a grammar shares its rules.
 final class UiValueSchemas {
-  /// Creates the resolver for [catalog].
-  factory(UiCatalog catalog) = UiValueSchemas._;
+  /// Creates the resolver for [catalog], where a component may have up to
+  /// [maxChildren] children.
+  factory(UiCatalog catalog, {int maxChildren}) = UiValueSchemas._;
 
-  new _(this.catalog);
+  new _(this.catalog, {this.maxChildren = 40});
 
   /// The catalog whose functions values may call.
   final UiCatalog catalog;
+
+  /// The most children one component may list.
+  final int maxChildren;
 
   final Map<(Schema, int), Schema> _resolved = {};
   final Map<(UiType, int), Schema> _types = {};

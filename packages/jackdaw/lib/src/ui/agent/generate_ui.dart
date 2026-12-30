@@ -1,8 +1,7 @@
-import 'dart:convert';
-
 import 'package:jackdaw/src/message/message.dart';
 import 'package:jackdaw/src/model/generation_options.dart';
 import 'package:jackdaw/src/model/language_model.dart';
+import 'package:jackdaw/src/schema/json_text.dart';
 import 'package:jackdaw/src/structured/generate_json.dart';
 import 'package:jackdaw/src/ui/agent/ui_adopt_orphans.dart';
 import 'package:jackdaw/src/ui/agent/ui_tree_messages.dart';
@@ -53,7 +52,7 @@ Future<List<UiProblem>> generateUi(
       return problems;
     }
     conversation
-      ..add(Message.assistant(jsonEncode(reply)))
+      ..add(Message.assistant(jsonText(reply)))
       ..add(Message.user(_repair(problems)));
   }
 }

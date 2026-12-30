@@ -10,6 +10,7 @@ void main() {
   test('only WebKit reads prompts in smaller steps', () {
     expect(chatParams(contextTokens: 4096, webKit: true).dartify(), {
       'n_ctx': 4096,
+      'n_batch': 128,
       'n_ubatch': 128,
     });
     expect(chatParams(contextTokens: 4096, webKit: false).dartify(), {

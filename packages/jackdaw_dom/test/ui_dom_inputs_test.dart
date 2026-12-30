@@ -10,7 +10,7 @@ void main() {
   test('a checkbox and a slider write their values', () {
     final shown = showDom([
       c('root', 'Column', {
-        'children': ['box', 'level', 'flat'],
+        'children': ['box', 'level', 'flat', 'whole', 'share'],
       }),
       c('box', 'CheckBox', {
         'label': 'Agree',
@@ -27,6 +27,8 @@ void main() {
         'max': 3,
         'value': {'@path': '/flat'},
       }),
+      c('whole', 'Slider', {'max': 5, 'value': 1}),
+      c('share', 'Slider', {'max': 1, 'value': 0}),
     ]);
     final inputs = shown.host.querySelectorAll('input');
     final box = inputs.item(0)! as web.HTMLInputElement;
@@ -43,6 +45,8 @@ void main() {
     expect(data.read('/level'), 4);
     expect(level.step, '2');
     expect(flat.disabled, isTrue);
+    expect((inputs.item(3)! as web.HTMLInputElement).step, '1');
+    expect((inputs.item(4)! as web.HTMLInputElement).step, 'any');
     shown.view.dispose();
   });
 }

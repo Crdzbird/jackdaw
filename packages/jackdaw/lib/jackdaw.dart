@@ -62,6 +62,7 @@ export 'src/retrieval/text_chunker.dart';
 export 'src/retrieval/vector_from_json.dart';
 export 'src/retrieval/vector_index.dart';
 export 'src/retrieval/vector_match.dart';
+export 'src/schema/json_text.dart';
 export 'src/schema/schema.dart';
 export 'src/schema/schema_from_json.dart';
 export 'src/schema/schema_violation.dart';

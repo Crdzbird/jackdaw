@@ -1,11 +1,10 @@
-import 'dart:convert';
-
 import 'package:jackdaw/src/local/prompt_schema_json.dart';
 import 'package:jackdaw/src/local/tool_call_format.dart';
 import 'package:jackdaw/src/message/message.dart';
 import 'package:jackdaw/src/message/part.dart';
 import 'package:jackdaw/src/message/role.dart';
 import 'package:jackdaw/src/model/model_request.dart';
+import 'package:jackdaw/src/schema/json_text.dart';
 import 'package:jackdaw/src/schema/schema.dart';
 
 /// [request] as role and content pairs for a local model's chat template.
@@ -49,4 +48,4 @@ List<(String, String)> localPrompt(ModelRequest request) {
 
 String _schemaNote(Schema schema) =>
     'Reply with JSON only, matching this JSON Schema: '
-    '${jsonEncode(promptSchemaJson(schema))}';
+    '${jsonText(promptSchemaJson(schema))}';

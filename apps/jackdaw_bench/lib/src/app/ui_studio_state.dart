@@ -1,7 +1,5 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:jackdaw/jackdaw.dart';
+import 'package:jackdaw_bench/src/app/describe_build.dart';
 import 'package:jackdaw_bench/src/app/genui_renderer.dart';
 import 'package:jackdaw_bench/src/app/jackdaw_renderer.dart';
 import 'package:jackdaw_bench/src/app/studio_renderer.dart';
@@ -12,14 +10,12 @@ import 'package:jackdaw_bench/src/app/ui_studio_bar.dart';
 const String _ready = 'Describe a form, card, list or screen.';
 
 /// State of [UiStudio]: each request gets a fresh renderer, and earlier
-/// requests and answers go with it, so a follow-up changes the screen.
+/// requests go with it, so a follow-up changes the screen.
 class UiStudioState extends State<UiStudio> {
   final TextEditingController _prompt = TextEditingController(
-    text:
-        'A coffee shop sign-up form: a title, a Name field, an Email field and '
-        'a Join button',
+    text: firstStudioPrompt,
   );
-  final List<Message> _history = [];
+  List<String> _asked = [];
   StudioRenderer? _renderer;
   bool _official = false;
   String _status = _ready;
@@ -36,12 +32,17 @@ class UiStudioState extends State<UiStudio> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _build() async {
+    if (_prompt.text.trim().isEmpty) {
+      return setState(() => _status = _ready);
+    }
     final renderer = _official
         ? GenuiRenderer(_snack)
         : JackdawRenderer(_snack);
     setState(() {
       _busy = true;
-      _status = 'Generating... The first screen takes longest.';
+      _status = _asked.isEmpty
+          ? 'Generating... The first screen takes longest.'
+          : 'Generating...';
     });
     try {
       final status = await _generate(renderer);
@@ -55,26 +56,20 @@ class UiStudioState extends State<UiStudio> {
   }
 
   Future<String> _generate(StudioRenderer renderer) async {
-    final request = studioRequest(_history, _prompt.text);
+    final asked = [..._asked, _prompt.text];
     final watch = Stopwatch()..start();
-    Object? reply;
-    final problems = await renderer.generate(widget.model, [
-      ..._history,
-      request,
-    ], (answer) => reply = answer);
-    _history.addAll([request, Message.assistant(jsonEncode(reply))]);
+    final problems = await renderer.generate(
+      widget.model,
+      studioRequest(asked),
+    );
+    _asked = asked;
     if (problems.every((p) => p.warning)) await widget.onBuilt?.call();
-    return switch (problems.where((p) => !p.warning).toList()) {
-      [] =>
-        'Built in ${watch.elapsed.inSeconds} s. Ask for a change, or '
-            'start a new screen.',
-      [final first, ...] => 'The model left a problem: ${first.message}',
-    };
+    return describeBuild(problems, watch.elapsed);
   }
 
   void _reset([bool? official]) {
     _official = official ?? _official;
-    _history.clear();
+    _asked = [];
     _show(null, _ready);
   }
 

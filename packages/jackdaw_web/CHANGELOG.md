@@ -1,3 +1,10 @@
+## 1.8.0
+
+- In Safari a request no longer waits until text that is read ahead is read
+  to its end: a first answer came after 4 seconds instead of 16.
+- JSON and UI from the model are more reliable, see the changelog of
+  jackdaw.
+
 ## 1.7.1
 
 - Long prompts, such as those of an agent that builds UI, work in Safari.

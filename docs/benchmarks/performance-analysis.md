@@ -109,6 +109,11 @@ first fell to 75% right arguments, because the wrapper around the
 arguments was still spaced; written compact throughout they are back at
 96% (C2).
 
+Version 1.8 went back to one space after each colon and comma. Compact
+JSON closed more often because the models wrote less: these cases check
+that a screen can be shown, not that it has everything asked for. See
+[complete UI](complete-ui-1.8.md).
+
 ### Less work on the UI isolate at send time (C++ and Dart)
 
 - `jackdaw_session_generate_chat` renders the chat template on the

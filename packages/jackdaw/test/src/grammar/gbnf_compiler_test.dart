@@ -26,11 +26,11 @@ void main() {
     expect(
       grammar,
       contains(
-        r'rule0 ::= "{" ws "\"name\"" ws ":" ws string (ws "," ws '
-        r'"\"age\"" ws ":" ws integer) ws "}"',
+        r'rule0 ::= "{" "\"name\": " string (", " '
+        r'"\"age\": " integer) "}"',
       ),
     );
-    expect(grammar, contains('ws ::= '));
+    expect(grammar, contains('integer ::= '));
   });
 
   test('empty objects and nested arrays', () {
@@ -38,11 +38,8 @@ void main() {
       const Schema.array(items: ObjectSchema(properties: {})),
     );
     expect(grammar, contains('root ::= rule1'));
-    expect(grammar, contains('rule0 ::= "{" ws "}"'));
-    expect(
-      grammar,
-      contains('rule1 ::= "[" ws (rule0 (ws "," ws rule0)*)? ws "]"'),
-    );
+    expect(grammar, contains('rule0 ::= "{" "}"'));
+    expect(grammar, contains('rule1 ::= "[" (rule0 (", " rule0)*)? "]"'));
   });
 
   test('each primitive is emitted once', () {
@@ -58,7 +55,7 @@ void main() {
     final grammar = GbnfCompiler().compile(
       const ObjectSchema(properties: {'v': Schema.raw({})}),
     );
-    expect(grammar, contains('ws ":" ws value)? ws "}"'));
+    expect(grammar, contains('": " value)? "}"'));
     expect(grammar, contains('value ::= jobject | jarray | string | number'));
     expect(grammar, contains('jarray ::='));
     expect(grammar, contains('string ::='));
@@ -83,8 +80,8 @@ void main() {
     expect(
       grammar,
       contains(
-        r'rule3 ::= "{" ws "\"kind\"" ws ":" ws rule2 (ws "," ws '
-        r'"\"n\"" ws ":" ws integer) ws "}"',
+        r'rule3 ::= "{" "\"kind\": " rule2 (", " '
+        r'"\"n\": " integer) "}"',
       ),
     );
     expect(grammar, contains(r'rule2 ::= "\"b\""'));

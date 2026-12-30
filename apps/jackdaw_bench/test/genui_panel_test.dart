@@ -29,9 +29,7 @@ void main() {
   ]) {
     testWidgets('$name draws the Panel', (tester) async {
       final renderer = make();
-      final problems = await renderer.generate(_model(), [
-        Message.user('Red'),
-      ], (_) {});
+      final problems = await renderer.generate(_model(), Message.user('Red'));
       expect(problems.where((p) => !p.warning), isEmpty);
       await tester.pumpWidget(
         MaterialApp(home: Scaffold(body: renderer.view())),

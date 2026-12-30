@@ -55,4 +55,31 @@ void main() {
     await tester.pump();
     expect(dataAt(controller, '/v'), 5);
   });
+
+  testWidgets('a slider shows its value and moves in whole numbers', (
+    tester,
+  ) async {
+    await showSurface(tester, [
+      c('root', 'Column', {
+        'children': ['guests', 'share', 'odd'],
+      }),
+      c('guests', 'Slider', {
+        'label': 'Guests',
+        'min': 1,
+        'max': 5,
+        'value': 2,
+      }),
+      c('share', 'Slider', {'label': 'Share', 'max': 1, 'value': 0.25}),
+      c('odd', 'Slider', {'max': 9, 'steps': 0, 'value': 1}),
+    ]);
+    expect(find.text('Guests: 2'), findsOneWidget);
+    expect(find.text('Share: 0.3'), findsOneWidget);
+    expect(
+      [
+        for (final slider in tester.widgetList<Slider>(find.byType(Slider)))
+          slider.divisions,
+      ],
+      [4, null, null],
+    );
+  });
 }

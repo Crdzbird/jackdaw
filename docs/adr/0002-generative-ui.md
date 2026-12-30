@@ -248,6 +248,12 @@ most. With no ids there is nothing to dangle, repeat or loop.
 everything downstream still receives standard A2UI; the flat format
 stays available as `UiFormat.messages`.
 
+Since 1.8.0 a tree may start with `parts`, a list of what the screen needs,
+which the renderer ignores. Small models that list the parts first leave
+out fewer of them. The grammar of a local model also leaves out what these
+models misuse: `weight`, `steps`, list templates and accessibility
+attributes. Cloud models may still write all of them.
+
 Targets. `uiTool`, `generateUi` and `uiReplay` take a `UiTarget`: where
 the A2UI messages go. `UiTarget.surfaces` is jackdaw's own, drawn by
 jackdaw_flutter; `UiTarget.forward` checks messages against a shadow copy

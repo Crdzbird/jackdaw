@@ -37,9 +37,9 @@ Schema uiCommonSchema(UiType type, int depth, UiValueSchemas schemas) {
     ]),
     UiType.dataBinding => uiBinding,
     UiType.child => _id,
-    UiType.childList => const AnyOfSchema([
-      Schema.array(items: _id, maxItems: 40),
-      ObjectSchema(
+    UiType.childList => AnyOfSchema([
+      Schema.array(items: _id, maxItems: schemas.maxChildren),
+      const ObjectSchema(
         properties: {
           'componentId': Schema.string(
             description: 'The component repeated for each item.',

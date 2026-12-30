@@ -1,3 +1,7 @@
+## 1.8.0
+
+- A slider moves in whole numbers between whole bounds.
+
 ## 1.7.1
 
 - No changes. Released together with the other packages.

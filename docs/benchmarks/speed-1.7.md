@@ -4,6 +4,9 @@ Date: 2026-12-27. Machine: MacBook Pro with an M3 Max. Model:
 Qwen2.5-1.5B-Instruct Q4_K_M unless noted. 1.6.0 and 1.7.0 use the same
 llama.cpp and ran in turns, each run in a new process.
 
+The UI figures under Quality count screens that could be shown, not how
+complete they were. See [complete-ui-1.8.md](complete-ui-1.8.md).
+
 ## Whole answers
 
 Milliseconds from the request to the last token on the GPU, median of

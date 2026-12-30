@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:jackdaw/src/grammar/gbnf_members.dart';
 import 'package:jackdaw/src/grammar/gbnf_primitives.dart';
 import 'package:jackdaw/src/schema/schema.dart';
@@ -47,23 +49,23 @@ final class GbnfCompiler {
     NumberSchema() => _use('number'),
     BooleanSchema() => _use('boolean'),
     ArraySchema() => _array(schema),
-    MapSchema(:final values) => _list(
-      gbnfRepeat('"{"', '${_use('string')} ws ":" ws ${rule(values)}', '"}"'),
+    MapSchema(:final values) => _named(
+      gbnfRepeat('"{"', '${_use('string')} $gbnfColon ${rule(values)}', '"}"'),
     ),
     ObjectSchema() => _object(schema),
     UnionSchema(:final alternatives) => _choice(alternatives.values),
     AnyOfSchema(:final options) => _choice(options),
-    SummarizedSchema(schema: final inner) => rule(inner),
+    SummarizedSchema(:final schema, :final local) => rule(local ?? schema),
     RawSchema() => _value(),
   };
 
-  String _value() => (['ws', 'string', 'number', 'value']..forEach(_use)).last;
+  String _value() => (['string', 'number', 'value']..forEach(_use)).last;
 
-  String _object(ObjectSchema schema) => _list(
+  String _object(ObjectSchema schema) => _named(
     gbnfObjectBody([
       for (final MapEntry(:key, :value) in schema.properties.entries)
         (
-          '${gbnfLiteral(key)} ws ":" ws ${rule(value)}',
+          '${gbnfText('${jsonEncode(key)}: ')} ${rule(value)}',
           schema.required.contains(key),
         ),
     ]),
@@ -73,9 +75,7 @@ final class GbnfCompiler {
       ? throw ArgumentError('a choice needs an option')
       : _named(options.map(rule).join(' | '));
 
-  String _list(String body) => _named(body, uses: 'ws');
-
-  String _array(ArraySchema schema) => _list(
+  String _array(ArraySchema schema) => _named(
     gbnfRepeat(
       '"["',
       rule(schema.items),
@@ -89,8 +89,5 @@ final class GbnfCompiler {
   String _use(String primitive) =>
       (_primitives..add(primitive)).lookup(primitive)!;
 
-  String _named(String body, {String? uses}) {
-    if (uses != null) _use(uses);
-    return _bodies[body] ??= 'rule${_bodies.length}';
-  }
+  String _named(String body) => _bodies[body] ??= 'rule${_bodies.length}';
 }

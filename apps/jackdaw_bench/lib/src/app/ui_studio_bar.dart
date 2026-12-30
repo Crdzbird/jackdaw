@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jackdaw_bench/src/app/prompt_field.dart';
 
 /// The request box of the UI tab, with its buttons and status line.
 class UiStudioBar extends StatelessWidget {
@@ -47,14 +48,9 @@ class UiStudioBar extends StatelessWidget {
         onSelectionChanged: busy ? null : (set) => onOfficial(set.single),
       ),
       const SizedBox(height: 8),
-      TextField(
+      PromptField(
         controller: prompt,
-        maxLines: 3,
-        minLines: 1,
-        decoration: const InputDecoration(
-          labelText: 'Describe a screen, or a change to it',
-          border: OutlineInputBorder(),
-        ),
+        label: 'Describe a screen, or a change to it',
       ),
       const SizedBox(height: 8),
       Row(
